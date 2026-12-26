@@ -1,38 +1,26 @@
-// Traffic and parked cars (driving and crashes are in drive.js). Lanes and one-way streets come from OpenStreetMap; the cars, their number,
+// Traffic (driving and crashes are in drive.js). Lanes and one-way streets come from OpenStreetMap; the cars, their number,
 // the traffic lights' timing and who turns where are all made up.
 import * as T from 'three';
-import { carKit } from './landmarks/loop.js';
+import { carGeometry, carMaterial as body, modelOf, MODELS } from './cars.js';
 import { liftAt, terrain, onDeckOf } from './terrain.js';
 import { lightAt } from './props.js';
 
-const PAINT = ['#e9e9e6', '#e9e9e6', '#c4c7ca', '#8d9296', '#23262a', '#17181b', '#23262a', '#7c1b24', '#1f3f73', '#4a5157', '#b9b2a2', '#345246'], SPEED = { motorway: 27, trunk: 22, motorway_link: 16, trunk_link: 16, primary: 14.5, secondary: 13, tertiary: 11.5 }, FAST = /motorway|trunk/;
-const TINT = { paint: [1, 1, 1], carwindow: [.02, .025, .03], tyre: [.018, .018, .02], aluminium: [.5, .52, .54], white: [.75, .75, .72], headlamp: [.8, .82, .85], taillamp: [.32, .02, .02] };
-// One mesh per body shape: paint takes the car's colour, lamps are kept apart so they can glow.
-function geometries(kind) {
-  const k = carKit(kind), body = { p: [], n: [], c: [] }, lamp = { p: [], n: [], c: [] };
-  for (const [m, B] of Object.entries(k.b)) { const isLamp = /lamp$/.test(m), D = isLamp ? lamp : body, own = kind > 1 && /^paint_/.test(m) && new T.Color('#' + m.slice(6)), t = own ? [own.r, own.g, own.b] : m === 'headlamp' ? [1, .93, .8] : m === 'taillamp' ? [1, .03, .02] : TINT[/^paint_/.test(m) ? 'paint' : m] || [.3, .3, .3]; for (const v of B.p) D.p.push(v); for (const v of B.n) D.n.push(v); for (let i = 0; i < B.p.length / 3; i++) D.c.push(...t); }
-  return [body, lamp].map(D => { const g = new T.BufferGeometry(); for (const [a, v] of [['position', D.p], ['normal', D.n], ['color', D.c]]) g.setAttribute(a, new T.Float32BufferAttribute(v, 3)); return g; });
-}
+const PAINT = ['#e9e9e6', '#e9e9e6', '#c4c7ca', '#8d9296', '#23262a', '#17181b', '#23262a', '#a3141f', '#1b4a94', '#4a5157', '#b9b2a2', '#345246'], SPEED = { motorway: 27, trunk: 22, motorway_link: 16, trunk_link: 16, primary: 14.5, secondary: 13, tertiary: 11.5 }, FAST = /motorway|trunk/;
 const key = p => Math.round(p[0] * 2) + '_' + Math.round(p[1] * 2), hyp = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]), rnd = Math.random;
-const body = new T.MeshStandardMaterial({ vertexColors: true, roughness: .32, metalness: .25 }), lamps = new T.MeshBasicMaterial({ vertexColors: true }), glow = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'), q = g.createRadialGradient(32, 40, 0, 32, 40, 32); g.setTransform(1, 0, 0, 1.6, 0, 0); q.addColorStop(0, 'rgba(255,236,200,.75)'); q.addColorStop(.45, 'rgba(255,226,180,.3)'); q.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 80); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return new T.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -30 }); })();
+const lamps = new T.MeshBasicMaterial({ vertexColors: true }), glow = (() => { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'), q = g.createRadialGradient(32, 40, 0, 32, 40, 32); g.setTransform(1, 0, 0, 1.6, 0, 0); q.addColorStop(0, 'rgba(255,236,200,.75)'); q.addColorStop(.45, 'rgba(255,226,180,.3)'); q.addColorStop(1, 'rgba(255,220,170,0)'); g.fillStyle = q; g.fillRect(0, 0, 64, 80); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; return new T.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, blending: T.AdditiveBlending, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -5, polygonOffsetUnits: -30 }); })();
 const spill = new T.PlaneGeometry(5, 13).rotateX(-Math.PI / 2).rotateY(-Math.PI / 2).translate(8.4, .1, 0);
-let shapes; const shape = k => (shapes ||= [0, 1, 2, 3].map(geometries))[k];
 
 // Half length and half width of a car, from its model.
-const sizes = []; export function bodySize(k) { return sizes[k] ||= (g => { g.computeBoundingBox(); const b = g.boundingBox; return [(b.max.x - b.min.x) / 2, Math.min(1.35, (b.max.z - b.min.z) / 2)]; })(shape(k)[0]); }
+const sizes = []; export function bodySize(k) { return sizes[k] ||= (g => { g.computeBoundingBox(); const b = g.boundingBox; return [(b.max.x - b.min.x) / 2, Math.min(1.35, (b.max.z - b.min.z) / 2)]; })(carGeometry(k)[0]); }
 export function trafficLight(mode, env) { lamps.color.setScalar([.7, 3, 7][mode]); glow.opacity = [0, .35, .6][mode]; body.envMap = env; body.envMapIntensity = [1, .8, .5][mode]; }
-// Cars standing at the curb, one batch per cell.
-export function parkedCars(list) {
-  const out = []; for (const kind of [0, 1]) { const L = list.filter(q => q[4] === kind); if (!L.length) continue; const m = new T.InstancedMesh(shape(kind)[0], body, L.length), o = new T.Object3D(), c = new T.Color(); L.forEach(([x, y, a, col], i) => { o.position.set(x, .07, -y); o.rotation.set(0, a, 0); o.updateMatrix(); m.setMatrixAt(i, o.matrix); m.setColorAt(i, c.set(PAINT[col % PAINT.length])); }); m.userData = { lift: L.map(([x, y]) => liftAt(x, y)), parked: L }; m.castShadow = m.receiveShadow = true; m.name = 'parked'; m.computeBoundingSphere(); out.push(m); } return out;
-}
-
 // White lines between the stalls of a car park.
 const lineMat = new T.MeshStandardMaterial({ color: 0xe8e8e2, roughness: .9, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -20 });
 export function stallLines(list) { const n = list.length, m = new T.InstancedMesh(new T.PlaneGeometry(4.9, .11).rotateX(-Math.PI / 2), lineMat, n * 2), o = new T.Object3D(), up = []; list.forEach(([x, y, h], i) => { const a = h * Math.PI / 180; for (const s of [0, 1]) { const d = (s ? 1 : -1) * 1.375; o.position.set(x - Math.sin(a) * d, .06, -(y + Math.cos(a) * d)); o.rotation.set(0, a, 0); o.updateMatrix(); m.setMatrixAt(i * 2 + s, o.matrix); up.push(liftAt(x, y)); } }); m.userData.lift = up; m.receiveShadow = true; m.name = 'stall-lines'; m.computeBoundingSphere(); return m; }
 export class Traffic {
   constructor(scene, most) {
     this.cells = new Map(); this.edges = []; this.nodes = new Map(); this.cars = []; this.most = most; this.on = true; this.group = new T.Group(); scene.add(this.group); this.dirty = false; this.player = null; this.loose = []; this.foot = null; this.hi = new Map();
-    this.mesh = [0, 1, 2, 3].map(k => [shape(k)[0], shape(k)[1], spill].map((g, i) => { const m = new T.InstancedMesh(g, [body, lamps, glow][i], most + 90); m.frustumCulled = false; m.castShadow = !i; m.receiveShadow = !i; m.count = 0; if (!i) m.setColorAt(0, new T.Color()); this.group.add(m); return m; }));
+    this.slots = []; for (const k of [0, 1, 2, 3]) for (let v = 0; v < (MODELS[k]?.length || 1); v++) for (const far of k > 1 ? [false] : [false, true]) this.slots.push([k, v, far]); this.eye = null;
+    this.mesh = this.slots.map(([k, v, far]) => [...carGeometry(k, v, far), spill].map((g, i) => { const m = new T.InstancedMesh(g, [body, lamps, glow][i], far || k > 1 ? most + 90 : 110); m.frustumCulled = false; m.castShadow = !i; m.receiveShadow = !i; m.count = 0; if (!i) m.setColorAt(0, new T.Color()); this.group.add(m); return m; }));
   }
   add(id, lanes) { this.cells.set(id, lanes || []); this.dirty = true; } drop(id) { if (this.cells.delete(id)) this.dirty = true; }
   // Join the streets of all loaded cells into one network, cut at every junction.
@@ -67,7 +55,8 @@ export class Traffic {
       if (Math.hypot(was.x - fx, was.y - fy) > reach + 260) { const q = c.e.cars[c.d]; q.splice(q.indexOf(c), 1); return false; } return true; });
     this.draw();
   }
-  draw() { const n = [0, 0, 0, 0], o = new T.Object3D(), c = new T.Color(), dark = new T.Matrix4().makeScale(0, 0, 0), put = (kind, p, col, own) => { const M = this.mesh[kind], i = n[kind]++; if (i >= M[0].instanceMatrix.count) { n[kind]--; return; } const roll = own ? p.roll || 0 : 0, h = roll ? .72 : 0; o.position.set(p.x, (own ? p.zs ?? p.z : p.z) + h * (1 - Math.cos(roll)) - (p.sink ? Math.min(2.2, p.sink * .4) : 0), -p.y); o.rotation.set(roll, p.a, own ? p.pitch || 0 : 0, 'YZX'); o.updateMatrix(); M.forEach((m, j) => m.setMatrixAt(i, j && own && !p.lights ? dark : o.matrix)); M[0].setColorAt(i, own && p.dead ? c.setRGB(.035, .03, .028) : c.set(kind > 1 ? '#ffffff' : PAINT[col % PAINT.length])); }; for (const q of this.cars) put(q.kind, q.pos, q.col); for (const b of this.loose) put(b.kind, b, b.col, true); if (this.player) put(this.player.kind, this.player, this.player.col, true); this.mesh.forEach((M, k) => M.forEach((m, i) => { m.count = n[k]; m.instanceMatrix.needsUpdate = true; if (!i && m.instanceColor) m.instanceColor.needsUpdate = true; })); }
+  // Cars behind you are left out; the full model is only used close by.
+  draw() { const n = this.slots.map(() => 0), E = this.eye, o = new T.Object3D(), c = new T.Color(), dark = new T.Matrix4().makeScale(0, 0, 0), put = (kind, p, col, own) => { let away = 0; if (E) { const dx = p.x - E.x, dy = p.y - E.y; away = Math.hypot(dx, dy, p.z - E.z); if (away > 30 && dx * E.dx + dy * E.dy < -20 && !own) return; if (away > E.far) return; } let slot = kind > 1 ? 10 + kind : kind * 6 + modelOf(kind, col || 0) * 2 + (away > 45 ? 1 : 0); if (kind < 2 && !(slot % 2) && n[slot] >= 110) slot++; const M = this.mesh[slot], i = n[slot]++; if (i >= M[0].instanceMatrix.count) { n[slot]--; return; } const roll = own ? p.roll || 0 : 0, h = roll ? .72 : 0; o.position.set(p.x, (own ? p.zs ?? p.z : p.z) + h * (1 - Math.cos(roll)) - (p.sink ? Math.min(2.2, p.sink * .4) : 0), -p.y); o.rotation.set(roll, p.a, own ? p.pitch || 0 : 0, 'YZX'); o.updateMatrix(); M.forEach((m, j) => m.setMatrixAt(i, j && own && !p.lights ? dark : o.matrix)); M[0].setColorAt(i, own && p.dead ? c.setRGB(-1, 0, 0) : c.set(kind > 1 ? '#ffffff' : PAINT[col % PAINT.length])); }; for (const q of this.cars) put(q.kind, q.pos, q.col); for (const b of this.loose) put(b.kind, b, b.col, true); if (this.player) put(this.player.kind, this.player, this.player.col, true); this.mesh.forEach((M, k) => M.forEach((m, i) => { m.count = n[k]; m.instanceMatrix.needsUpdate = true; if (!i && m.instanceColor) m.instanceColor.needsUpdate = true; })); }
   // The raised road a car at this height stands on: the nearest one that is not above it. grow widens the road.
   span(x, y, z, grow = .3) {
     const seen = this.seen ||= new Map(); seen.clear();   // of each road, the piece right under the point

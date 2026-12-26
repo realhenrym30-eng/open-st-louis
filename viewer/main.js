@@ -10,7 +10,7 @@ import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGrou
 import { Walker } from './walk.js';
 import { LANDMARKS } from './landmarks/index.js';
 import { setSurfaces, baking } from './surfaces.js';
-import { Traffic, parkedCars, stallLines, trafficLight } from './traffic.js';
+import { Traffic, stallLines, trafficLight } from './traffic.js';
 import { Crash, Driver, solidsOf } from './drive.js';
 import { buildProps, showSignals } from './props.js';
 import { Transit } from './transit.js';
@@ -208,7 +208,7 @@ function tickDetail() {
   const trim = o => { if (!o.isMesh || o.isInstancedMesh || !o.geometry.attributes.position) return; let far = o.userData.far; if (far === undefined) { const r = sizeOf(o.geometry).radius; far = o.userData.far = r < 8 ? Math.max(160, r * 420) : 0; } if (!far) return; const s = sizeOf(o.geometry); spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius * o.matrixWorld.getMaxScaleOnAxis() < far; };
   for (const g of marks.children) if (g.visible) g.traverse(trim); if (transit?.group.visible) transit.group.traverse(trim);
   for (const g of world.children) for (const o of g.children) if (o.name === 'prop') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < o.userData.reach; } }
-  for (const g of world.children) for (const o of g.children) if (o.name === 'parked' || o.name === 'stall-lines') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < (o.name === 'parked' ? 420 : 260); } }
+  for (const g of world.children) for (const o of g.children) if (o.name === 'stall-lines') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < 260; } }
   for (const g of world.children) for (const o of g.children) if (o.userData.trees) { const s = o.boundingSphere; spot.copy(s.center).applyMatrix4(o.matrixWorld); o.geometry = spot.distanceTo(at) - s.radius < 90 ? treeGeo : treeFar; }
 }
 // Keeps the picture smooth: lowers the drawing resolution a step when frames come slowly, raises it again when there is room.
@@ -249,8 +249,7 @@ function makeGroup(built) {
       im.userData.lift = lot.map(([x, y]) => liftAt(x, y)); im.userData.trees = 1; im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); g.add(im);
     }
   }
-  const stalls = city.stalls?.[built.key] || []; if (stalls.length) { (built.parked ||= []).push(...stalls.flatMap(([x, y, h], i) => { const r = Math.abs(Math.sin(x * 12.99 + y * 78.23) * 43758.5) % 1; return r < .62 ? [[x, y, (h + (r < .3 ? 180 : 0)) * Math.PI / 180, Math.floor(r * 997) % 12, Math.floor(r * 7919) % 5 < 2 ? 1 : 0]] : []; }).filter(q => !built.onRoad(q[0], q[1], .9))); g.add(stallLines(stalls)); }
-  if (built.parked?.length) { const by = new Map(); for (const q of built.parked) { const k = Math.floor(q[0] / 280) + ',' + Math.floor(q[1] / 280); (by.get(k) || by.set(k, []).get(k)).push(q); } for (const L of by.values()) g.add(...parkedCars(L)); }
+  const stalls = city.stalls?.[built.key] || []; if (stalls.length) g.add(stallLines(stalls));   // no parked cars: the owner wants the streets clear
   const street = buildProps(built.props, mats.pool); g.add(...street.meshes); g.userData.signals = street.signals; g.userData.street = { props: street.solids, trees: woods, pillars: built.pillars };
   g.userData.pickables = pickables;
   return g;
@@ -273,7 +272,7 @@ async function loadCell(i, j) {
     const group = makeGroup(built);
     if (pilotOn()) { group.add(cellGround(key, slabTop)); if (city.lots.has(key)) { const lots = await get(`city/lots/${key}.json`, null); if (lots) group.add(...groundShapes({ parking: lots }, { lot: mats.lot })); if (c.cancel) { cells.delete(key); return; } } mark(key, 1, 255); }
     liftCell(group); world.add(group);
-    traffic.add(key, built.lanes); cells.set(key, { state: 'ready', solid: solidsOf({ ...group.userData.street, parked: group.children.filter(m => m.name === 'parked') }), signals: group.userData.signals, walls: built.walls, streets: built.streets, group, snapshot: data.snapshot, from: data.from });
+    traffic.add(key, built.lanes); cells.set(key, { state: 'ready', solid: solidsOf(group.userData.street), signals: group.userData.signals, walls: built.walls, streets: built.streets, group, snapshot: data.snapshot, from: data.from });
     lastError = '';
   } catch (err) {
     const tries = (cells.get(key)?.tries || 0) + 1;
@@ -289,7 +288,7 @@ function dropCell(key) {
   const c = cells.get(key);
   if (c.state === 'loading') { c.cancel = true; return; }
   if (pilotOn()) { mark(key, 1, 0); aerialOff(key); }
-  if (c.group) { world.remove(c.group); c.group.traverse(o => { if (o.geometry && o.geometry !== treeGeo && o.geometry !== treeFar && o.name !== 'parked' && o.name !== 'prop') o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
+  if (c.group) { world.remove(c.group); c.group.traverse(o => { if (o.geometry && o.geometry !== treeGeo && o.geometry !== treeFar && o.name !== 'prop') o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
   cells.delete(key);
 }
 
@@ -570,7 +569,7 @@ function frame(t) {
   if (pilotOn()) {
     traffic.foot = walk && !driver.on ? { x: walker.p.x, y: -walker.p.z, z: walker.foot, foot: true } : null; crash.puffs.u.dim.value = [6, 2.6, .8][mode]; driver.grip = weather.w.snow ? .55 : weather.w.wet > .5 ? .8 : 1; if (driver.on) driver.before();
     crash.update(dt, cam, innerHeight * R.getPixelRatio(), driver.on ? h => driver.drive(h) : null); if (driver.on) { driver.update(dt, t); focus = cam.position; }
-    traffic.update(Math.min(dt, .05), t / 1000, focus.x, -focus.z); if (t - signalsAt > 250) { signalsAt = t; for (const c of cells.values()) if (c.signals) showSignals(c.signals, t / 1000); }
+    cam.getWorldDirection(flyDir); { const L = Math.hypot(flyDir.x, flyDir.z) || 1, E = traffic.eye ||= {}; E.x = cam.position.x; E.y = -cam.position.z; E.z = cam.position.y; E.dx = flyDir.x / L; E.dy = -flyDir.z / L; if (flyDir.y < -.8) E.dx = E.dy = 0; E.far = walk ? 900 : 5000; } traffic.update(Math.min(dt, .1), t / 1000, focus.x, -focus.z); if (t - signalsAt > 250) { signalsAt = t; for (const c of cells.values()) if (c.signals) showSignals(c.signals, t / 1000); }
   }
   clock.value = t / 1000 % 1000; setNear(walk ? 1 : 0); skyDome.position.copy(cam.position);
   const over = cam.position.y - hereAt(cam.position.x, -cam.position.z); cam.near = walk ? 0.12 : T.MathUtils.clamp(over / 120, 0.5, 60);
