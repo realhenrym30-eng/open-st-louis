@@ -1,0 +1,13 @@
+{
+  "claim": "McKinley Bridge. Three through trusses of about 517 ft each. Line: OpenStreetMap.",
+  "url": "https://en.wikipedia.org/wiki/McKinley_Bridge",
+  "locator": "needs checking: find the exact passage for each size and date in the claim",
+  "credit": "Wikipedia contributors",
+  "drawn_by_hand": "Deck height, truss depth and panels, outer lanes, piers and colour.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/bridges.js, scripts/decks.py",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

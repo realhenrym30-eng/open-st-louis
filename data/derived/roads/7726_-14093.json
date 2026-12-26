@@ -1,1 +1,1 @@
-{"dataset":"USGS_LPC_MO_StLouis_2017_LAS_2018","made_by":"scripts/lidar.py raised_roads()","roads":[]}
+{"dataset":"USGS_LPC_MO_StLouis_2017_LAS_2018","made_by":"scripts/lidar.py raised_roads(), joined up by scripts/decks.py","roads":[{"id":361976564,"kind":"tertiary","bridge":false,"width":9.5,"tags":{"name":"North 9th Street","lanes":"1","oneway":"yes"},"pts":[[-36.7,850.0,0,142.07],[-35.6,854.2,0,141.99],[-34.5,858.5,0,141.9],[-33.0,864.0,0,141.79],[-31.5,869.6,0,141.67],[-30.0,875.1,0,141.57],[-28.5,880.7,0,141.5],[-27.1,886.3,0,141.42]]}]}

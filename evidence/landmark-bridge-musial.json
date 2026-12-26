@@ -1,0 +1,13 @@
+{
+  "claim": "Stan Musial Veterans Memorial Bridge. Cable-stayed; main span 1,500 ft between two towers, back spans 635 ft; 17 pairs of stays each way at each tower. Line and place of both towers: OpenStreetMap.",
+  "url": "https://en.wikipedia.org/wiki/Stan_Musial_Veterans_Memorial_Bridge",
+  "locator": "needs checking: find the exact passage for each size and date in the claim",
+  "credit": "Wikipedia contributors",
+  "drawn_by_hand": "Deck height, tower shape and sizes, cable spacing and colours.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/bridges.js, scripts/decks.py",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "claim": "Merchants Bridge. Double-track railway bridge; three 520 ft truss spans, renewed 2018 to 2022. Line: OpenStreetMap; track height: 2017 USGS lidar.",
+  "url": "https://en.wikipedia.org/wiki/Merchants_Bridge",
+  "locator": "needs checking: find the exact passage for each size and date in the claim",
+  "credit": "Wikipedia contributors",
+  "drawn_by_hand": "Truss depth and panels, piers and colour.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/bridges.js, scripts/decks.py",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

@@ -1,1 +1,1 @@
-{"dataset":"USGS_LPC_MO_StLouis_2017_LAS_2018","made_by":"scripts/lidar.py raised_roads()","roads":[]}
+{"dataset":"USGS_LPC_MO_StLouis_2017_LAS_2018","made_by":"scripts/lidar.py raised_roads(), joined up by scripts/decks.py","roads":[{"id":617894564,"kind":"cycleway","bridge":false,"width":3,"tags":{"name":"River des Peres Greenway","oneway":"no"},"pts":[[-10876.7,-3565.3,0,137.94],[-10876.0,-3559.7,0,138.08],[-10875.2,-3554.2,0,138.24],[-10874.5,-3548.7,0,138.37]]}]}

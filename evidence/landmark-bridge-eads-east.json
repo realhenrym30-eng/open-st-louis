@@ -1,0 +1,11 @@
+{
+  "claim": "Eads Bridge, Illinois side. Joins the last arch to the Illinois shore. Position: OpenStreetMap.",
+  "url": "https://en.wikipedia.org/wiki/Eads_Bridge",
+  "locator": "needs checking: find the exact passage for each size and date in the claim",
+  "credit": "Wikipedia contributors",
+  "drawn_by_hand": "The whole look: a plain steel viaduct.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/bridges.js, scripts/decks.py",
+  "status": "needs checking",
+  "photos_looked_at": []
+}

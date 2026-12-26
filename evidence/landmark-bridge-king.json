@@ -1,0 +1,13 @@
+{
+  "claim": "Martin Luther King Bridge. Cantilever through truss with a 962 ft main span, opened 1951. Line: OpenStreetMap.",
+  "url": "https://en.wikipedia.org/wiki/Martin_Luther_King_Bridge_(St._Louis)",
+  "locator": "needs checking: find the exact passage for each size and date in the claim",
+  "credit": "Wikipedia contributors",
+  "drawn_by_hand": "Deck height, truss depth and panels, side spans, piers and colour.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/bridges.js, scripts/decks.py",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

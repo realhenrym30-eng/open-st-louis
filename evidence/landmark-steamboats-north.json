@@ -1,0 +1,11 @@
+{
+  "claim": "Steamboats, north riverfront. Decoration. The boats stand where the lidar had shown barges and boats, and along the old levee.",
+  "url": "https://en.wikipedia.org/wiki/Steamboats_of_the_Mississippi",
+  "locator": "background on the type of boat only",
+  "credit": "Wikipedia contributors",
+  "drawn_by_hand": "Everything: the boats, their names and their moorings are made up.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/steamboats.js",
+  "status": "illustrative",
+  "photos_looked_at": []
+}

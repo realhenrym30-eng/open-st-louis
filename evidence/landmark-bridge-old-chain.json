@@ -1,0 +1,11 @@
+{
+  "claim": "Old Chain of Rocks Bridge. Narrow truss bridge, 5,353 ft long, with a 22 degree bend in the middle; once Route 66. Line: OpenStreetMap.",
+  "url": "https://en.wikipedia.org/wiki/Chain_of_Rocks_Bridge",
+  "locator": "needs checking: find the exact passage for each size and date in the claim",
+  "credit": "Wikipedia contributors",
+  "drawn_by_hand": "Number and shape of the trusses, piers and colour; the look needs checking.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/bridges.js, scripts/decks.py",
+  "status": "needs checking",
+  "photos_looked_at": []
+}
