@@ -78,7 +78,7 @@
  },
  "w238252897": {
   "name": "St. Louis Gateway Transportation Center",
-  "h": 6,
+  "low": true, "h": 6,
   "quality": 1,
   "evidence": "gateway-station-height.json",
   "src": "height 6 m is an estimate: the lidar flight measured the highway ramps above the station, so its own roof could not be separated. It is kept below the lowest ramp crossing it (7 m)",

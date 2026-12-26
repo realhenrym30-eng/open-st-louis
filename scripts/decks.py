@@ -12,9 +12,12 @@ bridges it had measured treetops or signs and run long ramps down from them. Her
   5. bridges that lidar.py left out get a straight deck between their ends, and one that simply ends comes down to the ground.
   6. last, all slopes are rounded together (smooth): no kink where a ramp starts, ends or changes grade, and where a ramp still lies
      beside the road it leaves, both keep one height until they have parted.
+  7. a road that crosses over another one without meeting it leaves at least CLEAR metres for the traffic below.
 Heights in RIVER are estimates: there the lidar saw cables, trusses or water instead of the road.
 """
 import array, collections, gzip, heapq, itertools, json, math, pathlib, sys
+
+from roadwidth import road_width
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 D = ROOT / "data/city"; F = ROOT / "data/derived/roads"
@@ -64,6 +67,8 @@ RAILS = [[(543, 285), (1307, 181)], [(18, 5165), (141, 5203), (640, 5358)],
 
 
 isbridge = lambda t: t.get("bridge") not in (None, "no") and t.get("tunnel") in (None, "no")
+MODELS = {1416872738, 73755690, 1416159085}   # zoo footbridges with models of their own (zoo.js): the only roads that no file draws
+CLEAR, DECK = 4.8, 1.5                        # free height below a bridge, and how thick the viewer draws its deck
 FLAT = {1331876916}   # a footbridge at the zoo that is only a ramp on the ground (see zoo.py)
 
 
@@ -74,16 +79,16 @@ def beside(p, line, far=13):
     return False
 
 
-def smooth(R, ways, at, node, turns=300):
+def smooth(R, ways, at, node, floor, turns=300):
     """Round every slope over the whole network at once. Returns the largest change of grade per 6 m before and after."""
     wide = lambda i: WIDE[ways[i][0]["highway"]]; where, val, G, first, nb, pin = {}, [], [], {}, [], set()
     for i, (S, P, V, g, Z, river) in R.items():             # one unknown per point; points that roads share are the same unknown
         ids = []
         for k in range(len(P)):
             q = node(P[k]) if k in V else None
-            if q is not None and q in where: n = where[q]
+            if q is not None and q in where: n = where[q]; G[n] = max(G[n], floor.get((i, k), -99))
             else:
-                n = len(val); val.append(Z[k]); G.append(g[k]); nb.append([])
+                n = len(val); val.append(Z[k]); G.append(max(g[k], floor.get((i, k), -99))); nb.append([])
                 if q is not None: where[q] = n
             ids.append(n)
         first[i] = ids
@@ -105,7 +110,12 @@ def smooth(R, ways, at, node, turns=300):
         P = R[i][1]
         for k in range(1, len(P)):
             for c in {(int(p[0] // 20), int(p[1] // 20)) for p in (P[k - 1], P[k])}: grid[c].append((i, k))
-    pair = [[] for _ in val]; joined = 0
+    pair = [[] for _ in val]; joined = 0; meet = collections.defaultdict(list)
+    for q, n in where.items():
+        for i in at[q]:
+            if i in R: meet[i].append(q)
+    def forked(i, j, p):                                      # close to a point where both roads meet
+        return any(q in where and j in at[q] and math.dist(p, q) < 70 for q in meet[i])
     for i, ids in first.items():                             # still side by side with another road at about the same height
         if ways[i][0]["highway"] in SHORT: continue
         for k, p in enumerate(R[i][1]):
@@ -117,8 +127,8 @@ def smooth(R, ways, at, node, turns=300):
                         a, b = R[j][1][m - 1], R[j][1][m]; dx, dy = b[0] - a[0], b[1] - a[1]; f = min(1, max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy or 1))); d = math.hypot(p[0] - a[0] - dx * f, p[1] - a[1] - dy * f)
                         if d < (wide(i) + wide(j)) / 2 - .8 and d < best.get(j, (99,))[0]:
                             A, B = first[j][m - 1], first[j][m]
-                            if abs(val[A] + (val[B] - val[A]) * f - val[ids[k]]) < 2.2: best[j] = (d, A, B, f)
-            for _, A, B, f in best.values(): pair[ids[k]].append((A, B, f)); joined += 1
+                            if abs(val[A] + (val[B] - val[A]) * f - val[ids[k]]) < 2.2 or forked(i, j, p): best[j] = (d, A, B, f, min(1, ((wide(i) + wide(j)) / 2 - .8 - d) / 2.5))
+            for _, A, B, f, u in best.values(): pair[ids[k]].append((A, B, f, u)); joined += 1
     start, before = list(val), kink()
     for _ in range(turns):
         for n in range(len(val)):
@@ -126,11 +136,52 @@ def smooth(R, ways, at, node, turns=300):
             t = w = 0
             for m, a in nb[n]: t += val[m] * a; w += a
             t /= w
-            if pair[n]: q = sum(val[A] + (val[B] - val[A]) * f for A, B, f in pair[n]) / len(pair[n]); t = .35 * t + .65 * q
+            if pair[n]: m = sum(u for *_, u in pair[n]) or 1e-9; q = sum((val[A] + (val[B] - val[A]) * f) * u for A, B, f, u in pair[n]) / m; m = .65 * min(1, m); t = (1 - m) * t + m * q   # the hold on each other fades as they part
             val[n] = max(G[n], .025 * start[n] + .975 * t) if len(nb[n]) > 1 or pair[n] else val[n]
+    # Kinks left where a road rests on a fixed height: share each one out over its three points until none is sharper than LIM.
+    LIM = .025; three = []
+    for i, ids in first.items():
+        S = R[i][0]
+        if ways[i][0]["highway"] in SHORT or R[i][5]: continue
+        three += [(a, b, c, 1 / max(3, S[k] - S[k - 1]), 1 / max(3, S[k + 1] - S[k])) for k, (a, b, c) in enumerate(zip(ids, ids[1:], ids[2:]), 1) if len({a, b, c}) == 3]
+    for m, v in enumerate(nb):                               # and where one road simply goes on as the next
+        if len(v) == 2 and v[0][0] != v[1][0] and m not in v[0][:1] + v[1][:1]: three.append((v[0][0], m, v[1][0], min(1 / 3, v[0][1]), min(1 / 3, v[1][1])))
+    for turn in range(250):
+        for a, b, c, s, t in (three if turn % 2 else reversed(three)):
+            bend = (val[c] - val[b]) * t - (val[b] - val[a]) * s; lim = LIM * .5 * (1 / s + 1 / t) / 6; e = bend - lim if bend > lim else bend + lim if bend < -lim else 0
+            if not e: continue
+            fa, fb, fc = a not in pin, b not in pin, c not in pin; q = fa * s * s + fb * (s + t) ** 2 + fc * t * t
+            if not q: continue
+            e *= .9 / q
+            if fa: val[a] = max(G[a], val[a] - e * s)
+            if fb: val[b] = max(G[b], val[b] + e * (s + t))
+            if fc: val[c] = max(G[c], val[c] - e * t)
     for i, ids in first.items():
         if not R[i][5]: R[i][4][:] = [max(g, val[n]) for n, g in zip(ids, R[i][3])]
     return before, kink(), joined
+
+
+def neighbours(R, ways, skip, ground, datum, road_width, far=16):
+    """Roads just outside each cell, [id, half width, on a driveway, points], so that kerbs, walls and lines near the edge stop for them too."""
+    out = collections.defaultdict(list); W, H = .0064 * KX, .005 * KY
+    where = lambda x, y: (math.floor((38.627 + y / KY) / .005), math.floor((-90.191 + x / KX) / .0064))
+    for i, (t, p) in ways.items():
+        k = t["highway"]
+        if i in skip or k in ("footway", "cycleway", "path", "pedestrian", "track"): continue
+        up = i in R; Q = [(x, y, z - g, g + datum) for (x, y), g, z in zip(R[i][1], R[i][3], R[i][4])] if up else p; w = road_width(t, max(WIDE[k], float(t["lanes"]) * 3.4 if str(t.get("lanes", "")).isdigit() else 0)) / 2; per = collections.defaultdict(list)
+        for n, (a, b) in enumerate(zip(Q, Q[1:])):
+            own = where((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+            for di in (-1, 0, 1):
+                for dj in (-1, 0, 1):
+                    c = own[0] + di, own[1] + dj; x0, y0 = (c[1] * .0064 + 90.191) * KX, (c[0] * .005 - 38.627) * KY
+                    if c != own and up and max(a[0], b[0]) > x0 - far and min(a[0], b[0]) < x0 + W + far and max(a[1], b[1]) > y0 - far and min(a[1], b[1]) < y0 + H + far: per[c].append(n)
+                    elif not up and max(a[0], b[0]) > x0 - far and min(a[0], b[0]) < x0 + W + far and max(a[1], b[1]) > y0 - far and min(a[1], b[1]) < y0 + H + far and not (max(q[0] for q in p) > x0 and min(q[0] for q in p) < x0 + W and max(q[1] for q in p) > y0 and min(q[1] for q in p) < y0 + H): per[c].append(n)
+        for c, N in per.items():
+            run = []
+            for n in N + [None]:
+                if run and n != run[-1] + 1 if n is not None else run: out[f"{c[0]}_{c[1]}"].append([i, round(w, 2), int(k == "service"), [[round(v, 2) for v in q] for q in Q[run[0]:run[-1] + 2]]]); run = []
+                if n is not None: run.append(n)
+    return out
 
 
 def centre_lines(R, ways):
@@ -156,7 +207,7 @@ def main(check=False):
         if f.stem.startswith("ids"): continue
         files[f.stem] = json.loads(f.read_text())
         for r in files[f.stem].get("roads", []): old[r["id"]].append(r["pts"]); meta[r["id"]] = r
-    listed = set(json.loads((D / "raised.json").read_text())); skip = listed - set(old)     # models of their own, or left flat on purpose
+    listed = set(json.loads((D / "raised.json").read_text())); skip = listed & MODELS
     node = lambda p: (round(p[0], 1), round(p[1], 1)); at = collections.defaultdict(list)
     for i, (t, p) in ways.items():
         if i not in skip:
@@ -273,6 +324,45 @@ def main(check=False):
             if len(near) == 1: chord, d = near[0][1], near[0][1] - near[0][2]; u = abs(s - near[0][0])
             else: (a, za, ma), (b, zb, mb) = near; f = (s - a) / ((b - a) or 1); chord = za + (zb - za) * f; d = (za - ma) + ((zb - mb) - (za - ma)) * f; u = min(s - a, b - s)
             z = Z[k] + d if known[i][k] else chord; Z[k] = max(G[k], min(max(z, chord - .03 * u), chord + .05 * u))
+    # Bridges that cross another road: free height below them.
+    floor, tight, crossing = {}, 0, collections.defaultdict(list)
+    for i, (t, p) in ways.items():
+        if i in skip: continue
+        for k, (a, b) in enumerate(zip(p, p[1:])):
+            for gx in range(int(min(a[0], b[0]) // 40), int(max(a[0], b[0]) // 40) + 1):
+                for gy in range(int(min(a[1], b[1]) // 40), int(max(a[1], b[1]) // 40) + 1): crossing[gx, gy].append((i, a, b))
+    num0 = lambda v: float(v) if str(v or "").lstrip("-").replace(".", "", 1).isdigit() else 0
+    def height(j, x, y):
+        if j not in R: return ground(x, y)
+        S, P, V, G, Z, _ = R[j]; k = min(range(len(P)), key=lambda k: (P[k][0] - x) ** 2 + (P[k][1] - y) ** 2); return Z[k]
+    def rank(i): t = ways[i][0]; return (num0(t.get("layer")) or (1 if isbridge(t) else 0), isbridge(t), i in R)
+    need = {}
+    for i, (S, P, V, G, Z, river) in R.items():
+        if river or not isbridge(ways[i][0]): continue
+        done = set()
+        for k in range(1, len(P)):
+            a, b = P[k - 1], P[k]
+            for gx in {int(a[0] // 40), int(b[0] // 40)}:
+                for gy in {int(a[1] // 40), int(b[1] // 40)}:
+                    for j, c, d in crossing[gx, gy]:
+                        if j == i or (j, k) in done or rank(j) >= rank(i): continue
+                        r = (b[0] - a[0], b[1] - a[1]); q = (d[0] - c[0], d[1] - c[1]); det = r[0] * q[1] - r[1] * q[0]
+                        if abs(det) < 1e-6: continue
+                        u = ((c[0] - a[0]) * q[1] - (c[1] - a[1]) * q[0]) / det; v = ((c[0] - a[0]) * r[1] - (c[1] - a[1]) * r[0]) / det
+                        if not (0 <= u <= 1 and 0 <= v <= 1): continue
+                        x, y = a[0] + r[0] * u, a[1] + r[1] * u
+                        if abs(det) < .26 * math.hypot(*r) * math.hypot(*q): continue          # lanes that merge, not a crossing
+                        if any(j in at[node(P[m])] and abs(S[m] - S[k]) < 60 for m in V): continue
+                        done.add((j, k)); kind = ways[j][0]["highway"]; free = 2.6 if kind in ("footway", "path", "pedestrian", "cycleway", "track") else 4.2 if kind in SHORT else CLEAR
+                        z = height(j, x, y) + free + (.5 if ways[i][0]["highway"] in SHORT else DECK); have = Z[k - 1] + (Z[k] - Z[k - 1]) * u
+                        if z > have + .1:
+                            tight += 1; half = (WIDE[kind] / 2 + 1) / max(.35, abs(det) / (math.hypot(*r) * math.hypot(*q))); z = min(z, have + 7)
+                            for m in range(len(P)):
+                                if abs(S[m] - (S[k - 1] + (S[k] - S[k - 1]) * u)) <= half + STEP: need[i, m] = max(need.get((i, m), -99), z)
+    for (i, m), z in need.items():
+        S, P, V, G, Z, _ = R[i]; floor[i, m] = z
+        for k in range(len(S)): Z[k] = max(Z[k], z - SHORT.get(ways[i][0]["highway"], .05) * abs(S[k] - S[m]))
+    print("bridges too low over another road, raised:", tight, flush=True)
     # Ramps: ground roads that meet a high point come down from it.
     top = {}; heap = []
     for q in seen:
@@ -340,15 +430,22 @@ def main(check=False):
             if q > .15 and Z[b] - G[b] > 1 and ways[i][0]["highway"] not in SHORT: print("STEEP", i, ways[i][0].get("name"), ways[i][0]["highway"], round(q, 2), [round(v) for v in P[b]], "len", round(S[-1]), "above ground", round(Z[b] - G[b], 1), round(Z[b - 1] - G[b - 1], 1), "measured" if i in old else "ramp")
     print("ramps added:", ramps, " roads with a stretch over 16 percent:", steep, " After:", loose(), flush=True)
 
-    print("change of grade per 6 m, percent (middle, 95, 99, 99.9 of 100 points), before / after, points beside another road:", *smooth(R, ways, at, node), flush=True)
+    for i, (S, P, V, G, Z, river) in R.items():              # the ground must not come through at the edges of the road
+        h = WIDE[ways[i][0]["highway"]] / 2
+        if river: continue
+        for k in range(1, len(P) - 1):
+            a, b = P[k - 1], P[k + 1]; L = math.dist(a, b) or 1; nx, ny = -(b[1] - a[1]) / L * h, (b[0] - a[0]) / L * h
+            top = max(ground(P[k][0] + nx * f, P[k][1] + ny * f) for f in (-1, -.5, .5, 1)) - .12
+            if G[k] < top: floor[i, k] = max(floor.get((i, k), -99), min(top, G[k] + .9, G[k] + .04 * min(S[k], S[-1] - S[k])))
+    print("change of grade per 6 m, percent (middle, 95, 99, 99.9 of 100 points), before / after, points beside another road:", *smooth(R, ways, at, node, floor), flush=True)
     centre_lines(R, ways)
     for i in [i for i, o in R.items() if max(z - h for z, h in zip(o[4], o[3])) <= .3]: del R[i]          # back on the ground: drawn as ordinary streets
     per = collections.defaultdict(list); cell = lambda a, b: f"{math.floor((38.627 + (a[1] + b[1]) / 2 / KY) / .005)}_{math.floor((-90.191 + (a[0] + b[0]) / 2 / KX) / .0064)}"
     num = lambda v: float(v) if str(v or "").replace(".", "", 1).isdigit() else 0
     for i, (S, P, V, G, Z, _) in sorted(R.items()):
-        t = ways[i][0]; m = meta.get(i); k = t["highway"]
-        head = {q: v for q, v in m.items() if q != "pts"} if m else {"id": i, "kind": k, "bridge": bool(t.get("bridge")), "width": max(WIDE[k], num(t.get("lanes")) * 3.5 if k != "footway" else 0), "tags": {q: t[q] for q in ("name", "lanes", "oneway") if q in t}}
-        head.pop("own", None); own = [385, 9999] if i == BIKE else OWN.get(t.get("bridge:name")) or OWN.get(t.get("name"))
+        t = ways[i][0]; m = meta.get(i); k = t["highway"]; usual = max(WIDE[k], num(t.get("lanes")) * 3.5 if k != "footway" else 0)
+        head = {q: v for q, v in m.items() if q != "pts"} if m else {"id": i, "kind": k, "bridge": bool(t.get("bridge")), "width": usual, "tags": {q: t[q] for q in ("name", "lanes", "oneway") if q in t}}
+        head["width"] = round(road_width(t, usual), 1); head.pop("own", None); own = [385, 9999] if i == BIKE else OWN.get(t.get("bridge:name")) or OWN.get(t.get("name"))
         if own and t.get("bridge"): head["own"] = own
         pts = [[round(x, 1), round(y, 1), round(max(0, z - h), 2), round(h + datum, 2)] for (x, y), h, z in zip(P, G, Z)]; run, was = [], None
         for a, b in zip(pts, pts[1:]):
@@ -358,11 +455,12 @@ def main(check=False):
                 run, was = [a], c
             run.append(b)
         if len(run) > 1: per[was].append({**head, "pts": run})
+    beyond = neighbours(R, ways, skip, ground, datum, road_width)
     some = next(iter(files.values())); lost = 0
-    for c in set(files) | set(per):
+    for c in set(files) | set(per) | {c for c in beyond if (ROOT / "data/derived/lidar" / f"{c}.json").exists()}:
         if c not in files and not (ROOT / "data/derived/lidar" / f"{c}.json").exists(): lost += 1; continue
         rail = [r for r in files.get(c, {}).get("roads", []) if r["id"] not in ways and not any(sum(beside(q, l) for q in r["pts"]) > .6 * len(r["pts"]) for l in RAILS)]
-        (F / f"{c}.json").write_text(json.dumps({"dataset": files.get(c, some).get("dataset"), "made_by": "scripts/lidar.py raised_roads(), joined up by scripts/decks.py", "roads": rail + per.get(c, [])}, separators=(",", ":")))
+        (F / f"{c}.json").write_text(json.dumps({"dataset": files.get(c, some).get("dataset"), "made_by": "scripts/lidar.py raised_roads(), joined up by scripts/decks.py", "roads": rail + per.get(c, []), "near": beyond.get(c, [])}, separators=(",", ":")))
     (D / "raised.json").write_text(json.dumps(sorted(skip | set(R)))); print("cells outside the detailed area:", lost)
 
 

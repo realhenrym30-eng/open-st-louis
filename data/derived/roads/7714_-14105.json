@@ -1,1 +1,1 @@
-{"dataset":"USGS_LPC_MO_StLouis_2017_LAS_2018","made_by":"scripts/lidar.py raised_roads(), joined up by scripts/decks.py","roads":[]}
+{"dataset":"USGS_LPC_MO_StLouis_2017_LAS_2018","made_by":"scripts/lidar.py raised_roads(), joined up by scripts/decks.py","roads":[],"near":[[149713804,2.25,1,[[-6335.0,-6275.19],[-6474.63,-6182.61]]],[1501611030,2.25,1,[[-6839.58,-6332.25],[-6824.3,-6343.2]]]]}

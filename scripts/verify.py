@@ -47,6 +47,13 @@ if cf.exists():
         if not (ROOT / "evidence" / r).exists(): errors.append(f"city: evidence/{r} missing")
     if not cj["lidar"].get("flown"): warnings.append("city: lidar flight dates unknown")
 
+# A road listed as raised must be drawn by some file, or it is missing from the map.
+rf = ROOT / "data" / "city" / "raised.json"
+if rf.exists():
+    from decks import MODELS
+    drawn = {r["id"] for f in (ROOT / "data/derived/roads").glob("[0-9]*_*.json") for r in json.loads(f.read_text())["roads"]}
+    for i in sorted(set(json.loads(rf.read_text())) - drawn - MODELS): errors.append(f"road {i} is listed as raised but nothing draws it")
+
 # Every hand-built landmark needs an evidence record.
 for i in re.findall(r"^\s*\{ id: '([^']+)'", "\n".join(f.read_text() for f in sorted((ROOT / "viewer" / "landmarks").glob("*.js"))), re.M):
     if not (ROOT / "evidence" / f"landmark-{i}.json").exists(): errors.append(f"landmark {i}: no evidence record")

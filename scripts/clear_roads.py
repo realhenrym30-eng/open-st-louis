@@ -10,6 +10,8 @@ import json, math, sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
+from roadwidth import road_width
+
 ROOT = Path(__file__).resolve().parent.parent
 KX, KY = 111320 * math.cos(math.radians(38.627)), 110950
 WIDTH = {"motorway": 12, "trunk": 12, "primary": 13, "secondary": 11, "tertiary": 10, "residential": 8, "unclassified": 7, "living_street": 6, "service": 4.5,
@@ -22,11 +24,9 @@ def xy(q): la, lo = (q if isinstance(q, list) else (q["lat"], q["lon"])); return
 
 def width(t):
     k = t["highway"]
-    try: return float(t["width"])
-    except (KeyError, ValueError): pass
     try: n = int(t.get("lanes", "0").split(";")[0])
     except ValueError: n = 0
-    return max(n * 3.35, 5.5) if n > 0 and WIDTH[k] > 5 else WIDTH[k]
+    return road_width(t, max(n * 3.35, 5.5) if n > 0 and WIDTH[k] > 5 else WIDTH[k])
 
 
 def inside(x, y, r):
@@ -34,6 +34,23 @@ def inside(x, y, r):
     for (ax, ay), (bx, by) in zip(r, r[-1:] + r[:-1]):
         if (ay > y) != (by > y) and x < (bx - ax) * (y - ay) / (by - ay) + ax: c = not c
     return c
+
+
+is_building = lambda t: t.get("building", "no") != "no" or t.get("building:part", "no") != "no"
+
+
+def outer_rings(e):
+    """Outer rings of a mapped multipolygon, put together from their pieces in the same order as ringsOf in viewer/geometry.js."""
+    open_, done = [[xy(q) for q in m["geometry"]] for m in e.get("members", []) if m.get("role") == "outer" and m.get("geometry")], []
+    same = lambda a, b: math.dist(a, b) < .05
+    while open_:
+        r = open_.pop(0)
+        while not same(r[0], r[-1]):
+            k = next((k for k, q in enumerate(open_) if any(same(r[-1], p) for p in (q[0], q[-1]))), None)
+            if k is None: break
+            q = open_.pop(k); r += q[1:] if same(r[-1], q[0]) else q[-2::-1]
+        if len(r) > 3 and same(r[0], r[-1]): done.append(r)
+    return done
 
 
 def one(name):
@@ -45,13 +62,15 @@ def one(name):
             if not f.exists(): continue
             for e in json.loads(f.read_text(encoding="utf8")).get("elements", []):
                 t = e.get("tags") or {}
+                if e["type"] == "relation" and di == dj == 0 and is_building(t):
+                    for n, r in enumerate(outer_rings(e)): builds.append((f"r{e['id']}.{n}", False, t, r))
                 if e["type"] != "way" or e["id"] in seen or not e.get("geometry"): continue
-                if t.get("highway") in WIDTH and t.get("area") != "yes" and t.get("tunnel") in (None, "no"):
+                if t.get("highway") in WIDTH and t.get("area") != "yes" and t.get("tunnel") in (None, "no", "building_passage"):
                     seen.add(e["id"]); p = [xy(q) for q in e["geometry"]]; h = width(t) / 2; up = t.get("bridge") not in (None, "no")
                     for a, b in zip(p, p[1:]):
                         for gx in range(int((min(a[0], b[0]) - h) // G), int((max(a[0], b[0]) + h) // G) + 1):
                             for gy in range(int((min(a[1], b[1]) - h) // G), int((max(a[1], b[1]) + h) // G) + 1): grid.setdefault((gx, gy), []).append((*a, *b, h, t["highway"] == "service", e["id"], up))
-                elif di == dj == 0 and t.get("building", "no") != "no": seen.add(e["id"]); builds.append((f"w{e['id']}", False, t, [xy(q) for q in e["geometry"]]))
+                elif di == dj == 0 and is_building(t): seen.add(e["id"]); builds.append((f"w{e['id']}", False, t, [xy(q) for q in e["geometry"]]))
     f = ROOT / f"data/derived/footprints/{name}.json"
     if f.exists():
         for e in json.loads(f.read_text(encoding="utf8"))["elements"]:
@@ -85,9 +104,9 @@ def main():
                     if pub > 6 and (pub > .08 * a or a < 600) or drv > .35 * a or high > 6: gone[k] = (name, a, pub, drv, high, at)
                     else:
                         small.append((k, round(a), pub, drv))
-                        if pub > 4 and segs: gates[k] = segs
+                        if (pub > 4 or drv > 25) and segs: gates[k] = segs
                 elif t.get("building") != "roof":
-                    if pub > 4 and segs: gates[k] = segs
+                    if (pub > 4 or drv > 25) and segs: gates[k] = segs
                     if pub > 4: mapped.append((round(pub), k, t, round(a), ids[:4], round(high), at))
     print(f"{len(gone)} lidar-found shapes stand on a road ({sum(v[1] > 400 for v in gone.values())} over 400 m2); {len(small)} only touch one; {len(mapped)} mapped buildings reach over a public road; {len(gates)} get a gate")
     if check:
