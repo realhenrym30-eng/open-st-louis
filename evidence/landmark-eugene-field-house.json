@@ -1,0 +1,13 @@
+{
+  "claim": "Eugene Field House. Outline: OpenStreetMap. Main heights: 2017 USGS lidar. Walls, windows, doors and colours drawn while looking at Street View.",
+  "url": "https://www.openstreetmap.org/way/201372549",
+  "locator": "building outline, by OpenStreetMap id",
+  "credit": "OpenStreetMap contributors (ODbL); USGS 3DEP lidar, 2017",
+  "drawn_by_hand": "Window counts, ornament and the sides not seen.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/fifty.js",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "Google Street View from the street beside it, looked at on 25 December 2026 for appearance only; nothing copied, traced or measured"
+  ]
+}
