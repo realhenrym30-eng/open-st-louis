@@ -1,0 +1,19 @@
+{
+  "claim": "Thomas F. Eagleton U.S. Courthouse: pale stone slabs round a drum of piers under a low dark metal dome. Outline and 170 m height: OpenStreetMap. Wings 25.3 m, slabs 143.8 m, end bays about 126 m, drum about 158 m, area above the drum 166.2 m on average: 2017 USGS lidar.",
+  "url": "https://commons.wikimedia.org/wiki/File:Thomas_Eagleton_courthouse_from_the_west.jpg",
+  "locator": "the photo itself, for materials and what is there",
+  "credit": "Wikimedia Commons, CC BY-SA 4.0; photographer: needs checking",
+  "drawn_by_hand": "Window and pier counts, depth of the centre slots, height of the round entrances, wing windows, dome seams and mast. The dome curve (about 50 m across, 11 m high) is a fit to the lidar average and the mapped height, not a direct measurement.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/eagleton.js",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "https://commons.wikimedia.org/wiki/File:Thomas_Eagleton_courthouse_from_the_west.jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:The_Thomas_Eagleton_courthouse_seen_from_enterprise_center.jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Thomas_F._Eagleton_U.S._Courthouse_(2010-A).jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Thomas_F._Eagleton_U.S._Courthouse_(2012).jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Thomas_F._Eagleton_U.S._Courthouse_(2013-A).jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Thomas_F._Eagleton_U.S._Courthouse_from_the_St._Louis_Citygarden_(2012).jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Thomas_F._Eagleton_U.S._Courthouse_from_the_St._Louis_Citygarden_(2016).jpg (openly licensed, looked at for appearance only)"
+  ]
+}

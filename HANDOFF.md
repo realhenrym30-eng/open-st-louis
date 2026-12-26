@@ -49,6 +49,9 @@ Murals, posters, logos, mascots and statues are our own simple versions, not cop
 **Added after version 8, on the owner's computer** (published at https://github.com/realhenrym30-eng/open-st-louis, public page https://realhenrym30-eng.github.io/open-st-louis/; the owner wants every finished step pushed there)
 - `washu.js`: Brookings Hall, Ridgley, Cupples I, Busch, Duncker, January, Holmes Lounge, the quad and the east steps. Brookings was compared with `Brookings.jpg` from the same camera angle. The east front has not been compared with a photo.
 - `riverfront.js`: Old Cathedral, and an open covered footbridge at Walnut Street in place of a false building that stood on the highway. That the bridge has an open canopy is inferred. A landmark can now list `roads: [...]`, raised road ids that `main.js` then leaves out.
+- `eagleton.js`: Eagleton Courthouse, whole building, because the owner asked for the dome to be fixed. The dome is a curve fitted to the lidar average and the mapped 170 m, not measured. Compared with the photo from the west.
+
+**Asked for next by the owner**: Ladue High School, "super realistic", with a fully modelled interior. Mark any interior layout that no public source confirms as our own guess.
 
 ## Next task in detail: Washington University
 
