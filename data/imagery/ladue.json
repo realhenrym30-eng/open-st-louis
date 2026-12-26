@@ -1,0 +1,23 @@
+{
+ "file": "ladue.jpg",
+ "box_swne": [
+  38.63,
+  -90.4064,
+  38.645,
+  -90.38080000000001
+ ],
+ "size": [
+  3712,
+  2775
+ ],
+ "metres_per_pixel": 0.6,
+ "source_pixels": "about 0.6 m",
+ "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+ "credit": "Aerial imagery: USGS The National Map, USDA NAIP (public domain)",
+ "downloaded": "2026-12-25",
+ "flown": [
+  "2022-06-18",
+  "2022-06-18"
+ ],
+ "made_by": "scripts/imagery.py"
+}

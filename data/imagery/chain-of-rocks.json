@@ -1,0 +1,23 @@
+{
+ "file": "chain-of-rocks.jpg",
+ "box_swne": [
+  38.75,
+  -90.1888,
+  38.765,
+  -90.1632
+ ],
+ "size": [
+  3712,
+  2775
+ ],
+ "metres_per_pixel": 0.6,
+ "source_pixels": "about 0.6 m",
+ "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+ "credit": "Aerial imagery: USGS The National Map, USDA NAIP (public domain)",
+ "downloaded": "2026-12-25",
+ "flown": [
+  "2019-09-23",
+  "2022-06-18"
+ ],
+ "made_by": "scripts/imagery.py"
+}

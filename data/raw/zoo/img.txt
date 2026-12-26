@@ -1,0 +1,1 @@
+https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer/exportImage?bbox=-90.29609371047488,38.63132627309599,-90.28413556398759,38.637725552050476&bboxSR=4326&imageSR=4326&size=3120,2130&format=jpg&f=image

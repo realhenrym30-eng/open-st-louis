@@ -1,0 +1,23 @@
+{
+ "file": "downtown.jpg",
+ "box_swne": [
+  38.615,
+  -90.2144,
+  38.64,
+  -90.176
+ ],
+ "size": [
+  4096,
+  3402
+ ],
+ "metres_per_pixel": 0.82,
+ "source_pixels": "about 0.6 m",
+ "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+ "credit": "Aerial imagery: USGS The National Map, USDA NAIP (public domain)",
+ "downloaded": "2026-12-25",
+ "flown": [
+  "2019-08-28",
+  "2022-06-18"
+ ],
+ "made_by": "scripts/imagery.py"
+}

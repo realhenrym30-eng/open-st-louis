@@ -1,0 +1,23 @@
+{
+ "file": "carondelet.jpg",
+ "box_swne": [
+  38.550000000000004,
+  -90.25280000000001,
+  38.565,
+  -90.23360000000001
+ ],
+ "size": [
+  2752,
+  2743
+ ],
+ "metres_per_pixel": 0.61,
+ "source_pixels": "about 0.6 m",
+ "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+ "credit": "Aerial imagery: USGS The National Map, USDA NAIP (public domain)",
+ "downloaded": "2026-12-25",
+ "flown": [
+  "2019-08-28",
+  "2022-06-18"
+ ],
+ "made_by": "scripts/imagery.py"
+}

@@ -1,0 +1,92 @@
+# Handoff notes
+
+Written 25 December 2026, 10:30 pm (St. Louis), from the cloud session that built versions 4 to 8. This folder is the newest copy.
+
+## What this is
+
+A 3D model of St. Louis that runs in the browser from files in this folder. Three.js r170, no build step, no live servers. Python scripts prepare the data. It is for the owner's own use and is not for sale.
+
+## What the owner asked for (standing instructions)
+
+- Real places in their real positions. "All should be accurate locations." "Make the models actually accurate and the buildings textured like the real ones."
+- Keep the evidence and provenance rules in `AGENTS.md`. Everything stays in the folder; nothing may depend on a live server.
+- Look: like rezone.basil.place, not like Google's 3D data.
+- Compare a render with his photo **from the same camera angle** before sending it. He has twice sent work back because it didn't look like the photo.
+- Be efficient: few screenshots, test before sending. Send pictures after each step.
+- Keep adding places until he says stop. Clayton comes last.
+
+### Priority order
+
+1. The Loop from his video (done, see below; corrections welcome).
+2. **Washington University, "as the RIGHT COLOR and also hand modelled".** Not started in code. He has asked three times. Do this next.
+3. Every landmark that still uses an automatic lidar model: the 56 in `data/derived/places.json` (4 of them are WashU).
+4. Rest of the zoo (list below).
+5. City-wide business signs from `data/raw/business.json` (3,027 names from OpenStreetMap).
+6. More realistic ordinary buildings.
+7. "Make Clayton actually look like Clayton", last.
+
+### Photos and Street View
+
+He gives Street View screenshots and recordings as reference. Agreed rule: **look at them for materials, colours and what is there; don't copy pixels, trace or measure from them.** Positions come from OpenStreetMap, heights from USGS lidar, ground pictures from NAIP aerials. List each reference in the matching `evidence/` record (`looked_at` or `photos_looked_at`). His pictures are not in this folder; he can attach them again.
+
+Murals, posters, logos, mascots and statues are our own simple versions, not copies of the real artwork. The Hi-Pointe gas station has an original "HI-POINTE" sign instead of the Amoco one for the same reason.
+
+## Done in this session
+
+**Speed**
+- Ordinary windows no longer draw a room behind the glass. Only shop windows within about 40 m do (`surfaces.js` `seeInside` / `litPanes`, `textures.js` `nearW`).
+- `kit.js` `build()` cuts big models into tiles and size classes. `main.js` `tickDetail()` hides pieces too small to see, swaps far trees for simpler ones, hides far parked cars.
+- Shadows redraw every third frame. `keepPace()` lowers the drawing resolution when frames come slowly.
+- 24 detailed cells load at once instead of 30.
+- Triangles drawn per frame at the zoo: 9.5 million before, about 3.7 million plus shadows now. Measured in a software renderer, so real frame rates on the owner's computer are **not known**. Ask him.
+
+**Controls**: H key or the top-right button hides the controls. The map credit stays, because the data licences ask for it.
+
+**Zoo** (`zoo.js`, `zoo-wild.js`): Polar Bear Point rocks, sail and glass; the open-air penguin cove (moved to its mapped place); the zoo side of the Living World with the Wetterau Pavilion; River Camp and café; River's Edge exit cave with fish tank; elephant overlooks; Sun Bear Forest; planting beds, shrubs, tables, booths.
+
+**The Loop** (`loop-fronts.js`): about 60 fronts written by hand from the owner's September 2026 video; mapped trolley tracks (`TRACKS` in `loop-data.js`); stops, planters, paving, string lights, people (`people.js`); City Hall and the roundabout; new car bodies (`car()` in `loop.js`, also used by all traffic).
+
+## Next task in detail: Washington University
+
+Campus box in local metres: x -10880 to -9500, y 1880 to 2590. List it with `python tools/buildings.py -10880 1880 -9500 2590` (gives id, name, size, wing width, lidar height).
+
+Two openly licensed photos on Wikimedia Commons were looked at: `File:Brookings.jpg` and `File:Ridgley Hall - West Brookings Quadrangle at Washington University in St. Louis.jpg`. What they show:
+
+- **Stone**: warm red-brown to rose granite in rough, uneven blocks, with darker and paler blocks mixed. Trim is pale limestone, cream to light grey. `surfaces.js` already has a `rose` granite; check it against the photos, because the colour is the owner's main complaint.
+- **Roofs**: grey-green slate, long low ridges, tall red-brown chimneys with stone caps.
+- **Brookings Hall** (`w44076778`, courtyard side): four octagonal towers with stone corner blocks and pale battlemented tops around a central block; pointed arch passage with a carved stone band above; two tall stone-mullioned windows; round clock over them; battlements; flags on two towers. Two-storey wings either side with grouped white-framed windows in stone surrounds, a stone band between floors, dark downpipes.
+- **Ridgley Hall**: open arcade of round arches in limestone at ground level with round medallions between arches; tall paired stone-mullioned windows above in granite; battlemented limestone parapet; central bay with paired columns and a curved pediment.
+- **Quad**: brick paths in red herringbone, lawns, stone benches, double-globe lamp posts on reddish posts.
+
+Order: Brookings and its quad (Cupples I, Busch, Ridgley, Duncker/Eads, Holmes Lounge), Graham Chapel, Olin Library, Danforth University Center, Mallinckrodt, Simon, Seigle, Anheuser-Busch Hall, the East End (Weil, Sumers Welcome Center, Kemper, Jubel, McKelvey, Schnuck Pavilion), then the South 40 houses. Weil, Jubel and McKelvey were built after the 2017 lidar flight, so their heights must be estimated and marked as such.
+
+A workable method: a shared Gothic wall-and-roof builder fed by the mapped outline. For wings of even width, `k.prism('slate', offset(ring, .4), eave, ridge, { top: offset(ring, -wing / 2) })` gives a correct hipped roof; add gables, towers and chimneys by hand on top.
+
+After adding a landmark's `keys` to `list-city.js`, run:
+`python -c "import sys;sys.path.insert(0,'scripts');import pilot;pilot.outlines()"`
+or the automatic building will stay on top of the hand-made one.
+
+## Known gaps
+
+- Zoo, not yet checked against photos: Grizzly Ridge; fronts of the Herpetarium and Primate House; hippo, rhino, cheetah, hyena and painted dog yards; elephants, big cats and antelope still look like toys; several generic buildings.
+- Loop: LOCAL on Delmar, The Link and Everly have heights estimated from storeys. `LOOP NOODLE HOUSE`, `KINGSIDE EXPRESS`'s awning, `REVOLVING SUSHI` wording and window posters are our reading of blurry frames or invented; check before treating as fact. The south kerb between Skinker and the Pageant shows pale aerial patches next to the pavement.
+- Loop, not in the video: the block east of 6099 Delmar, side streets and the backs of buildings.
+- Most evidence records still have an empty `date_checked`. `verify.py` lists them as warnings, not errors.
+- Memory: zoo plus Loop plus downtown in one visit used about 2.4 GB in the test browser. Freeing far landmarks in `tickMarks()` would help.
+
+## Tools
+
+- `tools/render.mjs`: pictures from any camera. Frames: `world`, `zoo`, `loop`, `campus`. Example from the last check: `node tools/render.mjs pictures "salt-smoke loop -256,-4,2.6 -252,20" "penguins zoo -42.5,130.5,2.4 -53,146"`. Settings: `CHROME` = browser path, `SOFTWARE=1` = no graphics card, `URL` = other address.
+- `tools/buildings.py`: list mapped buildings in a box with heights.
+- `scripts/` rebuilds the data (see `BUILD.md`). `data/raw/lidar` (5 GB), `data/raw/city` and `data/raw/overpass` are left out of the zip; the scripts download them again when needed. `data/raw/zoo`, `business.json` and `rail.json` are included.
+
+## Modelling notes that save time
+
+- `k.at(u, v, fn)` puts everything inside `fn` at the ground height of that point. Use it for every separate object on hilly sites.
+- `face(k, u, v, y, dir, s => ...)`: in `s`, +x runs along the wall and -v points out of it. `dir` is the way the wall faces: 0 east, 90 north, -90 south.
+- `k.sphere` scale order is across, up, depth. Signs wider than 6 times their height stretch.
+- Very large models: set `k.big = true` right after `new Kit()`, or building them can run out of memory.
+- Loose triangles from `k.tri` should sit inside `k.part(() => ...)` so the distance rules know their size.
+- `k.mute = .82` softens flat paint and awning colours; without it they come out too bright.
+- An unknown material name prints "skipped: no material called ..." in the console.
+- New material that is not a plain wall: add its name to the exclusion list next to `weather(m)` in `surfaces.js`, or it gets rain streaks.

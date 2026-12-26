@@ -1,0 +1,19 @@
+{
+  "claim": "Building outlines, business names and addresses: OpenStreetMap, 2026. Heights: 2017 USGS lidar. Tivoli, Pageant, Pin-Up Bowl, Subterranean Books block, University City Building, lamps and trolley drawn while looking at openly licensed photos on Wikimedia Commons.",
+  "url": "https://commons.wikimedia.org/wiki/Category:Delmar_Loop",
+  "locator": "needs checking: find the exact passage for each size and date in the claim",
+  "credit": "commons.wikimedia.org",
+  "drawn_by_hand": "Every front from the public library to Skinker and on to Hodiamont is written by hand in viewer/landmarks/loop-fronts.js. Outlines, shop names and addresses, trolley tracks, roundabout: OpenStreetMap. Heights: 2017 lidar; LOCAL on Delmar, The Link and Everly were built later or lack lidar, so their heights are estimated from storeys. Murals, posters, lettering, the Blueberry Hill rooftop sign, window displays, planters, people and parked cars are our own simple stand-ins.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "Wikimedia Commons: Tivoli_delmar.jpg",
+    "Wikimedia Commons: The_Pageant.jpg",
+    "Wikimedia Commons: Pin-Up Bowl",
+    "Wikimedia Commons: Delmar Blvd west of Limit Ave (2018)",
+    "Wikimedia Commons: Loop Trolley car 001 (2018)",
+    "Google Street View screenshots (September 2026) and a 167-second Street View screen recording along Delmar, supplied by the project owner on 25 December 2026. Looked at for appearance only: no pixels copied, nothing traced or measured."
+  ],
+  "note": "Photos were used only to judge shapes and colours. Business names and positions come from OpenStreetMap; signs are redrawn in plain lettering."
+}

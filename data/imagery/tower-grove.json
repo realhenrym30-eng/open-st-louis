@@ -1,0 +1,23 @@
+{
+ "file": "tower-grove.jpg",
+ "box_swne": [
+  38.6,
+  -90.2912,
+  38.62,
+  -90.24000000000001
+ ],
+ "size": [
+  4096,
+  2041
+ ],
+ "metres_per_pixel": 1.09,
+ "source_pixels": "about 0.6 m",
+ "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+ "credit": "Aerial imagery: USGS The National Map, USDA NAIP (public domain)",
+ "downloaded": "2026-12-25",
+ "flown": [
+  "2022-06-18",
+  "2022-06-18"
+ ],
+ "made_by": "scripts/imagery.py"
+}

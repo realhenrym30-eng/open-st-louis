@@ -1,0 +1,23 @@
+{
+ "file": "cwe.jpg",
+ "box_swne": [
+  38.63,
+  -90.2784,
+  38.660000000000004,
+  -90.24640000000001
+ ],
+ "size": [
+  4096,
+  4899
+ ],
+ "metres_per_pixel": 0.68,
+ "source_pixels": "about 0.6 m",
+ "url": "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPImagery/ImageServer",
+ "credit": "Aerial imagery: USGS The National Map, USDA NAIP (public domain)",
+ "downloaded": "2026-12-25",
+ "flown": [
+  "2022-06-18",
+  "2022-06-18"
+ ],
+ "made_by": "scripts/imagery.py"
+}
