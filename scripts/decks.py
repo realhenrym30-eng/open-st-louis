@@ -3,14 +3,14 @@
   python scripts/decks.py            # after lidar.py, city.py and river.py; rewrites data/derived/roads and data/city/raised.json
   python scripts/decks.py --check    # only counts loose ends, writes nothing
 
-lidar.py measures raised roads one area at a time, so roads disagreed where areas meet, some pieces were missing, and
-side roads stayed on the ground beside a high end. Here all roads are one network:
-  1. every raised road gets one height profile along its whole mapped line (gaps are bridged in a straight line),
-  2. roads that share a mapped point get one height there,
-  3. a road that joins a high point from the ground ramps down from it at no more than 6 percent,
-  4. a raised road that simply ends comes down to the ground.
-Heights stay as measured by lidar except for the joins and ramps, and for the decks in RIVER, which are estimates:
-there the lidar saw cables, trusses or water instead of the road.
+lidar.py measures raised roads one area at a time. Areas disagreed where they meet, pieces were missing, and over some short
+bridges it had measured treetops or signs and run long ramps down from them. Here all roads are one network:
+  1. roads that are not bridges lie on the ground: the bare-earth elevation already contains their embankments,
+  2. a bridge starts and ends at the height of the road that leads to it (the measured height is kept where it agrees within 2.5 m),
+  3. bridges that share a mapped point get one height there, and no deck climbs more than 8 percent from its ends,
+  4. a road that joins a bridge above the ground comes down from it at no more than 6 percent (paths and driveways steeper),
+  5. bridges that lidar.py left out get a straight deck between their ends, and one that simply ends comes down to the ground.
+Heights in RIVER are estimates: there the lidar saw cables, trusses or water instead of the road.
 """
 import array, collections, gzip, heapq, itertools, json, math, pathlib, sys
 
@@ -26,6 +26,7 @@ RIVER = {
     "Stan Musial Veterans Memorial Bridge": [(449, 43), (890, 44.5), (1290, 41), (2392, 17)],
     "Doctor Martin Luther King Bridge": [(526, 36.2), (757, 38.4), (950, 39.6), (1110, 38), (1303, 31.5), (1736, 23)],
     "McKinley Bridge": [(-592, 29), (-189, 28), (71, 27.5), (324, 30.5), (584, 35), (749, 34.7), (1215, 26)],
+    "Old Chain of Rocks Bridge": [(848, 24), (1150, 35), (1300, 38.8), (1500, 41), (1700, 40), (2000, 34), (2239, 23.5)],   # smoothed from the lidar
     "New Chain of Rocks Bridge": [(934, 23), (1150, 31), (1400, 33), (1800, 30), (2511, 17)],
 }
 
@@ -58,6 +59,10 @@ BIKE = 6412513   # the bikeway hung on the side of McKinley Bridge: it takes the
 RAILS = [[(543, 285), (1307, 181)], [(18, 5165), (141, 5203), (640, 5358)],
          [(323, -1259), (1000, -1484)], [(323, -1257), (288, -1250), (234, -1254), (162, -1286), (106, -1339), (63, -1419), (43, -1519), (45, -1614), (-20, -1905), (-63, -2084)],
          [(323, -1257), (178, -1211), (14, -1154), (-68, -1115), (-155, -1062), (-234, -1012), (-269, -975), (-363, -855)]]
+
+
+isbridge = lambda t: t.get("bridge") not in (None, "no") and t.get("tunnel") in (None, "no")
+FLAT = {1331876916}   # a footbridge at the zoo that is only a ramp on the ground (see zoo.py)
 
 
 def beside(p, line, far=13):
@@ -109,10 +114,10 @@ def main(check=False):
 
     title = lambda t: t.get("bridge:name") or t.get("name")
     for i, (t, p) in ways.items():
-        if t.get("bridge") and title(t) in RIVER and i not in old: old[i] = []
+        if isbridge(t) and i not in old and i not in skip and i not in FLAT: old[i] = []
     R = {}
     for i, parts in old.items():
-        if i not in ways: continue
+        if i not in ways or not isbridge(ways[i][0]) and not check: continue
         t, p = ways[i]; S, P, V = line(p); G = [ground(*q) for q in P]; Z = [None] * len(P); grid = collections.defaultdict(list)
         for pts in parts:
             for a, b in zip(pts, pts[1:]): grid[int((a[0] + b[0]) // 24), int((a[1] + b[1]) // 24)].append((a, b))
@@ -135,7 +140,7 @@ def main(check=False):
         n = collections.Counter()
         for i, (S, P, V, G, Z, _) in R.items():
             for k in V:
-                nb = [j for j in at[node(P[k])] if j != i]
+                nb = [j for j in at[node(P[k])] if j != i] or [m for m in V if m != k and node(P[m]) == node(P[k]) and i not in R]
                 if Z[k] is None: n["gap"] += 1; continue
                 if not nb: n["dead end"] += k in (0, len(P) - 1) and Z[k] - G[k] > 1; continue
                 for j in nb:
@@ -150,6 +155,7 @@ def main(check=False):
     # Gaps: a straight line between what is known.
     def bridge(o):
         S, Z = o[0], o[4]; K = [k for k, z in enumerate(Z) if z is not None]
+        if not K: Z[0], Z[-1] = o[3][0], o[3][-1]; K = [0, len(Z) - 1]
         for k in range(len(Z)):
             if Z[k] is None:
                 a = max((q for q in K if q < k), default=None); b = min((q for q in K if q > k), default=None)
@@ -163,40 +169,53 @@ def main(check=False):
             x, y = P[k]
             if x > 379 and y > 4140: Z[k] = next(u + (v - u) * (x - a) / (b - a) for (a, u), (b, v) in zip(c, c[1:]) if a <= x <= b)
             else: q = k + 1 if up else k - 1; Z[k] = max(Z[k], Z[q] - .07 * abs(S[q] - S[k])) if 0 <= q < len(P) else Z[k]
-    # One height per shared point: the river decks decide where they take part, else the middle of what was measured there.
-    seen = collections.defaultdict(list)
+    # The height at which a ground road reaches point q: its own ground there or a little way along, where the bank is already full height.
+    def reach(q):
+        A = ground(*q)
+        for j in at[q]:
+            if j in R: continue
+            if j not in lines: S, P, V = line(ways[j][1]); lines[j] = (S, P, V, [ground(*p) for p in P])
+            S, P, V, G = lines[j]
+            for k0 in [k for k in V if node(P[k]) == q]: A = max(A, max(G[k] - .08 * abs(S[k] - S[k0]) for k in range(len(S)) if abs(S[k] - S[k0]) <= 30))
+        return A
+    lines = {}; seen = collections.defaultdict(list)
     for i, o in R.items():
         for k in o[2]: seen[node(o[1][k])].append((i, k))
     goal = {}
     for q, v in seen.items():
-        a = [R[i][4][k] for i, k in v if R[i][5]] or [R[i][4][k] for i, k in v if known[i][k]] or [R[i][4][k] for i, k in v]; a.sort(); G = ground(*q)
-        z = a[len(a) // 2] if len(a) % 2 else (a[len(a) // 2 - 1] + a[len(a) // 2]) / 2; others = [j for j in at[q] if j not in R]; ends = all(k in (0, len(R[i][1]) - 1) for i, k in v)
-        if len(v) == 1 and not others and not ends: continue
-        if len(v) == 1 and not others: z = G              # simply ends: come down
-        elif z - G < 1.2 and others: z = G                # nearly on the ground beside a ground road
+        river = [R[i][4][k] for i, k in v if R[i][5]]; a = sorted(river or [R[i][4][k] for i, k in v if known[i][k]]); G = ground(*q); ends = any(k in (0, len(R[i][1]) - 1) for i, k in v); others = [j for j in at[q] if j not in R]
+        m = (a[(len(a) - 1) // 2] + a[len(a) // 2]) / 2 if a else None
+        if river: z = m
+        elif len(v) == 1 and not ends: continue             # something touches the middle of a bridge: it takes the bridge's height
+        elif len(v) == 1: A = reach(q) if others else G; z = m if others and m is not None and abs(m - A) < 2.5 else A
+        else: z = m if m is not None else max(reach(q), G)
         goal[q] = max(z, G)
-    # Two passes: end heights that would need an impossible grade over a short road give way, the lower end wins on non-bridges.
-    for _ in range(40):
+    for _ in range(60):                                      # no impossible grades between the points of a bridge: the higher one gives way
         moved = 0
         for i, o in R.items():
+            if o[5]: continue
             K = [k for k in sorted(o[2]) if node(o[1][k]) in goal]
             for a, b in zip(K, K[1:]):
-                p, q = node(o[1][a]), node(o[1][b]); L = o[0][b] - o[0][a]; lim = .08 * L + .2
-                if goal[p] - goal[q] > lim and not o[5]: goal[q] = goal[p] - lim; moved += 1
-                elif goal[q] - goal[p] > lim and not o[5]: goal[p] = goal[q] - lim; moved += 1
+                p, q = node(o[1][a]), node(o[1][b]); lim = .08 * (o[0][b] - o[0][a]) + .2
+                for hi, lo in ((p, q), (q, p)):
+                    if goal[hi] - goal[lo] > lim:
+                        z = max(goal[lo] + lim, ground(*hi))
+                        if z < goal[hi] - .01: goal[hi] = z; moved += 1
         if not moved: break
     for i, o in R.items():
-        S, P, V, G, Z, _ = o; K = [(S[k], goal[node(P[k])] - Z[k]) for k in sorted(V) if node(P[k]) in goal]
-        if not K: continue
-        for k in range(len(Z)):
-            s = S[k]
-            if s <= K[0][0]: d = K[0][1]
-            elif s >= K[-1][0]: d = K[-1][1]
-            else: d = next(u + (v - u) * (s - a) / ((b - a) or 1) for (a, u), (b, v) in zip(K, K[1:]) if a <= s <= b)
-            Z[k] = max(G[k], Z[k] + d)
+        S, P, V, G, Z, river = o; K = [(S[k], goal[node(P[k])], Z[k]) for k in sorted(V) if node(P[k]) in goal]
+        if river or not K: continue
+        for k, s in enumerate(S):
+            if s <= K[0][0] or len(K) == 1: near = [K[0]] if s <= K[0][0] else [K[-1]]
+            elif s >= K[-1][0]: near = [K[-1]]
+            else: near = next([a, b] for a, b in zip(K, K[1:]) if a[0] <= s <= b[0])
+            if len(near) == 1: chord, d = near[0][1], near[0][1] - near[0][2]; u = abs(s - near[0][0])
+            else: (a, za, ma), (b, zb, mb) = near; f = (s - a) / ((b - a) or 1); chord = za + (zb - za) * f; d = (za - ma) + ((zb - mb) - (za - ma)) * f; u = min(s - a, b - s)
+            z = Z[k] + d if known[i][k] else chord; Z[k] = max(G[k], min(max(z, chord - .03 * u), chord + .05 * u))
     # Ramps: ground roads that meet a high point come down from it.
-    lines = {}; top = {}; heap = []
-    for q, z in goal.items():
+    top = {}; heap = []
+    for q in seen:
+        z = max(R[i][4][k] for i, k in seen[q])
         if z - ground(*q) > .3: heapq.heappush(heap, (-z, q)); top[q] = z
     new, low = {}, set()
     while heap:
@@ -241,7 +260,7 @@ def main(check=False):
     # A ramp that ends at nothing comes down all the way, as steeply as its length needs.
     for i, (S, P, V, G, Z, _) in R.items():
         for e, step in ((0, 1), (len(P) - 1, -1)):
-            if all(j == i for j in at[node(P[e])]) and Z[e] - G[e] > .1:
+            if len(at[node(P[e])]) == 1 and Z[e] - G[e] > .1:
                 near = next((k for k in (range(1, len(P)) if step > 0 else range(len(P) - 2, -1, -1)) if k in V and any(j != i for j in at[node(P[k])])), len(P) - 1 - e); L = abs(S[near] - S[e]) or 1; reach = min(L, max(20, (Z[e] - G[e]) / .08)); d = Z[e] - G[e]
                 k = e
                 while 0 <= k < len(P) and abs(S[k] - S[e]) < reach: Z[k] = max(G[k], Z[k] - d * (1 - abs(S[k] - S[e]) / reach)); k += step
@@ -261,6 +280,7 @@ def main(check=False):
     print("ramps added:", ramps, " roads with a stretch over 16 percent:", steep, " After:", loose(), flush=True)
 
     centre_lines(R, ways)
+    for i in [i for i, o in R.items() if max(z - h for z, h in zip(o[4], o[3])) <= .3]: del R[i]          # back on the ground: drawn as ordinary streets
     per = collections.defaultdict(list); cell = lambda a, b: f"{math.floor((38.627 + (a[1] + b[1]) / 2 / KY) / .005)}_{math.floor((-90.191 + (a[0] + b[0]) / 2 / KX) / .0064)}"
     num = lambda v: float(v) if str(v or "").replace(".", "", 1).isdigit() else 0
     for i, (S, P, V, G, Z, _) in sorted(R.items()):
@@ -281,7 +301,7 @@ def main(check=False):
         if c not in files and not (ROOT / "data/derived/lidar" / f"{c}.json").exists(): lost += 1; continue
         rail = [r for r in files.get(c, {}).get("roads", []) if r["id"] not in ways and not any(sum(beside(q, l) for q in r["pts"]) > .6 * len(r["pts"]) for l in RAILS)]
         (F / f"{c}.json").write_text(json.dumps({"dataset": files.get(c, some).get("dataset"), "made_by": "scripts/lidar.py raised_roads(), joined up by scripts/decks.py", "roads": rail + per.get(c, [])}, separators=(",", ":")))
-    (D / "raised.json").write_text(json.dumps(sorted(listed | set(R)))); print("cells outside the detailed area:", lost)
+    (D / "raised.json").write_text(json.dumps(sorted(skip | set(R)))); print("cells outside the detailed area:", lost)
 
 
 if __name__ == "__main__":

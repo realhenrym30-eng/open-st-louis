@@ -1,1 +1,1 @@
-{"dataset":"USGS_LPC_MO_StLouis_2017_LAS_2018","made_by":"scripts/lidar.py raised_roads(), joined up by scripts/decks.py","roads":[{"id":18697473,"kind":"residential","bridge":false,"width":8,"tags":{"name":"Robin Hill Road","lanes":"2","oneway":"no"},"pts":[[-14837.8,2631.9,0.11,169.67],[-14843.7,2632.4,0.09,170.19],[-14849.7,2632.9,0.07,170.65],[-14855.6,2633.4,0.04,170.98],[-14861.5,2633.9,0.02,171.3],[-14867.5,2634.4,0,171.46]]}]}
+{"dataset":"USGS_LPC_MO_StLouis_2017_LAS_2018","made_by":"scripts/lidar.py raised_roads(), joined up by scripts/decks.py","roads":[]}
