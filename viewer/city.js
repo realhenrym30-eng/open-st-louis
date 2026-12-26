@@ -14,7 +14,7 @@ export async function loadCity() {
   const [d, g, bin, water, raised, stalls] = await Promise.all([get('city.json'), get('city/ground.json'), unzip('city/ground.bin.gz'), get('city/water.json'), get('city/raised.json'), get('city/stalls.json')]);
   const z = new Uint16Array(bin); for (let j = 0; j < g.ny; j++) for (let i = 1, k = j * g.nx + 1; i < g.nx; i++, k++) z[k] = (z[k] + z[k - 1]) & 65535;
   const KX = 111320 * Math.cos(38.627 * Math.PI / 180), KY = 110950, x0 = (g.cols[0] * .0064 + 90.191) * KX, y0 = (g.rows[0] * .005 - 38.627) * KY, w = .0064 * KX, h = .005 * KY, sx = w / g.per, sy = h / g.per;
-  terrain.d = { ...g, z, x0, y0, sx, sy, x1: x0 + (g.nx - 1) * sx, y1: y0 + (g.ny - 1) * sy };
+  terrain.d = { ...g, riverLevel: water.river_level, z, x0, y0, sx, sy, x1: x0 + (g.nx - 1) * sx, y1: y0 + (g.ny - 1) * sy };
   Object.assign(city, { d, g, w, h, x0, y0, nc: g.cols[1] - g.cols[0], nr: g.rows[1] - g.rows[0], cells: new Set(d.cells), aerial: new Set(d.aerial), lots: new Set(d.lots), water: water.water, raised, stalls: stalls?.stalls || {} });
   const map = city.map = new Uint8Array(city.nc * city.nr * 4), t = new T.DataTexture(map, city.nc, city.nr); t.needsUpdate = true; drape.cells.value = t; drape.box.value.set(x0, y0, w, h); drape.n.value.set(city.nc, city.nr);
   const N = city.px = d.aerial_px, arr = new T.DataArrayTexture(new Uint8Array(N * N * 4 * LAYERS), N, N, LAYERS); arr.colorSpace = T.SRGBColorSpace; arr.generateMipmaps = true; arr.minFilter = T.LinearMipmapLinearFilter; arr.magFilter = T.LinearFilter; arr.anisotropy = 8; arr.needsUpdate = true; drape.tiles.value = arr; city.free = [...Array(LAYERS).keys()]; city.layer = new Map();

@@ -88,12 +88,14 @@ export function waterMaterial() {
   return m;
 }
 
+// Level of the Mississippi along its course: [y, level] pairs from scripts/river.py.
+const riverAt = y => { const L = terrain.d?.riverLevel; if (!L) return 0; for (let i = 1; i < L.length; i++) if (y <= L[i][0]) { const [a, p] = L[i - 1], [b, q] = L[i]; return p + (q - p) * Math.max(0, (y - a) / (b - a)); } return L[L.length - 1][1]; };
 // Water and parking lots from data/derived/ground/<area>.json, cut small enough to follow the ground.
 export function groundShapes(data, mats) {
-  const out = [], river = terrain.d?.river || [0, 0], make = (list, y, mat, col, uv, wet) => {
+  const out = [], make = (list, y, mat, col, uv, wet) => {
     const p = [], u = [], c = [], w = [], l = [], q = new T.Color(); let L = 0, riv = 0;
-    const put = (a, b, d) => { for (const k of [a, b, d]) { p.push(k[0], y, -k[1]); u.push(k[0] / uv, k[1] / uv); c.push(q.r, q.g, q.b); w.push(riv, 0); l.push(wet ? (L ?? river[0] * k[1] + river[1]) - .02 : liftAt(k[0], k[1])); } };
-    const split = (a, b, d, n) => { const e = [[a, b], [b, d], [d, a]].map(([s, t]) => Math.hypot(t[0] - s[0], t[1] - s[1])), k = e.indexOf(Math.max(...e)); if (wet || e[k] < 5 || n > 16) return put(a, b, d); const [r, s, t] = [[a, b, d], [b, d, a], [d, a, b]][k], m = [(r[0] + s[0]) / 2, (r[1] + s[1]) / 2]; split(r, m, t, n + 1); split(m, s, t, n + 1); };
+    const put = (a, b, d) => { for (const k of [a, b, d]) { p.push(k[0], y, -k[1]); u.push(k[0] / uv, k[1] / uv); c.push(q.r, q.g, q.b); w.push(riv, 0); l.push(wet ? (L ?? riverAt(k[1])) - .02 : liftAt(k[0], k[1])); } };
+    const split = (a, b, d, n) => { const e = [[a, b], [b, d], [d, a]].map(([s, t]) => Math.hypot(t[0] - s[0], t[1] - s[1])), k = e.indexOf(Math.max(...e)); if (e[k] < (wet ? riv ? 900 : 1e9 : 5) || n > 16) return put(a, b, d); const [r, s, t] = [[a, b, d], [b, d, a], [d, a, b]][k], m = [(r[0] + s[0]) / 2, (r[1] + s[1]) / 2]; split(r, m, t, n + 1); split(m, s, t, n + 1); };
     list.forEach((f, i) => { const r = f.outer, hs = f.holes || [], all = [...r, ...hs.flat()], V = a => a.map(k => new T.Vector2(...k)); q.set(col(f)); L = f.level; riv = /River/.test(f.name) ? 1 : 0;
       for (const t of T.ShapeUtils.triangulateShape(V(r), hs.map(V))) { let [a, b, d] = t.map(i => all[i]); if ((b[0] - a[0]) * (d[1] - a[1]) - (b[1] - a[1]) * (d[0] - a[0]) < 0) [b, d] = [d, b]; split(a, b, d, 0); } });
     if (!p.length) return; const g = new T.BufferGeometry(); for (const [k, a, z] of [['position', p, 3], ['uv', u, 2], ['uv0', w, 2], ['color', c, 3]]) g.setAttribute(k, new T.Float32BufferAttribute(a, z)); g.setAttribute('normal', new T.Float32BufferAttribute(new Float32Array(p.length).map((_, i) => i % 3 === 1 ? 1 : 0), 3)); g.userData.lift = new Float32Array(l); g.computeBoundingSphere(); const m = new T.Mesh(g, mat); m.receiveShadow = true; out.push(m); return m;
