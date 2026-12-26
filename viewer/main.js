@@ -6,7 +6,7 @@ import { CellSource, cellOf, cellBox } from './data.js';
 import { treeGeometry, treeMaterial } from './trees.js';
 import { groundMaterial, waterMaterial, groundShapes, setNear, clock, skyLook } from './ground.js';
 import { terrain, liftAt, hereAt, standing, setLift, footing } from './terrain.js';
-import { city, loadCity, mark, aerialOn, aerialOff, cellGround, farGround, farBuildings } from './city.js';
+import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGround, farBuildings } from './city.js';
 import { Walker } from './walk.js';
 import { LANDMARKS } from './landmarks/index.js';
 import { setSurfaces } from './surfaces.js';
@@ -251,6 +251,7 @@ async function loadCell(i, j) {
     const box = cellBox(i, j);
     let lidar = null;
     if (allCells.has(key)) { const r = await fetch(`../data/derived/lidar/${key}.json`), x = await get(`derived/footprints/${key}.json`, null); if (x) data.elements = data.elements.concat(x.elements); const [up, ids, tr] = await Promise.all([get(`derived/roads/${key}.json`, null), city.raised, get(`derived/trees/${key}.json`, null)]); if (r.ok) lidar = { ...(await r.json()), roads: { roads: (up?.roads || []).filter(q => !LANDMARKS.some(l => l.roads?.includes(q.id))), ids }, trees: tr?.trees_x_y_height || [], flown: city.d.lidar.flown, overrides, round }; }
+    if (lidar && city.aerial.has(key)) lidar.sky = await cellSky(key);
     const built = buildCell(parse(data.elements, box, cellOf, key), box, lidar, LANDMARKS); built.key = key;
     const c = cells.get(key);
     if (!c || c.cancel) { cells.delete(key); return; }
@@ -340,6 +341,7 @@ function showInfo(m) {
   if (m.name && m.address) line('Address', m.address);
   line('Height', `${m.height.toFixed(1)} m`, m.heightSrc);
   line('Roof', m.shape, m.shapeSrc);
+  if (m.roofSrc) line('Roof', 'shingle pattern', 'illustrative; ' + m.roofSrc);
   line('Facade', `${m.style} pattern`, m.styleSrc === 'OpenStreetMap building:material' ? 'material from OpenStreetMap; pattern is illustrative' : 'illustrative, ' + m.styleSrc);
   if (m.type && m.type !== 'yes') line('Type', m.type.replace(/_/g, ' '));
   if (m.found) line('Outline', 'found in lidar', 'not mapped on OpenStreetMap yet, so the outline is approximate');
@@ -411,7 +413,7 @@ function goTo(i) {
   else { x = X(p.lon); y = -Z(p.lat); d = p.d * .83; h = p.d * .56; dir = [-.924, -.382]; }
   const aim = (l ? Math.min(l.height * .45, 90) : 0) + hereAt(x, y); controls.target.set(x, aim, -y); cam.position.set(x + dir[0] * d, h + aim - (l ? Math.min(l.height * .45, 90) * .6 : 0), -y - dir[1] * d); controls.update(); lastTick = 0;
 }
-$('place').onchange = e => goTo(+e.target.value);
+$('place').onchange = e => { goTo(+e.target.value); e.target.blur(); };
 
 // ---------- walking ----------
 let walk = false, aiming = false, eyeGround = 0, lastGroundCheck = 0;
@@ -421,7 +423,7 @@ const walkData = [], walker = new Walker({ camera: cam, floor: (x, y) => pilotOn
   onLabel: (street, face) => { $('walk-street').textContent = street || 'Off street'; $('walk-face').textContent = face; } });
 let markData; function markWalls() { return markData ||= { streets: [], walls: LANDMARKS.filter(l => !l.open).flatMap(l => l.outlines || []) }; }
 function enterWalk(x, z, face) {
-  aiming = false; document.body.classList.remove('aiming'); walk = true; controls.enabled = false;
+  aiming = false; document.body.classList.remove('aiming'); walk = true; held.clear(); controls.enabled = false;
   if (x === undefined) { x = controls.target.x; z = controls.target.z; }
   walker.enter(x, -z, face); $('mode-fly').setAttribute('aria-pressed', false); $('mode-walk').setAttribute('aria-pressed', true); $('walk-hud').hidden = false; $('info').hidden = true; document.body.classList.add('walking');
 }
@@ -522,6 +524,15 @@ fetch('../data/derived/transit.json').then(r => r.ok ? r.json() : []).then(lines
 // ---------- main loop ----------
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); });
 let lastT = 0, shadowTurn = 0;
+// Flying by keyboard: WASD moves the way the camera faces, Q and E go down and up, Shift is faster.
+const held = new Set(), flyDir = new T.Vector3(); let flyV = new T.Vector3();
+addEventListener('keydown', e => { if (!walk && /^(Key[WASDQE]|Shift(Left|Right))$/.test(e.code) && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) held.add(e.code); });
+addEventListener('keyup', e => held.delete(e.code)); addEventListener('blur', () => held.clear());
+function flyKeys(dt) {
+  const on = k => held.has(k) ? 1 : 0, f = on('KeyW') - on('KeyS'), s = on('KeyD') - on('KeyA'), up = on('KeyE') - on('KeyQ'); cam.getWorldDirection(flyDir); const L = Math.hypot(flyDir.x, flyDir.z) || 1, x = flyDir.x / L, z = flyDir.z / L, n = Math.hypot(f, s) || 1;
+  const v = T.MathUtils.clamp(cam.position.distanceTo(controls.target) * .7, 14, 2500) * (on('ShiftLeft') || on('ShiftRight') ? 3 : 1); flyV.lerp(new T.Vector3((x * f - z * s) / n * v, up * v * .6, (z * f + x * s) / n * v), 1 - Math.exp(-dt * 8)); if (flyV.length() < .05) { flyV.set(0, 0, 0); return; }
+  const g0 = hereAt(controls.target.x, -controls.target.z), m = flyV.clone().multiplyScalar(dt); controls.target.add(m); m.y += hereAt(controls.target.x, -controls.target.z) - g0; controls.target.y += m.y - flyV.y * dt; cam.position.add(m); const low = hereAt(cam.position.x, -cam.position.z) + 2 - cam.position.y; if (low > 0) { cam.position.y += low; controls.target.y += low; }
+}
 function frame(t) {
   keepPace(t, t - lastT); const dt = Math.min((t - lastT) / 1000, 0.1); lastT = t;
   let focus;
@@ -530,7 +541,7 @@ function frame(t) {
     if (driver.on) driver.update(dt, t); else walker.update(dt, t); if (photo) cam.position.y += eyeGround;
     focus = cam.position;
   } else {
-    controls.update();
+    flyKeys(dt); controls.update();
     focus = controls.target;
   }
   const height = walk ? 2 : cam.position.distanceTo(controls.target) * Math.max(0.35, (cam.position.y - controls.target.y) / cam.position.distanceTo(controls.target));

@@ -216,6 +216,9 @@ export function makeMaterials() {
   const trimMat = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.85 }); trimMat.onBeforeCompile = modelLook; mats.trim = trimMat;
   mats.roof_flat = roof(gravel, { roughness: 0.95 });
   mats.roof_shingle = roof(shingle, { roughness: 0.9 });
+  // Houses: shingles tinted per roof, without the aerial on top (houses.js).
+  mats.roof_house = new T.MeshStandardMaterial({ ...bake((g, h, s, W, H) => { fill(g, '#d2d0cc', 0, 0, W, H); fill(h, grey(120), 0, 0, W, H); const n = 16, r = H / n; for (let j = 0; j < n; j++) { for (let x = -rand() * 60; x < W; ) { const w = W / 14 * (.6 + rand() * .8), v = 186 + rand() * 66 | 0; fill(g, `rgb(${v},${v - 1},${v - 3})`, x, j * r, w - 1, r); fill(h, grey(130 + rand() * 50), x, j * r, w - 1, r); x += w; } fill(g, 'rgba(30,28,26,.34)', 0, (j + 1) * r - 3, W, 3); fill(h, grey(50), 0, (j + 1) * r - 4, W, 4); } speckle(g, 0, 0, W, H, 16000, 90, 250, .16, 2); }, 512, 512, 512 / 2.4, { relief: .9, grain: 3 }), vertexColors: true, roughness: .92 }); mats.roof_house.onBeforeCompile = modelLook;
+  mats.poolwater = new T.MeshStandardMaterial({ color: 0x3fa9c4, roughness: .06, metalness: .05, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -14 }); mats.poolrim = new T.MeshStandardMaterial({ color: 0xc9c4b8, roughness: .9, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -9 });
   mats.roof_metal = roof(metal, { roughness: 0.6, metalness: 0.1 });
   // Street surfaces at real size. scale is set by the UVs in roads.js (metres / 4, sidewalks metres / 3).
   const flat = (tex, o = {}) => new T.MeshStandardMaterial({ ...tex, roughness: 1, polygonOffset: true, polygonOffsetFactor: -(o.z || 1), polygonOffsetUnits: -(o.z || 1) * 4, side: o.two ? T.DoubleSide : T.FrontSide });

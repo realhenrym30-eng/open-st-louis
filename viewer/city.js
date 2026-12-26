@@ -2,6 +2,7 @@
 // Cells near the camera swap in their detailed version (main.js); a small lookup texture tells the shaders which.
 import * as T from 'three';
 import { terrain, liftAt, setLift } from './terrain.js';
+import { aerialSampler } from './houses.js';
 import { withDrape, DRAPE_GLSL, drape, dusk } from './textures.js';
 
 const get = (p, how = 'json') => fetch('../data/' + p).then(r => { if (!r.ok) throw new Error(p); return r[how](); });
@@ -25,6 +26,11 @@ export function mark(key, channel, v) { city.map[slot(key) + channel] = v; drape
 
 // ---------- sharp aerial for near cells, one texture layer each ----------
 const pen = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+// The cell's aerial as pixels, for reading roof colours and finding pools.
+let skyPen; export async function cellSky(key) {
+  try { const im = await createImageBitmap(await get(`city/aerial/${key}.jpg`, 'blob')); skyPen ||= document.createElement('canvas').getContext('2d', { willReadFrequently: true }); skyPen.canvas.width = im.width; skyPen.canvas.height = im.height; skyPen.drawImage(im, 0, 0); im.close(); const [i, j] = key.split('_').map(Number), r = i - city.g.rows[0], c = j - city.g.cols[0];
+    return aerialSampler(skyPen.getImageData(0, 0, skyPen.canvas.width, skyPen.canvas.height), { x0: city.x0 + c * city.w, y0: city.y0 + r * city.h, w: city.w, h: city.h }); } catch { return null; }
+}
 export async function aerialOn(key) {
   if (city.layer.has(key) || !city.aerial.has(key) || !city.free.length) return; const n = city.free.pop(), N = city.px; city.layer.set(key, n);
   try { const im = await createImageBitmap(await get(`city/aerial/${key}.jpg`, 'blob')); if (city.layer.get(key) !== n) return; pen.canvas.width = pen.canvas.height = N; pen.drawImage(im, 0, 0); im.close(); const t = drape.tiles.value; t.image.data.set(pen.getImageData(0, 0, N, N).data, n * N * N * 4); t.addLayerUpdate(n); t.needsUpdate = true; mark(key, 0, n + 1); } catch { aerialOff(key); }

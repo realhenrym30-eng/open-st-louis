@@ -51,7 +51,10 @@ Murals, posters, logos, mascots and statues are our own simple versions, not cop
 - `riverfront.js`: Old Cathedral, and an open covered footbridge at Walnut Street in place of a false building that stood on the highway. That the bridge has an open canopy is inferred. A landmark can now list `roads: [...]`, raised road ids that `main.js` then leaves out.
 - `eagleton.js`: Eagleton Courthouse, whole building, because the owner asked for the dome to be fixed. The dome is a curve fitted to the lidar average and the mapped 170 m, not measured. Compared with the photo from the west.
 
-**Asked for next by the owner**: Ladue High School, "super realistic", with a fully modelled interior. Mark any interior layout that no public source confirms as our own guess.
+- `viewer/houses.js`: ordinary houses with pitched roofs get clean shingles in a colour read from the cell's own aerial picture when the cell loads (trees and deep shade left out; hidden roofs borrow a neighbour's colour). Pools that show clearly are drawn. Walls can't be seen from above: suburban brick or siding is a guess by neighbourhood and roof colour, and the info panel says so. Flat roofs still show the aerial. Not done: driveways, porches, eaves.
+- Fly mode: WASD moves the way the camera faces, Q and E go down and up, Shift is faster (`flyKeys` in `main.js`).
+
+**Moved to the very end by the owner: Ladue High School.** Unfinished, untested code is on the local branch `ladue-wip`, not on GitHub: outside, rooms, walk-in support (`landmarks/enter.js`, `openUp` and `floorAt` in `main.js`, wall heights in `walk.js`), ground levelling (`level` in `terrain.js`) and indoor materials. Do the outside first, then the inside, then the detailed field (blue RAMS and LADUE end zones, ram at midfield, red track, blue stand, brown-roofed stadium building). From the owner: the main glass entrance is on the south, the big stairs with wood benches are just inside it, the library is up the stairs directly on the left, and the cafeteria is in the north-east. All other room positions are our own guess.
 
 ## Next task in detail: Washington University
 

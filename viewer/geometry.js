@@ -5,6 +5,7 @@ import * as T from 'three';
 import { STYLES } from './textures.js';
 import { buildRoads } from './roads.js';
 import { liftAt, onGround, standing } from './terrain.js';
+import { matchHouse, shingleAt, drawPool } from './houses.js';
 
 export const LAT0 = 38.627, LON0 = -90.191;
 export const KX = 111320 * Math.cos(LAT0 * Math.PI / 180), KY = 110950;
@@ -503,10 +504,10 @@ function surfaceRoof(M, ring, holes, d, id, r) {
   for (const R of solid) R.forEach((a, i) => { const b = R[(i + 1) % R.length], n = Math.ceil(dist(a, b) * 5) + 1;
     for (let k = 0; k <= n; k++) { const x = a[0] + (b[0] - a[0]) * k / n, y = a[1] + (b[1] - a[1]) * k / n; for (const e of [-0.1, 0.1]) for (const f of [-0.1, 0.1]) edge.add(Math.floor(y + f) * nx + Math.floor(x + e)); } });
   const face = (a, b, e, hf = hG) => {
-    const p = [a, b, e].map(g => P(toL(g), hf(g))), uv = [a, b, e].map(g => [g[0] * r.s / 6, g[1] * r.s / 6]);
+    const p = [a, b, e].map(g => P(toL(g), hf(g))), flat = [a, b, e].map(g => [g[0] * r.s / 6, g[1] * r.s / 6]); let uv = flat;
     const ux = p[1].map((v, i) => v - p[0][i]), vx = p[2].map((v, i) => v - p[0][i]);
     let f = [ux[1] * vx[2] - ux[2] * vx[1], ux[2] * vx[0] - ux[0] * vx[2], ux[0] * vx[1] - ux[1] * vx[0]]; const L = Math.hypot(...f); if (L < 1e-6) return;
-    f = f.map(v => v / L * Math.sign(f[1] || 1));
+    f = f.map(v => v / L * Math.sign(f[1] || 1)); if (d.roofMat === 'roof_house') { const x = (a[0] + b[0] + e[0]) / 3, y = (a[1] + b[1] + e[1]) / 3, w = 1.6 / r.s, slope = [hG([x + w, y]) - hG([x - w, y]), hG([x, y + w]) - hG([x, y - w])]; uv = [a, b, e].map(g => shingleAt([g[0] * r.s, g[1] * r.s], slope, f[1])); }
     const n = [a, b, e].map(nrm).map(v => v[0] * f[0] + v[1] * f[1] + v[2] * f[2] > 0.8 ? v : f);   // smooth curves, crisp breaks
     M.tri(d.roofMat, p[0], p[1], p[2], uv[0], uv[1], uv[2], d.roofCol, id, d.quality, UP, n[0], n[1], n[2]);
   };
@@ -625,7 +626,7 @@ export function buildCell(parsed, box, lidar = null, landmarks = []) {
   const outlines = landmarks.flatMap(l => l.outlines || []), near = (p, l) => l.clear && Math.hypot(p[0] - l.at[0], p[1] - l.at[1]) < l.clear, covered = p => landmarks.some(l => (l.gone || []).some(([x, y, r]) => Math.hypot(p[0] - x, p[1] - y) < r)) || gone.some(g => inside(p, g.outer)) || outlines.some(r => inside(p, r));
   const feats = parsed.feats.filter(f => { const c = centroid(f.outer); return !gone.includes(f) && !covered(c) && !landmarks.some(l => near(c, l) && (f.part || l.clear < 50)); });
   const trees = parsed.trees.filter(t => !covered(t) && !landmarks.some(l => l.clear < 50 && near(t, l)));
-  const M = new Mesher(), meta = [];
+  const M = new Mesher(), meta = [], nearRoofs = [], sky = lidar?.sky;
   const dDown = p => Math.hypot(p[0], p[1]);
   const parts = feats.filter(f => f.part);
   // An outline that has building:part pieces inside it is drawn by its parts instead.
@@ -656,14 +657,16 @@ export function buildCell(parsed, box, lidar = null, landmarks = []) {
     if (rec && lidar.round?.[f.key]) { rec.round = lidar.round[f.key]; d.wallTop = rec.round.profile[0][1]; d.shapeSrc += `; ${rec.round.what} turned from ${rec.round.points} lidar points`; }
     if (rec?.quality) d.quality = rec.quality;
     if (rec) d.shape = rec.t === 'surface' ? 'lidar surface' : rec.layers.length > 1 ? `flat, ${rec.layers.length} levels` : 'flat';
+    if (!unseen) matchHouse(d, ring, t, rec, sky, nearRoofs);
     const id = meta.length;
     meta.push({ found: t.found ? [(LAT0 + ring[0][1] / KY).toFixed(5), (LON0 + ring[0][0] / KX).toFixed(5)] : null, osm: f.osm, osmId: f.osmId || f.id, name: t.name, type: d.type, height: d.wallTop + d.roofH, heightSrc: d.heightSrc,
-      shape: d.shape, shapeSrc: d.shapeSrc, style: d.style, styleSrc: d.styleSrc, quality: d.quality,
+      shape: d.shape, shapeSrc: d.shapeSrc, style: d.style, styleSrc: d.styleSrc, roofSrc: d.roofSrc, quality: d.quality,
       address: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ') });
     const [stand, low] = standing(ring); M.liftOf = d.minH > 0.5 && !rec ? () => stand : p => p[1] <= 0.02 ? low - 0.4 : stand;
     try { building(M, f, ring, holes, d, id, rec); } catch (err) { console.warn('skipped building', f.id, err); }
   }
   M.liftOf = onGround;
+  if (sky) for (const p of sky.pools(c => covered(c) || feats.some(f => Math.abs(f.outer[0][0] - c[0]) < 90 && Math.abs(f.outer[0][1] - c[1]) < 90 && inside(c, f.outer)))) drawPool(M, p, 0);
   const { streets, lanes, parked } = buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600);
   const treePts = trees.slice(), solid = feats.filter(f => f.tags.building !== 'roof' && !replaced.has(f) && !(parseFloat(f.tags.min_height) > 2)).map(f => f.outer);
   // Trees seen by lidar, unless one is mapped at the same spot.
