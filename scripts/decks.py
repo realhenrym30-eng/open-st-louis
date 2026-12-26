@@ -10,6 +10,8 @@ bridges it had measured treetops or signs and run long ramps down from them. Her
   3. bridges that share a mapped point get one height there, and no deck climbs more than 8 percent from its ends,
   4. a road that joins a bridge above the ground comes down from it at no more than 6 percent (paths and driveways steeper),
   5. bridges that lidar.py left out get a straight deck between their ends, and one that simply ends comes down to the ground.
+  6. last, all slopes are rounded together (smooth): no kink where a ramp starts, ends or changes grade, and where a ramp still lies
+     beside the road it leaves, both keep one height until they have parted.
 Heights in RIVER are estimates: there the lidar saw cables, trusses or water instead of the road.
 """
 import array, collections, gzip, heapq, itertools, json, math, pathlib, sys
@@ -70,6 +72,65 @@ def beside(p, line, far=13):
         dx, dy = b[0] - a[0], b[1] - a[1]; m = min(1, max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy)))
         if math.hypot(p[0] - a[0] - dx * m, p[1] - a[1] - dy * m) < far: return True
     return False
+
+
+def smooth(R, ways, at, node, turns=300):
+    """Round every slope over the whole network at once. Returns the largest change of grade per 6 m before and after."""
+    wide = lambda i: WIDE[ways[i][0]["highway"]]; where, val, G, first, nb, pin = {}, [], [], {}, [], set()
+    for i, (S, P, V, g, Z, river) in R.items():             # one unknown per point; points that roads share are the same unknown
+        ids = []
+        for k in range(len(P)):
+            q = node(P[k]) if k in V else None
+            if q is not None and q in where: n = where[q]
+            else:
+                n = len(val); val.append(Z[k]); G.append(g[k]); nb.append([])
+                if q is not None: where[q] = n
+            ids.append(n)
+        first[i] = ids
+        for a, b, s, t in zip(ids, ids[1:], S, S[1:]):
+            if a != b: w = 1 / max(1, t - s); nb[a].append((b, w)); nb[b].append((a, w))
+        for e, f in ((0, 1), (-1, -2)):                      # where the road goes on along the ground, it leaves the ground gently
+            if any(j not in R for j in at[node(P[e])]):
+                pin.add(ids[e])
+                if Z[e] - g[e] < .4 and S[-1] > 45: pin.add(ids[f]); val[ids[f]] = max(g[f], min(Z[f], Z[e] + (g[f] - g[e]) + .06))
+    def kink():
+        out = []
+        for i, ids in first.items():
+            S = R[i][0]
+            if ways[i][0]["highway"] in SHORT: continue
+            out += [abs((val[c] - val[b]) / max(3, S[k + 1] - S[k]) - (val[b] - val[a]) / max(3, S[k] - S[k - 1])) for k, (a, b, c) in enumerate(zip(ids, ids[1:], ids[2:]), 1)]
+        out.sort(); return [round(100 * out[int(len(out) * f)], 1) for f in (.5, .95, .99, .999)]
+    grid = collections.defaultdict(list)
+    for i, ids in first.items():
+        P = R[i][1]
+        for k in range(1, len(P)):
+            for c in {(int(p[0] // 20), int(p[1] // 20)) for p in (P[k - 1], P[k])}: grid[c].append((i, k))
+    pair = [[] for _ in val]; joined = 0
+    for i, ids in first.items():                             # still side by side with another road at about the same height
+        if ways[i][0]["highway"] in SHORT: continue
+        for k, p in enumerate(R[i][1]):
+            best = {}
+            for u in (-1, 0, 1):
+                for v in (-1, 0, 1):
+                    for j, m in grid.get((int(p[0] // 20) + u, int(p[1] // 20) + v), ()):
+                        if j == i or ways[j][0]["highway"] in SHORT or ids[k] in (first[j][m - 1], first[j][m]): continue
+                        a, b = R[j][1][m - 1], R[j][1][m]; dx, dy = b[0] - a[0], b[1] - a[1]; f = min(1, max(0, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / (dx * dx + dy * dy or 1))); d = math.hypot(p[0] - a[0] - dx * f, p[1] - a[1] - dy * f)
+                        if d < (wide(i) + wide(j)) / 2 - .8 and d < best.get(j, (99,))[0]:
+                            A, B = first[j][m - 1], first[j][m]
+                            if abs(val[A] + (val[B] - val[A]) * f - val[ids[k]]) < 2.2: best[j] = (d, A, B, f)
+            for _, A, B, f in best.values(): pair[ids[k]].append((A, B, f)); joined += 1
+    start, before = list(val), kink()
+    for _ in range(turns):
+        for n in range(len(val)):
+            if n in pin or not nb[n]: continue
+            t = w = 0
+            for m, a in nb[n]: t += val[m] * a; w += a
+            t /= w
+            if pair[n]: q = sum(val[A] + (val[B] - val[A]) * f for A, B, f in pair[n]) / len(pair[n]); t = .35 * t + .65 * q
+            val[n] = max(G[n], .025 * start[n] + .975 * t) if len(nb[n]) > 1 or pair[n] else val[n]
+    for i, ids in first.items():
+        if not R[i][5]: R[i][4][:] = [max(g, val[n]) for n, g in zip(ids, R[i][3])]
+    return before, kink(), joined
 
 
 def centre_lines(R, ways):
@@ -279,6 +340,7 @@ def main(check=False):
             if q > .15 and Z[b] - G[b] > 1 and ways[i][0]["highway"] not in SHORT: print("STEEP", i, ways[i][0].get("name"), ways[i][0]["highway"], round(q, 2), [round(v) for v in P[b]], "len", round(S[-1]), "above ground", round(Z[b] - G[b], 1), round(Z[b - 1] - G[b - 1], 1), "measured" if i in old else "ramp")
     print("ramps added:", ramps, " roads with a stretch over 16 percent:", steep, " After:", loose(), flush=True)
 
+    print("change of grade per 6 m, percent (middle, 95, 99, 99.9 of 100 points), before / after, points beside another road:", *smooth(R, ways, at, node), flush=True)
     centre_lines(R, ways)
     for i in [i for i, o in R.items() if max(z - h for z, h in zip(o[4], o[3])) <= .3]: del R[i]          # back on the ground: drawn as ordinary streets
     per = collections.defaultdict(list); cell = lambda a, b: f"{math.floor((38.627 + (a[1] + b[1]) / 2 / KY) / .005)}_{math.floor((-90.191 + (a[0] + b[0]) / 2 / KX) / .0064)}"

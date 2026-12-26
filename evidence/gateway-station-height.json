@@ -1,0 +1,9 @@
+{
+  "claim": "Estimate, not a measurement: the St. Louis Gateway Transportation Center is drawn 6 m tall. The USGS lidar record for its outline gives 17.6 m because highway ramps pass above the building and were measured with it. 6 m keeps the roof below the lowest ramp crossing the outline, whose deck is 7 m above the ground in data/derived/roads.",
+  "url": "https://www.openstreetmap.org/way/238252897",
+  "locator": "Outline and name from this OpenStreetMap way, tile data already in data/tiles. The height is our own estimate; no source for the real height has been looked up yet.",
+  "credit": "OpenStreetMap contributors",
+  "date_checked": "2026-12-26",
+  "used_in": "data/overrides.json",
+  "status": "needs checking"
+}

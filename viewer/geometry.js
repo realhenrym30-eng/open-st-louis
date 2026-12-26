@@ -23,6 +23,7 @@ const hashOf = n => (Math.imul(n | 0, 2654435761) >>> 0);
 const pick = (arr, h) => arr[h % arr.length];
 const area = r => { let s = 0; for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length]; s += a[0] * b[1] - b[0] * a[1]; } return s / 2; };
 const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const mix = (a, b, t) => t <= 0 ? a : t >= 1 ? b : [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 function centroid(r) {
   let x = 0, y = 0, a = 0;
@@ -147,7 +148,7 @@ function assemble(ways) {
 }
 
 export function parse(elements, cellBox, cellOf, key) {
-  const feats = [], roads = [], trees = [], woods = [];
+  const feats = [], roads = [], trees = [], woods = [], lines = [];
   const [S, W, N, E] = cellBox;
   const mine = (lat, lon) => cellOf(lat, lon).join('_') === key;
   for (const e of elements) {
@@ -162,7 +163,7 @@ export function parse(elements, cellBox, cellOf, key) {
       if ((t.building && t.building !== 'no') || (t['building:part'] && t['building:part'] !== 'no')) {
         if (closed && mine(g[0][0], g[0][1])) feats.push({ id: e.id, key: 'w' + e.id, osm: 'way', tags: t, outer: ringOf(g), holes: [], part: !!t['building:part'] && !t.building });
       } else if (t.highway && t.area !== 'yes' && t.tunnel !== 'yes' && t.tunnel !== 'building_passage') {
-        for (const piece of clip(g, S, W, N, E)) roads.push({ id: e.id, tags: t, pts: piece.map(([la, lo]) => [toX(lo), toY(la)]) });
+        lines.push({ id: e.id, tags: t, pts: ringOf(g) }); for (const piece of clip(g, S, W, N, E)) roads.push({ id: e.id, tags: t, pts: piece.map(([la, lo]) => [toX(lo), toY(la)]) });
       } else if ((t.natural === 'wood' || t.landuse === 'forest') && closed) {
         woods.push(ringOf(g));
       }
@@ -178,7 +179,7 @@ export function parse(elements, cellBox, cellOf, key) {
       O.forEach((o, n) => feats.push({ id: e.id * 10 + n, key: `r${e.id}.${n}`, osmId: e.id, osm: 'relation', tags: t, outer: o, holes: I.filter(h => inside(h[0], o)), part: isP && !isB }));
     }
   }
-  return { feats, roads, trees, woods };
+  return { feats, roads, trees, woods, lines };
 }
 
 // Keep only the parts of a line inside the cell, so neighbouring cells don't draw it twice.
@@ -285,15 +286,19 @@ function describe(f, ring, dDown, lidar) {
 }
 
 // ---------- building geometry ----------
+// Where a street or driveway runs through a building (data/derived/passages.json) its walls start above the cars.
+const CLEAR = 4.4, inPass = (x, y, open) => open.some(([ax, ay, bx, by, h]) => { const dx = bx - ax, dy = by - ay, t = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - ax - dx * t, y - ay - dy * t) < h; });
+export function openings(a, b, open) { const n = Math.max(1, Math.ceil(dist(a, b) / .3)), out = []; for (let i = 0; i < n; i++) { const t = (i + .5) / n, on = inPass(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, open), l = out[out.length - 1]; if (l && l[2] === on) l[1] = (i + 1) / n; else out.push([i / n, (i + 1) / n, on]); } return out; }
 function walls(M, ring, d, id, topAt) {
   const S = STYLES[d.style], v0 = d.v0 ?? d.minH;   // v0: where floor counting starts
   M.base = d.minH;
-  for (let i = 0; i < ring.length; i++) {
-    const a = ring[i], b = ring[(i + 1) % ring.length], len = dist(a, b);
+  const edges = ring.flatMap((a, i) => { const b = ring[(i + 1) % ring.length]; return d.open && d.minH < CLEAR ? openings(a, b, d.open).map(([s, t, on]) => [mix(a, b, s), mix(a, b, t), on]) : [[a, b, false]]; });
+  for (const [a, b, on] of edges) {
+    const len = dist(a, b);
     if (len < 0.05) continue;
     const hint = [(b[1] - a[1]) / len, 0, (b[0] - a[0]) / len];
     const ta = topAt(a), tb = topAt(b);
-    let base = d.minH;
+    let base = on ? CLEAR : d.minH; if (base > Math.min(ta, tb) - .3) continue;
     if (d.storefront && ta > base + d.floorH + 0.5 && tb > base + d.floorH + 0.5) {
       const sb = Math.max(1, Math.round(len / STYLES.storefront.bay)), top = base + d.floorH;
       M.quad('wall_storefront', P(a, base), P(b, base), P(b, top), P(a, top), [0, 0], [sb, 0], [sb, 1], [0, 1], d.wallCol, id, d.quality, hint);
@@ -481,13 +486,14 @@ function surfaceRoof(M, ring, holes, d, id, r) {
     R.forEach((a, n) => {
       const b = R[(n + 1) % R.length], len = dist(a, b), ga = toG(a), gb = toG(b), cuts = [0, 1]; if (len < 0.05) return;
       for (const ax of [0, 1]) { const lo = Math.min(ga[ax], gb[ax]), hi = Math.max(ga[ax], gb[ax]); if (hi - lo > 1e-3) for (let v = Math.ceil(lo * 2); v <= hi * 2; v++) cuts.push((v / 2 - ga[ax]) / (gb[ax] - ga[ax])); }
+      const gate = d.open ? openings(a, b, d.open).filter(g => g[2]) : []; for (const g of gate) cuts.push(g[0], g[1]);
       cuts.sort((p, q) => p - q);
       const hAt = t => hG([ga[0] + (gb[0] - ga[0]) * t, ga[1] + (gb[1] - ga[1]) * t]), segs = [];
       for (let k = 1; k < cuts.length; k++) { const t0 = Math.max(0, cuts[k - 1]), t1 = Math.min(1, cuts[k]), e = (t1 - t0) * 0.02; if (t1 - t0 < 1e-5) continue;
-        const h0 = hAt(t0 + e), h1 = hAt(t1 - e), l = segs[segs.length - 1];
-        if (l && Math.abs(l[3] - h0) < 0.12 && Math.abs(l[2] - h1) < 0.12) { l[1] = t1; l[3] = h1; } else segs.push([t0, t1, h0, h1]); }
+        const h0 = hAt(t0 + e), h1 = hAt(t1 - e), l = segs[segs.length - 1], low = gate.some(g => (t0 + t1) / 2 > g[0] && (t0 + t1) / 2 < g[1]) ? CLEAR : 0; if (low > Math.min(h0, h1) - .3) continue;
+        if (l && l[4] === low && Math.abs(l[1] - t0) < 1e-5 && Math.abs(l[3] - h0) < 0.12 && Math.abs(l[2] - h1) < 0.12) { l[1] = t1; l[3] = h1; } else segs.push([t0, t1, h0, h1, low]); }
       const at = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], bays = Math.max(1, Math.round(len / S.bay)), hint = [(b[1] - a[1]) / len, 0, (b[0] - a[0]) / len];
-      for (const [t0, t1, h0, h1] of segs) M.quad('wall_' + d.style, P(at(t0), 0), P(at(t1), 0), P(at(t1), h1), P(at(t0), h0), [t0 * bays, 0], [t1 * bays, 0], [t1 * bays, h1 / d.floorH], [t0 * bays, h0 / d.floorH], d.wallCol, id, d.quality, hint);
+      for (const [t0, t1, h0, h1, low] of segs) M.quad('wall_' + d.style, P(at(t0), low), P(at(t1), low), P(at(t1), h1), P(at(t0), h0), [t0 * bays, low / d.floorH], [t1 * bays, low / d.floorH], [t1 * bays, h1 / d.floorH], [t0 * bays, h0 / d.floorH], d.wallCol, id, d.quality, hint);
       run += len;
     });
   }
@@ -622,11 +628,11 @@ function scatterWoods(woods, box, out) {
 // lidar: optional { dataset, buildings: { key: record } } from data/derived/lidar/<cell>.json
 // landmarks: hand-built models (landmarks/index.js) whose mapped buildings are left out here
 export function buildCell(parsed, box, lidar = null, landmarks = []) {
-  const { roads, woods } = parsed, keys = new Set(landmarks.flatMap(l => l.keys || [])), gone = parsed.feats.filter(f => keys.has(f.key));
+  const { roads, woods, lines } = parsed, keys = new Set(landmarks.flatMap(l => l.keys || [])), gone = parsed.feats.filter(f => keys.has(f.key));
   const outlines = landmarks.flatMap(l => l.outlines || []), near = (p, l) => l.clear && Math.hypot(p[0] - l.at[0], p[1] - l.at[1]) < l.clear, covered = p => landmarks.some(l => (l.gone || []).some(([x, y, r]) => Math.hypot(p[0] - x, p[1] - y) < r)) || gone.some(g => inside(p, g.outer)) || outlines.some(r => inside(p, r));
   // Shapes the lidar step found by itself can run across a landmark and past it: leave them out when a third of them does.
   const onMark = f => { const xs = f.outer.map(p => p[0]), ys = f.outer.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), R = outlines.filter(r => r.some(p => p[0] > x0 && p[0] < x1 && p[1] > y0 && p[1] < y1) || inside([(x0 + x1) / 2, (y0 + y1) / 2], r)); if (!R.length) return false; let n = 0, k = 0; for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) { const q = [x0 + (x1 - x0) * (i + .5) / 12, y0 + (y1 - y0) * (j + .5) / 12]; if (inside(q, f.outer)) { n++; if (R.some(r => inside(q, r))) k++; } } return k > n * .33; };
-  const feats = parsed.feats.filter(f => { const c = centroid(f.outer); return !gone.includes(f) && !(f.tags?.found && onMark(f)) && !covered(c) && !landmarks.some(l => near(c, l) && (f.part || l.clear < 50)); });
+  const twice = lidar?.twice, once = new Set(), feats = parsed.feats.filter(f => { const c = centroid(f.outer); if (twice?.has(f.key) || once.has(f.key)) return false; once.add(f.key); return !gone.includes(f) && !(f.tags?.found && onMark(f)) && !covered(c) && !landmarks.some(l => near(c, l) && (f.part || l.clear < 50)); });
   const trees = parsed.trees.filter(t => !covered(t) && !landmarks.some(l => l.clear < 50 && near(t, l)));
   const M = new Mesher(), meta = [], nearRoofs = [], sky = lidar?.sky;
   const dDown = p => Math.hypot(p[0], p[1]);
@@ -635,7 +641,7 @@ export function buildCell(parsed, box, lidar = null, landmarks = []) {
   // Parts borrow the outline's name, type and materials when they don't have their own.
   const INHERIT = ['name', 'building', 'building:material', 'building:colour', 'roof:colour', 'roof:material', 'addr:housenumber', 'addr:street'];
   const flown = lidar?.flown ? `, flown ${lidar.flown[0] === lidar.flown[1] ? lidar.flown[0] : lidar.flown.join(' to ')}` : '';
-  const recs = new Map();
+  const recs = new Map(), solid = [];
   for (const f of feats) { const o = lidar?.overrides?.[f.key], r = lidar?.buildings[f.key]; if (o) recs.set(f, { ...o, t: 'levels' }); else if (r) recs.set(f, { ...r, src: `measured by USGS 3DEP lidar (${lidar.dataset}${flown})${r.mast_left_out_m ? `; a mast up to ${r.mast_left_out_m} m is left out` : ''}` }); }
   const replaced = new Set();
   for (const f of feats) if (!f.part) for (const p of parts) {
@@ -660,20 +666,21 @@ export function buildCell(parsed, box, lidar = null, landmarks = []) {
     if (rec?.quality) d.quality = rec.quality;
     if (rec) d.shape = rec.t === 'surface' ? 'lidar surface' : rec.layers.length > 1 ? `flat, ${rec.layers.length} levels` : 'flat';
     if (!unseen) matchHouse(d, ring, t, rec, sky, nearRoofs);
-    const id = meta.length;
+    d.open = lidar?.passages?.[f.key]; const id = meta.length;
     meta.push({ found: t.found ? [(LAT0 + ring[0][1] / KY).toFixed(5), (LON0 + ring[0][0] / KX).toFixed(5)] : null, osm: f.osm, osmId: f.osmId || f.id, name: t.name, type: d.type, height: d.wallTop + d.roofH, heightSrc: d.heightSrc,
       shape: d.shape, shapeSrc: d.shapeSrc, style: d.style, styleSrc: d.styleSrc, roofSrc: d.roofSrc, quality: d.quality,
       address: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ') });
-    const [stand, low] = standing(ring); M.liftOf = d.minH > 0.5 && !rec ? () => stand : p => p[1] <= 0.02 ? low - 0.4 : stand;
+    const [stand, low] = standing(ring); if (t.building !== 'roof' && !(parseFloat(t.min_height) > 2)) solid.push(Object.assign(f.outer.slice(), { top: d.wallTop + d.roofH, stand, open: d.open })); M.liftOf = d.minH > 0.5 && !rec ? () => stand : p => p[1] <= 0.02 ? low - 0.4 : stand;
     try { building(M, f, ring, holes, d, id, rec); } catch (err) { console.warn('skipped building', f.id, err); }
   }
   M.liftOf = onGround;
   if (sky) for (const p of sky.pools(c => covered(c) || feats.some(f => Math.abs(f.outer[0][0] - c[0]) < 90 && Math.abs(f.outer[0][1] - c[1]) < 90 && inside(c, f.outer)))) drawPool(M, p, 0);
-  const { streets, lanes, parked } = buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600);
-  const treePts = trees.slice(), solid = feats.filter(f => f.tags.building !== 'roof' && !replaced.has(f) && !(parseFloat(f.tags.min_height) > 2)).map(f => f.outer);
+  const { streets, lanes, parked, props, pillars, onRoad } = buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600, lines);
+  const treePts = trees.slice();
   // Trees seen by lidar, unless one is mapped at the same spot.
   const taken = new Set(treePts.flatMap(([x, y]) => [0, 1].flatMap(i => [0, 1].map(j => Math.floor(x / 6 + i / 2) + '_' + Math.floor(y / 6 + j / 2)))));
   for (const [x, y, h] of lidar?.trees || []) if (!taken.has(Math.floor(x / 6) + '_' + Math.floor(y / 6)) && !covered([x, y]) && !landmarks.some(l => l.clear < 50 && near([x, y], l))) treePts.push([x, y, Math.min(2.6, h / 7.6)]);
   scatterWoods(woods, box, treePts);
-  return { geometries: M.geometries(), meta, trees: treePts, streets, lanes, parked, walls: solid };
+  // Nothing grows or stands in a lane.
+  return { geometries: M.geometries(), meta, trees: treePts.filter(([x, y]) => !onRoad(x, y, .5)), streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, onRoad, walls: solid };
 }

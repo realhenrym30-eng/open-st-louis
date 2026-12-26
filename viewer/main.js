@@ -10,7 +10,9 @@ import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGrou
 import { Walker } from './walk.js';
 import { LANDMARKS } from './landmarks/index.js';
 import { setSurfaces, baking } from './surfaces.js';
-import { Traffic, Driver, parkedCars, stallLines, trafficLight } from './traffic.js';
+import { Traffic, parkedCars, stallLines, trafficLight } from './traffic.js';
+import { Crash, Driver, solidsOf } from './drive.js';
+import { buildProps, showSignals } from './props.js';
 import { Transit } from './transit.js';
 import { Weather, WEATHER } from './weather.js';
 import { Post } from './post.js';
@@ -140,7 +142,8 @@ scene.add(shadowCatcher);
 const get = (p, d) => fetch('../data/' + p, /^(overrides|city\/|derived\/[\w-]+\.json)/.test(p) ? { cache: 'no-cache' } : {}).then(r => r.ok ? r.json() : d).catch(() => d);
 const cityOk = await loadCity().then(() => true, e => { console.warn('no offline city', e); return false; });
 const pilotOn = () => cityOk;
-const [overrides, round, prints] = cityOk ? await Promise.all([get('overrides.json', {}), get('derived/landmarks.json', {}).then(j => j.round || {}), get('derived/landmark-footprints.json', {})]) : [{}, {}, {}];
+const [overrides, round, passages, prints] = cityOk ? await Promise.all([get('overrides.json', {}), get('derived/landmarks.json', {}).then(j => j.round || {}), get('derived/passages.json', {}), get('derived/landmark-footprints.json', {})]) : [{}, {}, {}, {}];
+const twice = new Set(cityOk ? await get('derived/overlaps.json', []) : []);   // shapes that stand inside another building (scripts/overlaps.py)
 const slab = new T.Group(); scene.add(slab);
 const slabTop = groundMaterial(), waterMat = waterMaterial();
 // Put everything on the real ground, or flat.
@@ -176,7 +179,7 @@ let ownGrid; function ownerAt(x, y) {
   return null;
 }
 function styleGround() { ground.group.visible = shadowCatcher.visible = !pilotOn(); drape.want = ground.kind === 'aerial'; drape.on.value = pilotOn() && drape.want && drape.far.value.image?.width > 1 ? 1 : 0; }
-for (const l of LANDMARKS) l.outlines = (l.keys || []).map(k => prints[k]?.world).filter(Boolean);
+for (const l of LANDMARKS) l.outlines = (l.keys || []).map(k => prints[k]?.world && Object.assign(prints[k].world, { open: passages[k] })).filter(Boolean);
 const areaAt = (lat, lon) => { const g = city.g; return !!g && lat > g.rows[0] * .005 && lat < g.rows[1] * .005 && lon > g.cols[0] * .0064 && lon < g.cols[1] * .0064; };
 
 // ---------- landmarks ----------
@@ -204,6 +207,7 @@ function tickDetail() {
   const at = cam.position, sizeOf = g => g.boundingSphere || (g.computeBoundingSphere(), g.boundingSphere);
   const trim = o => { if (!o.isMesh || o.isInstancedMesh || !o.geometry.attributes.position) return; let far = o.userData.far; if (far === undefined) { const r = sizeOf(o.geometry).radius; far = o.userData.far = r < 8 ? Math.max(160, r * 420) : 0; } if (!far) return; const s = sizeOf(o.geometry); spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius * o.matrixWorld.getMaxScaleOnAxis() < far; };
   for (const g of marks.children) if (g.visible) g.traverse(trim); if (transit?.group.visible) transit.group.traverse(trim);
+  for (const g of world.children) for (const o of g.children) if (o.name === 'prop') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < o.userData.reach; } }
   for (const g of world.children) for (const o of g.children) if (o.name === 'parked' || o.name === 'stall-lines') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < (o.name === 'parked' ? 420 : 260); } }
   for (const g of world.children) for (const o of g.children) if (o.userData.trees) { const s = o.boundingSphere; spot.copy(s.center).applyMatrix4(o.matrixWorld); o.geometry = spot.distanceTo(at) - s.radius < 90 ? treeGeo : treeFar; }
 }
@@ -222,7 +226,7 @@ const world = new T.Group(); scene.add(world);
 const source = new CellSource(), allCells = city.cells;
 
 function makeGroup(built) {
-  const g = new T.Group(), pickables = [];
+  const g = new T.Group(), pickables = [], woods = [];
   for (const [k, geo] of Object.entries(built.geometries)) {
     const m = new T.Mesh(geo, mats[k]); m.name = k;
     const isBuilding = k.startsWith('wall_') || k.startsWith('roof_') || k === 'trim';
@@ -241,11 +245,13 @@ function makeGroup(built) {
         im.setMatrixAt(i, o.matrix);
         im.setColorAt(i, c.setHSL(0.13 + h * 0.10, 0.16 + ((h * 3.7) % 1) * 0.22, 0.46 + ((h * 7.3) % 1) * 0.26));
       });
+      lot.forEach(([x, y, s], i) => woods.push({ x, y, a: 0, r: .22 + s * .16, h: 5, s, k: 'tree', i, hard: s > .82, parts: [[im, 1]], geo: treeFar, mat: treeMat }));
       im.userData.lift = lot.map(([x, y]) => liftAt(x, y)); im.userData.trees = 1; im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); g.add(im);
     }
   }
-  const stalls = city.stalls?.[built.key] || []; if (stalls.length) { (built.parked ||= []).push(...stalls.flatMap(([x, y, h], i) => { const r = Math.abs(Math.sin(x * 12.99 + y * 78.23) * 43758.5) % 1; return r < .62 ? [[x, y, (h + (r < .3 ? 180 : 0)) * Math.PI / 180, Math.floor(r * 997) % 12, Math.floor(r * 7919) % 5 < 2 ? 1 : 0]] : []; })); g.add(stallLines(stalls)); }
+  const stalls = city.stalls?.[built.key] || []; if (stalls.length) { (built.parked ||= []).push(...stalls.flatMap(([x, y, h], i) => { const r = Math.abs(Math.sin(x * 12.99 + y * 78.23) * 43758.5) % 1; return r < .62 ? [[x, y, (h + (r < .3 ? 180 : 0)) * Math.PI / 180, Math.floor(r * 997) % 12, Math.floor(r * 7919) % 5 < 2 ? 1 : 0]] : []; }).filter(q => !built.onRoad(q[0], q[1], .9))); g.add(stallLines(stalls)); }
   if (built.parked?.length) { const by = new Map(); for (const q of built.parked) { const k = Math.floor(q[0] / 280) + ',' + Math.floor(q[1] / 280); (by.get(k) || by.set(k, []).get(k)).push(q); } for (const L of by.values()) g.add(...parkedCars(L)); }
+  const street = buildProps(built.props, mats.pool); g.add(...street.meshes); g.userData.signals = street.signals; g.userData.street = { props: street.solids, trees: woods, pillars: built.pillars };
   g.userData.pickables = pickables;
   return g;
 }
@@ -259,7 +265,7 @@ async function loadCell(i, j) {
     const data = await source.load(i, j);
     const box = cellBox(i, j);
     let lidar = null;
-    if (allCells.has(key)) { const r = await fetch(`../data/derived/lidar/${key}.json`), x = await get(`derived/footprints/${key}.json`, null); if (x) data.elements = data.elements.concat(x.elements); const [up, ids, tr] = await Promise.all([get(`derived/roads/${key}.json`, null), city.raised, get(`derived/trees/${key}.json`, null)]); if (r.ok) lidar = { ...(await r.json()), roads: { roads: (up?.roads || []).filter(q => !LANDMARKS.some(l => l.roads?.includes(q.id))), ids }, trees: tr?.trees_x_y_height || [], flown: city.d.lidar.flown, overrides, round }; }
+    if (allCells.has(key)) { const r = await fetch(`../data/derived/lidar/${key}.json`), x = await get(`derived/footprints/${key}.json`, null); if (x) data.elements = data.elements.concat(x.elements); const [up, ids, tr] = await Promise.all([get(`derived/roads/${key}.json`, null), city.raised, get(`derived/trees/${key}.json`, null)]); if (r.ok) lidar = { ...(await r.json()), roads: { roads: (up?.roads || []).filter(q => !LANDMARKS.some(l => l.roads?.includes(q.id))), ids }, trees: tr?.trees_x_y_height || [], flown: city.d.lidar.flown, overrides, round, passages, twice }; }
     if (lidar && city.aerial.has(key)) lidar.sky = await cellSky(key);
     const built = buildCell(parse(data.elements, box, cellOf, key), box, lidar, LANDMARKS); built.key = key;
     const c = cells.get(key);
@@ -267,7 +273,7 @@ async function loadCell(i, j) {
     const group = makeGroup(built);
     if (pilotOn()) { group.add(cellGround(key, slabTop)); if (city.lots.has(key)) { const lots = await get(`city/lots/${key}.json`, null); if (lots) group.add(...groundShapes({ parking: lots }, { lot: mats.lot })); if (c.cancel) { cells.delete(key); return; } } mark(key, 1, 255); }
     liftCell(group); world.add(group);
-    traffic.add(key, built.lanes); cells.set(key, { state: 'ready', walls: built.walls, streets: built.streets, group, snapshot: data.snapshot, from: data.from });
+    traffic.add(key, built.lanes); cells.set(key, { state: 'ready', solid: solidsOf({ ...group.userData.street, parked: group.children.filter(m => m.name === 'parked') }), signals: group.userData.signals, walls: built.walls, streets: built.streets, group, snapshot: data.snapshot, from: data.from });
     lastError = '';
   } catch (err) {
     const tries = (cells.get(key)?.tries || 0) + 1;
@@ -283,7 +289,7 @@ function dropCell(key) {
   const c = cells.get(key);
   if (c.state === 'loading') { c.cancel = true; return; }
   if (pilotOn()) { mark(key, 1, 0); aerialOff(key); }
-  if (c.group) { world.remove(c.group); c.group.traverse(o => { if (o.geometry && o.geometry !== treeGeo && o.name !== 'parked') o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
+  if (c.group) { world.remove(c.group); c.group.traverse(o => { if (o.geometry && o.geometry !== treeGeo && o.geometry !== treeFar && o.name !== 'parked' && o.name !== 'prop') o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
   cells.delete(key);
 }
 
@@ -428,10 +434,10 @@ $('place').onchange = e => { goTo(+e.target.value); e.target.blur(); };
 // ---------- walking ----------
 let walk = false, aiming = false, eyeGround = 0, lastGroundCheck = 0;
 const solidMarks = new Set(['old-courthouse', 'union-station', 'cathedral-basilica']);
-const walkData = [], walker = new Walker({ camera: cam, floor: (x, y) => pilotOn() ? hereAt(x, y) : 0, dom: R.domElement, onExit: () => exitWalk(), onPick: () => pickAt(0, 0),
+const walkData = [], walker = new Walker({ camera: cam, floor: (x, y) => pilotOn() ? hereAt(x, y) : 0, dom: R.domElement, aside: (x, y) => crash.aside(x, y, hereAt(x, y)), onExit: () => exitWalk(), onPick: () => pickAt(0, 0),
   data: () => { walkData.length = 0; for (const c of cells.values()) if (c.walls) walkData.push(c); walkData.push(markWalls()); return walkData; },
   onLabel: (street, face) => { $('walk-street').textContent = street || 'Off street'; $('walk-face').textContent = face; } });
-let markData; function markWalls() { return markData ||= { streets: [], walls: LANDMARKS.filter(l => !l.open).flatMap(l => l.outlines || []) }; }
+let markData; function markWalls() { return markData ||= { streets: [], walls: LANDMARKS.filter(l => !l.open).flatMap(l => (l.outlines || []).map(r => Object.assign(r, { top: l.height, stand: standing(r)[0] }))) }; }
 function enterWalk(x, z, face) {
   aiming = false; document.body.classList.remove('aiming'); walk = true; held.clear(); controls.enabled = false;
   if (x === undefined) { x = controls.target.x; z = controls.target.z; }
@@ -443,15 +449,20 @@ function exitWalk() {
   $('mode-fly').setAttribute('aria-pressed', true); $('mode-walk').setAttribute('aria-pressed', false);
 }
 // Driving: F gets in or out of the nearest car; the Drive button hands you one on the nearest street.
-const driver = new Driver({ camera: cam, walker, traffic, floor: (x, y) => hereAt(x, y), onLabel: (s, face, mph) => { $('walk-street').textContent = s || 'Off street'; $('walk-face').textContent = face; $('speed').textContent = mph; } });
-function ride(p) { walker.riding = true; driver.start(p); $('walk-hud').classList.add('driving'); }
+const crash = new Crash({ scene, traffic, walker, cells, water: city.water }), driver = new Driver({ camera: cam, walker, traffic, crash, onLabel: (s, face, mph, hp, note) => { $('walk-street').textContent = s || 'Off street'; $('walk-face').textContent = face; $('speed').textContent = mph; $('health').style.width = hp + '%'; $('health').style.background = hp > 50 ? '#7fc58a' : hp > 25 ? '#e9b44c' : '#e0563f'; $('drive-note').textContent = note; $('drive-note').hidden = !note; } });
+function ride(p) { walker.riding = true; walker.auto = false; walker.sync(); driver.start(p); $('walk-hud').classList.add('driving'); }
+function getOut() { const c = driver.stop(); walker.riding = false; $('walk-hud').classList.remove('driving'); $('drive-note').hidden = true; let x = c.x, y = c.y; const [px, py] = walker.push(c.x - Math.sin(c.a) * 1.9, c.y + Math.cos(c.a) * 1.9); x = px; y = py; walker.p.set(x, 0, -y); walker.foot = hereAt(x, y); walker.yaw = c.a - Math.PI / 2; walker.pitch = 0; walker.v.set(0, 0, 0); cam.fov = 66; cam.updateProjectionMatrix(); return c; }
 walker.onRide = () => {
-  if (driver.on) { const c = driver.stop(); walker.riding = false; $('walk-hud').classList.remove('driving'); const x = c.x - Math.sin(c.a) * 1.9, y = c.y + Math.cos(c.a) * 1.9; walker.p.set(x, 0, -y); walker.foot = hereAt(x, y); walker.yaw = c.a - Math.PI / 2; walker.pitch = 0; walker.v.set(0, 0, 0); cam.fov = 66; return; }
-  const x = walker.p.x, y = -walker.p.z, P = traffic.player; if (P && Math.hypot(P.x - x, P.y - y) < 5) return ride(P);
-  const near = traffic.nearest(x, y, 6); let best = null, D = near ? near.d : 6; for (const c of cells.values()) c.group?.traverse(m => { if (m.name === 'parked') m.userData.parked.forEach((q, i) => { const d = q.gone ? 99 : Math.hypot(q[0] - x, q[1] - y); if (d < D) { D = d; best = [m, i, q]; } }); });
-  if (best) { const [m, i, q] = best; q.gone = true; m.setMatrixAt(i, new T.Matrix4().makeScale(0, 0, 0)); m.instanceMatrix.needsUpdate = true; ride({ x: q[0], y: q[1], a: q[2], kind: q[4], col: q[3] }); } else if (near) ride(traffic.take(near.car)); else { $('walk-street').textContent = 'No car close enough'; walker.labelAt = performance.now() + 1500; }
+  if (over) return; if (driver.on) return void getOut();
+  const x = walker.p.x, y = -walker.p.z; let best = null, D = 6; for (const b of crash.loose) { const d = Math.hypot(b.x - x, b.y - y) - (b.mine ? 1 : 0); if (!b.dead && !b.over && d < D) { D = d; best = () => b; } }
+  const near = traffic.nearest(x, y, D); if (near) { D = near.d; best = () => traffic.take(near.car); } for (const e of crash.near('parked', x, y, 6)) { const q = e[2], d = q.gone ? 99 : Math.hypot(q[0] - x, q[1] - y); if (d < D) { D = d; best = () => crash.unpark(...e); } }
+  if (best) ride(best()); else { $('walk-street').textContent = 'No car close enough'; walker.labelAt = performance.now() + 1500; }
 };
-$('mode-drive').onclick = () => { if (driver.on) return; if (!walk) enterWalk(); walker.sync(); const x = walker.p.x, y = -walker.p.z, s = walker.street(x, y, 500); ride({ x: s ? s.x + Math.sin(s.dir) * 2 : x, y: s ? s.y - Math.cos(s.dir) * 2 : y, a: s ? s.dir : 0, kind: 0, col: 7 }); };
+// Blown up or sunk: a short fade, then a new car on the nearest street.
+let over = false; crash.onKill = why => { if (over) return; over = true; $('wrecked').firstChild.textContent = why === 'sunk' ? 'Sunk' : 'Wrecked'; $('wrecked').hidden = false; setTimeout(() => { const at = driver.on ? { x: driver.b.x, y: driver.b.y } : { x: walker.p.x, y: -walker.p.z }; if (driver.on) driver.stop(); over = false; $('wrecked').hidden = true; if (walk) newCar(at.x, at.y); }, 2600); };
+function newCar(x, y) { walker.sync(); const s = walker.street(x, y, 900); walker.riding = true; ride({ x: s ? s.x + Math.sin(s.dir) * 2 : x, y: s ? s.y - Math.cos(s.dir) * 2 : y, a: s ? s.dir : 0, kind: 0, col: 7 }); }
+$('mode-drive').onclick = () => { if (driver.on) return; if (!walk) enterWalk(); newCar(walker.p.x, -walker.p.z); };
+for (const [id, k] of [['pad-hand', 'hand'], ['pad-horn', 'horn']]) { const b = $(id), set = v => e => { e.preventDefault(); e.stopPropagation(); (driver.pad ||= {})[k] = v; }; b.addEventListener('pointerdown', set(true)); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, set(false)); }
 $('walk-ride').onclick = () => walker.onRide();
 // Walk: first press asks where to stand, second press starts right here.
 $('mode-walk').onclick = () => { if (walk) return; if (aiming) return enterWalk(); aiming = true; document.body.classList.add('aiming'); $('status').textContent = 'Tap the spot where you want to stand. Press Walk again to start in the middle of the view.'; };
@@ -533,7 +544,7 @@ fetch('../data/derived/transit.json').then(r => r.ok ? r.json() : []).then(lines
 
 // ---------- main loop ----------
 addEventListener('resize', () => { cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); R.setSize(innerWidth, innerHeight); });
-let lastT = 0, shadowTurn = 0;
+let lastT = 0, shadowTurn = 0, signalsAt = 0;
 // Flying by keyboard: WASD moves the way the camera faces, Q and E go down and up, Shift is faster.
 const held = new Set(), flyDir = new T.Vector3(); let flyV = new T.Vector3();
 addEventListener('keydown', e => { if (!walk && /^(Key[WASDQE]|Shift(Left|Right))$/.test(e.code) && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) held.add(e.code); });
@@ -548,7 +559,7 @@ function frame(t) {
   let focus;
   if (walk) {
     if (photo && t - lastGroundCheck > 250) { lastGroundCheck = t; const g = photo.groundAt(cam.position.x, cam.position.z, cam.position.y + 400); if (g !== null) eyeGround = g; }
-    if (driver.on) driver.update(dt, t); else walker.update(dt, t); if (photo) cam.position.y += eyeGround;
+    if (!driver.on) walker.update(dt, t); if (photo) cam.position.y += eyeGround;
     focus = cam.position;
   } else {
     flyKeys(dt); controls.update();
@@ -556,7 +567,11 @@ function frame(t) {
   }
   const height = walk ? 2 : cam.position.distanceTo(controls.target) * Math.max(0.35, (cam.position.y - controls.target.y) / cam.position.distanceTo(controls.target));
   weather.update(dt, t / 1000); post.look.flash.value = weather.flash; transit?.update(Math.min(dt, .1), focus.x, focus.z);
-  if (pilotOn()) traffic.update(Math.min(dt, .05), t / 1000, focus.x, -focus.z);
+  if (pilotOn()) {
+    traffic.foot = walk && !driver.on ? { x: walker.p.x, y: -walker.p.z, z: walker.foot, foot: true } : null; crash.puffs.u.dim.value = [6, 2.6, .8][mode]; driver.grip = weather.w.snow ? .55 : weather.w.wet > .5 ? .8 : 1; if (driver.on) driver.before();
+    crash.update(dt, cam, innerHeight * R.getPixelRatio(), driver.on ? h => driver.drive(h) : null); if (driver.on) { driver.update(dt, t); focus = cam.position; }
+    traffic.update(Math.min(dt, .05), t / 1000, focus.x, -focus.z); if (t - signalsAt > 250) { signalsAt = t; for (const c of cells.values()) if (c.signals) showSignals(c.signals, t / 1000); }
+  }
   clock.value = t / 1000 % 1000; setNear(walk ? 1 : 0); skyDome.position.copy(cam.position);
   const over = cam.position.y - hereAt(cam.position.x, -cam.position.z); cam.near = walk ? 0.12 : T.MathUtils.clamp(over / 120, 0.5, 60);
   cam.far = walk ? 12000 : Math.max(30000, cam.position.y * 40);
@@ -595,6 +610,6 @@ $('hud').onclick = e => { hideHud(!document.body.classList.contains('clean')); e
 addEventListener('keydown', e => { if (e.code === 'KeyH' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) hideHud(!document.body.classList.contains('clean')); });
 window.openStl = {   // for debugging and automated checks
   scene, cam, controls, cells, LANDMARKS, places: placeList, city, idle: () => idle && !baking() && !loading && !!city.far && LANDMARKS.every(l => l.group && !l.todo?.length || l.away > 5200 && l.height <= 90 || l.fp && !prints[l.fp]), goTo, setTime, renderer: R, frame,
-  transit: () => transit, post, setWeather, weather, setLight, setTerrain, terrain, hereAt, traffic, driver, ride, walker, walkTo(x, z, deg, pitch = 0) { enterWalk(x, z, deg * Math.PI / 180); walker.pitch = pitch; },
+  transit: () => transit, post, setWeather, weather, setLight, setTerrain, terrain, hereAt, traffic, driver, crash, ride, walker, walkTo(x, z, deg, pitch = 0) { enterWalk(x, z, deg * Math.PI / 180); walker.pitch = pitch; },
   look(tx, tz, x, y, z) { if (walk) exitWalk(); const g = hereAt(tx, -tz); controls.target.set(tx, g, tz); cam.position.set(x, g + y, z); controls.update(); },
 };
