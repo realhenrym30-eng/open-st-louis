@@ -102,10 +102,10 @@ class Mesher {
     this.tri(k, a, b, c, ua, ub, uc, col, id, q, hint);
     this.tri(k, a, c, d, ua, uc, ud, col, id, q, hint);
   }
-  geometries() {
+  async geometries(rest) {
     const out = {};
     for (const [k, B] of Object.entries(this.b)) {
-      if (!B.p.length) continue;
+      if (!B.p.length) continue; await rest();
       const g = new T.BufferGeometry();
       g.setAttribute('position', new T.Float32BufferAttribute(B.p, 3));
       g.setAttribute('normal', new T.Float32BufferAttribute(B.n, 3));
@@ -627,7 +627,10 @@ function scatterWoods(woods, box, out) {
 // ---------- one cell ----------
 // lidar: optional { dataset, buildings: { key: record } } from data/derived/lidar/<cell>.json
 // landmarks: hand-built models (landmarks/index.js) whose mapped buildings are left out here
-export function buildCell(parsed, box, lidar = null, landmarks = []) {
+// Works a few milliseconds at a time and lets a picture be drawn in between, so driving into a new part of town doesn't stop the game.
+const breath = () => { let t = performance.now(); return async (most = 5) => { if (performance.now() - t < most) return; await new Promise(r => setTimeout(r, 0)); await new Promise(r => document.hidden ? r() : requestAnimationFrame(r)); t = performance.now(); }; };
+export async function buildCell(parsed, box, lidar = null, landmarks = []) {
+  const rest = breath();
   const { roads, woods, lines } = parsed, keys = new Set(landmarks.flatMap(l => l.keys || [])), gone = parsed.feats.filter(f => keys.has(f.key));
   const outlines = landmarks.flatMap(l => l.outlines || []), near = (p, l) => l.clear && Math.hypot(p[0] - l.at[0], p[1] - l.at[1]) < l.clear, covered = p => landmarks.some(l => (l.gone || []).some(([x, y, r]) => Math.hypot(p[0] - x, p[1] - y) < r)) || gone.some(g => inside(p, g.outer)) || outlines.some(r => inside(p, r));
   // Shapes the lidar step found by itself can run across a landmark and past it: leave them out when a third of them does.
@@ -653,7 +656,7 @@ export function buildCell(parsed, box, lidar = null, landmarks = []) {
     }
   }
   for (const f of feats) {
-    const t = f.tags;
+    await rest(); const t = f.tags;
     if (/gateway arch/i.test(t.name || '')) continue;                 // drawn separately from its published shape
     if (replaced.has(f)) continue;
     let ring = simplify(f.outer); if (ring.length < 3) continue;
@@ -673,14 +676,14 @@ export function buildCell(parsed, box, lidar = null, landmarks = []) {
     const [stand, low] = standing(ring); if (t.building !== 'roof' && !(parseFloat(t.min_height) > 2)) solid.push(Object.assign(f.outer.slice(), { top: d.wallTop + d.roofH, stand, open: d.open })); M.liftOf = d.minH > 0.5 && !rec ? () => stand : p => p[1] <= 0.02 ? low - 0.4 : stand;
     try { building(M, f, ring, holes, d, id, rec); } catch (err) { console.warn('skipped building', f.id, err); }
   }
-  M.liftOf = onGround;
+  M.liftOf = onGround; await rest(0);
   if (sky) for (const p of sky.pools(c => covered(c) || feats.some(f => Math.abs(f.outer[0][0] - c[0]) < 90 && Math.abs(f.outer[0][1] - c[1]) < 90 && inside(c, f.outer)))) drawPool(M, p, 0);
-  const { streets, lanes, parked, props, pillars, onRoad } = buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600, lines);
-  const treePts = trees.slice();
+  await rest(0); const { streets, lanes, parked, props, pillars, onRoad } = buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600, lines);
+  await rest(0); const treePts = trees.slice();
   // Trees seen by lidar, unless one is mapped at the same spot.
   const taken = new Set(treePts.flatMap(([x, y]) => [0, 1].flatMap(i => [0, 1].map(j => Math.floor(x / 6 + i / 2) + '_' + Math.floor(y / 6 + j / 2)))));
   for (const [x, y, h] of lidar?.trees || []) if (!taken.has(Math.floor(x / 6) + '_' + Math.floor(y / 6)) && !covered([x, y]) && !landmarks.some(l => l.clear < 50 && near([x, y], l))) treePts.push([x, y, Math.min(2.6, h / 7.6)]);
   scatterWoods(woods, box, treePts);
   // Nothing grows or stands in a lane.
-  return { geometries: M.geometries(), meta, trees: treePts.filter(([x, y]) => !onRoad(x, y, .5)), streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, onRoad, walls: solid };
+  await rest(0); return { geometries: await M.geometries(rest), meta, trees: treePts.filter(([x, y]) => !onRoad(x, y, .5)), streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, onRoad, walls: solid };
 }

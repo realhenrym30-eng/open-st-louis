@@ -25,6 +25,7 @@ const R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performa
 const sharp = Math.min(devicePixelRatio, 1.5); R.setPixelRatio(sharp);
 R.setSize(innerWidth, innerHeight);
 R.toneMapping = T.NeutralToneMapping;
+R.debug.checkShaderErrors = /[?&]check/.test(location.search);   // reading the compiler's log stops the page for a moment each time
 R.shadowMap.enabled = true; R.shadowMap.autoUpdate = false;
 R.shadowMap.type = T.PCFSoftShadowMap;
 $('stage').append(R.domElement);
@@ -266,7 +267,7 @@ async function loadCell(i, j) {
     let lidar = null;
     if (allCells.has(key)) { const r = await fetch(`../data/derived/lidar/${key}.json`), x = await get(`derived/footprints/${key}.json`, null); if (x) data.elements = data.elements.concat(x.elements); const [up, ids, tr] = await Promise.all([get(`derived/roads/${key}.json`, null), city.raised, get(`derived/trees/${key}.json`, null)]); if (r.ok) lidar = { ...(await r.json()), roads: { roads: (up?.roads || []).filter(q => !LANDMARKS.some(l => l.roads?.includes(q.id))), ids }, trees: tr?.trees_x_y_height || [], flown: city.d.lidar.flown, overrides, round, passages, twice }; }
     if (lidar && city.aerial.has(key)) lidar.sky = await cellSky(key);
-    const built = buildCell(parse(data.elements, box, cellOf, key), box, lidar, LANDMARKS); built.key = key;
+    const built = await buildCell(parse(data.elements, box, cellOf, key), box, lidar, LANDMARKS); built.key = key;
     const c = cells.get(key);
     if (!c || c.cancel) { cells.delete(key); return; }
     const group = makeGroup(built);
