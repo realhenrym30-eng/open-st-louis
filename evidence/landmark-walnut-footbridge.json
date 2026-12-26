@@ -1,0 +1,11 @@
+{
+  "claim": "A structure about 24 by 4 m is mapped above the Walnut Street footbridge over the highway. Position and size: OpenStreetMap. Its top is about 4.4 m above street level in the 2017 USGS lidar.",
+  "url": "https://www.openstreetmap.org/way/1265941489",
+  "locator": "way 1265941489 (building=yes, layer=2) and footbridge way 1265852897",
+  "credit": "OpenStreetMap contributors (ODbL)",
+  "drawn_by_hand": "That it is an open canopy is our inference, not compared with photos. Posts, railings, roof and lights are invented.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/riverfront.js",
+  "status": "needs checking",
+  "photos_looked_at": []
+}

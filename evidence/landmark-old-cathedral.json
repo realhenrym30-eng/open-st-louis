@@ -1,0 +1,18 @@
+{
+  "claim": "Basilica of Saint Louis, King of France: buff stone, four-column porch, clock and belfry stages, dark spire, gold ball and cross. Outline: OpenStreetMap. Wall, roof and tower heights: 2017 USGS lidar.",
+  "url": "https://commons.wikimedia.org/wiki/File:Basilica_of_St._Louis_2025a.jpg",
+  "locator": "the photo itself, for materials and what is there",
+  "credit": "Wikimedia Commons; photographer and licence: needs checking",
+  "drawn_by_hand": "Height of the spire above the tower, side window count, back wall, the low terrace building and small ornament. The spire is dark in the 2025 and 2026 photos and green in Steeple P7100109; the newer look is used.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/riverfront.js",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "https://commons.wikimedia.org/wiki/File:Basilica_of_Saint_Louis,_King_of_France_in_2026.png (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Basilica_of_St._Louis_2025a.jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Basilica_of_St._Louis_2025b.jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Basilica_of_St._Louis_2025c.jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Gateway_Arch_and_Old_Cathedral.png (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Steeple_P7100109.jpg (openly licensed, looked at for appearance only)"
+  ]
+}

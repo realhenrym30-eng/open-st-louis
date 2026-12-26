@@ -1,0 +1,14 @@
+{
+  "claim": "Brookings Hall and its quadrangle: red-brown granite, pale limestone trim, grey-green slate, four-towered central block, Ridgley Hall arcade. Outlines and paths: OpenStreetMap. Tower, roof and eave heights: 2017 USGS lidar.",
+  "url": "https://commons.wikimedia.org/wiki/File:Brookings.jpg",
+  "locator": "the photo itself, for materials and what is there",
+  "credit": "Wikimedia Commons; photographer and licence: needs checking",
+  "drawn_by_hand": "Window counts, chimney places, carving, the east front, the steps, details of Cupples I, Busch, Duncker, January and Holmes, lamps, benches and flags.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/washu.js",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "https://commons.wikimedia.org/wiki/File:Brookings.jpg (openly licensed, looked at for appearance only)",
+    "https://commons.wikimedia.org/wiki/File:Ridgley_Hall_-_West_Brookings_Quadrangle_at_Washington_University_in_St._Louis.jpg (openly licensed, looked at for appearance only)"
+  ]
+}

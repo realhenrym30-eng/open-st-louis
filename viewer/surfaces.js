@@ -68,6 +68,14 @@ function boulderSkin(g, h, W, H, base, tones) {
 const leafSkin = (g, h, W, H, dark, tones) => { fill(g, dark, 0, 0, W, H); fill(h, '#202020', 0, 0, W, H); for (let i = 0; i < 5200; i++) { const x = Math.random() * W, y = Math.random() * H, a = Math.random() * 6.28, L = 11 + Math.random() * 13, up = i / 5200; for (const [q, c] of [[g, `rgba(${tones[i % tones.length]},${.45 + up * .5})`], [h, `rgb(${70 + up * 180 | 0},${70 + up * 180 | 0},${70 + up * 180 | 0})`]]) { q.fillStyle = c; for (const ox of [0, x < 30 ? W : x > W - 30 ? -W : 0]) for (const oy of [0, y < 30 ? H : y > H - 30 ? -H : 0]) { q.beginPath(); q.ellipse(x + ox, y + oy, L, L * .42, a, 0, 6.29); q.fill(); } } } };
 // Moulded shotcrete rock: broad stain bands, long cracks between blocks, chalky drips.
 const shotcrete = (g, h, W, H, base, tones, crack = 9) => { fill(g, base, 0, 0, W, H); fill(h, '#8c8c8c', 0, 0, W, H); for (let i = 0; i < 90; i++) { g.fillStyle = `rgba(${tones[i % tones.length]},.13)`; const x = Math.random() * W, y = Math.random() * H, a = 60 + Math.random() * 190; for (const o of [-W, 0, W]) for (const e of [-H, 0, H]) { g.beginPath(); g.ellipse(x + o, y + e, a, a * (.25 + Math.random() * .1), 0, 0, 7); g.fill(); } } speckle(g, 0, 0, W, H, 26000, 40, 215, .11, 4); speckle(h, 0, 0, W, H, 16000, 80, 200, .35, 7); for (let i = 0; i < crack; i++) { let x = Math.random() * W, y = (i + .5) * H / crack; const up = i % 3 === 0; if (up) y = 0; for (const c of [g, h]) { c.lineCap = 'round'; c.strokeStyle = c === g ? 'rgba(40,28,20,.6)' : 'rgba(15,15,15,.95)'; c.lineWidth = c === g ? 4 : 9; c.beginPath(); let a = up ? x : 0, b = y, z = i * 7.3; c.moveTo(a, b); for (let j = 0; j < 26; j++) { z = (z * 9301 + 49.297) % 233.28; const d = z / 233.28 - .5; if (up) { b += H / 25; a += d * 30; } else { a += W / 25; b += d * 22; } c.lineTo(a, b); } c.stroke(); } } for (let i = 0; i < 26; i++) { const x = Math.random() * W, y = Math.random() * H, l = 60 + Math.random() * 220, G = g.createLinearGradient(0, y, 0, y + l), c = i % 3 ? '45,32,24' : '225,215,196'; G.addColorStop(0, `rgba(${c},.24)`); G.addColorStop(1, `rgba(${c},0)`); g.fillStyle = G; g.fillRect(x, y, 5 + Math.random() * 16, l); } };
+// Rough blocks of uneven length in level courses. The colours are mixed block by block.
+const ROSE = [[182, 146, 124], [170, 132, 114], [192, 158, 134], [158, 122, 108], [200, 172, 146], [174, 146, 130], [150, 118, 108], [186, 148, 126]];
+function rubble(g, h, W, H, px, tones = ROSE, rows = 14) {
+  fill(g, '#a8927f', 0, 0, W, H); fill(h, grey(70), 0, 0, W, H); const ph = H / rows, j = Math.max(2, .014 * px);
+  for (let i = 0; i < rows; i++) { const L = []; let sum = 0; while (sum < W * .93) { const w = (.26 + rnd() * .5) * px; L.push(w); sum += w; } const z = W / sum, x0 = rnd() * W; let x = x0;
+    for (const q of L) { const w = q * z, t = tones[Math.floor(rnd() * tones.length)], k = .9 + rnd() * .2, up = 135 + rnd() * 60; for (const o of [0, -W]) { if (x + o > W || x + o + w < 0) continue; fill(g, tone(...t, k), x + o, i * ph, w - j, ph - j); fill(h, grey(up), x + o, i * ph, w - j, ph - j); for (let n = 0; n < 12; n++) { const a = x + o + rnd() * (w - j) * .8, b = (i + rnd() * .75) * ph, c = 95 + rnd() * 140; h.globalAlpha = .45; fill(h, grey(c), a, b, w * .2, ph * .2); h.globalAlpha = 1; } } x += w; } }
+  speckle(g, 0, 0, W, H, 16000, 50, 225, .13, 3);
+}
 const PLAIN = {
   gunite: [5, (g, h, s, W, H) => shotcrete(g, h, W, H, '#a98a66', ['190,160,120', '150,112,78', '122,96,72', '176,128,84']), { relief: 2.4 }],
   gunitered: [5, (g, h, s, W, H) => shotcrete(g, h, W, H, '#8a6146', ['140,88,58', '112,78,58', '160,116,82', '84,60,46']), { relief: 2.4 }],
@@ -90,6 +98,13 @@ const PLAIN = {
   shrubgold: [1.2, (g, h, s, W, H) => leafSkin(g, h, W, H, '#33401f', ['222,176,58', '232,194,84', '84,112,52', '98,128,56']), { relief: 2.2 }],
   darkbrick: [2.56, (g, h, s, W, H, px) => bricks(g, h, s, 0, 0, W, H, px, [112, 78, 68], .26)],
   rose: [3.4, (g, h, s, W, H, px) => ashlar(g, h, s, 0, 0, W, H, px, [206, 150, 134], .62, .28, 1)],
+  // Washington University: rough red-brown granite in mixed blocks, cream limestone, grey-green slate, brick paths.
+  washugranite: [4.2, (g, h, s, W, H, px) => rubble(g, h, W, H, px), { relief: 2.2 }],
+  washustone: [4, (g, h, s, W, H, px) => { ashlar(g, h, s, 0, 0, W, H, px, [222, 210, 186], .95, .42); speckle(g, 0, 0, W, H, 3000, 150, 235, .14); }, { relief: 1 }],
+  buffstone: [4, (g, h, s, W, H, px) => { ashlar(g, h, s, 0, 0, W, H, px, [208, 190, 154], 1.05, .4); speckle(g, 0, 0, W, H, 4000, 110, 235, .16); }],
+  washuslate: [3, (g, h, s, W, H) => { const r = H / 14, c = W / 12; for (let j = 0; j < 14; j++) for (let i = -1; i < 12; i++) { const x = (i + (j % 2) / 2) * c, k = .8 + rnd() * .3; fill(g, tone(114, 118, 102, k), x, j * r, c - 2, r - 2); fill(h, grey(110 + rnd() * 60), x, j * r, c - 2, r - 2); } }],
+  washubrick: [1.6, (g, h, s, W, H) => { fill(g, '#8a7066', 0, 0, W, H); fill(h, '#404040', 0, 0, W, H); const u = W / 16; for (let y = -2; y < 18; y++) for (let x = -2; x < 18; x++) { const q = ((x - y) % 4 + 4) % 4; if (q !== 0 && q !== 3) continue; const v = rnd() * 40 - 20, [w, z] = q === 0 ? [2, 1] : [1, 2]; g.fillStyle = `rgb(${172 + v | 0},${130 + v * .8 | 0},${114 + v * .7 | 0})`; g.fillRect(x * u + 2, y * u + 2, w * u - 4, z * u - 4); h.fillStyle = '#b0b0b0'; h.fillRect(x * u + 2, y * u + 2, w * u - 4, z * u - 4); } speckle(g, 0, 0, W, H, 12000, 60, 200, .12, 4); }],
+  washulawn: [5, (g, h, s, W, H) => { fill(g, '#6c7f4c', 0, 0, W, H); for (let i = 0; i < 26000; i++) { const x = rnd() * W, y = rnd() * H, v = rnd(); g.fillStyle = `rgba(${84 + v * 62 | 0},${104 + v * 58 | 0},${56 + v * 38 | 0},.5)`; g.fillRect(x, y, 2, 5 + rnd() * 8); } speckle(h, 0, 0, W, H, 26000, 60, 210, .5, 4); }],
   ballast: [2, (g, h, s, W, H) => { fill(g, '#77726b', 0, 0, W, H); speckle(g, 0, 0, W, H, 9000, 70, 190, .7, 14); speckle(h, 0, 0, W, H, 9000, 60, 230, .7, 14); }],
   orangebrick: [2.56, (g, h, s, W, H, px) => bricks(g, h, s, 0, 0, W, H, px, [168, 134, 102], .24)],
   brownbrick: [2.56, (g, h, s, W, H, px) => bricks(g, h, s, 0, 0, W, H, px, [134, 98, 82], .28)],
@@ -208,6 +223,6 @@ export function surface(name) {
     for (const x of Object.values(t)) x.repeat.set(1 / size, 1 / size);   // UVs are in metres
     m = std({ ...t, roughness: 1, normalScale: new T.Vector2(1, 1) });
   }
-  if (/^(shopglass|darkglass|glass|blue)$/.test(name)) seeInside(m, name === 'shopglass'); else if (PLAIN[name] && !/ballast|roofing|slate|tile|copper|seats|metal|shrub|gunite|ledge|slatetan|rustjoint|thatch|logwood|tinroof|slatetiles|loopwalk|redclay|trackpad|loopbrick|rope|bark|bamboo|rock|redgranite|hide|mulch|rubber|asphalt|drystone|concretepath/.test(name)) weather(m);
+  if (/^(shopglass|darkglass|glass|blue)$/.test(name)) seeInside(m, name === 'shopglass'); else if (PLAIN[name] && !/ballast|roofing|slate|tile|copper|seats|metal|shrub|gunite|ledge|slatetan|rustjoint|thatch|logwood|tinroof|slatetiles|loopwalk|redclay|trackpad|loopbrick|rope|bark|bamboo|rock|redgranite|hide|mulch|rubber|asphalt|drystone|concretepath|washubrick|washulawn/.test(name)) weather(m);
   m.name = name; mats[name] = m; light(m); return m;
 }

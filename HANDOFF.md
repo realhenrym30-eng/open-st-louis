@@ -18,7 +18,7 @@ A 3D model of St. Louis that runs in the browser from files in this folder. Thre
 ### Priority order
 
 1. The Loop from his video (done, see below; corrections welcome).
-2. **Washington University, "as the RIGHT COLOR and also hand modelled".** Not started in code. He has asked three times. Do this next.
+2. **Washington University, "as the RIGHT COLOR and also hand modelled".** Brookings Hall and its quad are done (`washu.js`); the rest of the campus is next.
 3. Every landmark that still uses an automatic lidar model: the 56 in `data/derived/places.json` (4 of them are WashU).
 4. Rest of the zoo (list below).
 5. City-wide business signs from `data/raw/business.json` (3,027 names from OpenStreetMap).
@@ -45,6 +45,10 @@ Murals, posters, logos, mascots and statues are our own simple versions, not cop
 **Zoo** (`zoo.js`, `zoo-wild.js`): Polar Bear Point rocks, sail and glass; the open-air penguin cove (moved to its mapped place); the zoo side of the Living World with the Wetterau Pavilion; River Camp and café; River's Edge exit cave with fish tank; elephant overlooks; Sun Bear Forest; planting beds, shrubs, tables, booths.
 
 **The Loop** (`loop-fronts.js`): about 60 fronts written by hand from the owner's September 2026 video; mapped trolley tracks (`TRACKS` in `loop-data.js`); stops, planters, paving, string lights, people (`people.js`); City Hall and the roundabout; new car bodies (`car()` in `loop.js`, also used by all traffic).
+
+**Added after version 8, on the owner's computer** (published at https://github.com/realhenrym30-eng/open-st-louis, public page https://realhenrym30-eng.github.io/open-st-louis/; the owner wants every finished step pushed there)
+- `washu.js`: Brookings Hall, Ridgley, Cupples I, Busch, Duncker, January, Holmes Lounge, the quad and the east steps. Brookings was compared with `Brookings.jpg` from the same camera angle. The east front has not been compared with a photo.
+- `riverfront.js`: Old Cathedral, and an open covered footbridge at Walnut Street in place of a false building that stood on the highway. That the bridge has an open canopy is inferred. A landmark can now list `roads: [...]`, raised road ids that `main.js` then leaves out.
 
 ## Next task in detail: Washington University
 
