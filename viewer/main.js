@@ -401,9 +401,10 @@ const PLACES = [   // approximate centre points for quick jumps
   ['Alton', 38.8910, -90.1840, 900],
 ];
 let lastTick = 0;
-const more = cityOk ? (await get('derived/places.json', [])).filter(p => areaAt(p.lat, p.lon)) : [];
+// Every place in places.json now has a hand-built model of its own. The WashU buildings share one model per part of campus, so they are listed from here.
+const more = cityOk ? (await get('derived/places.json', [])).filter(p => areaAt(p.lat, p.lon) && / WashU$/.test(p.name)) : [];
 const placeList = [...PLACES.map(([name, lat, lon, d]) => ({ name, lat, lon, d })), ...LANDMARKS.filter(l => !l.hidden).map(l => ({ name: l.name, mark: l })), ...more.map(p => ({ name: p.name, lat: p.lat, lon: p.lon, d: Math.max(110, p.size * 2.2), more: true }))];
-for (const [label, test] of [['Neighborhoods', p => !p.mark && !p.more && (!cityOk || areaAt(p.lat, p.lon))], ['Landmarks, built by hand', p => p.mark], ['More places, shaped by lidar', p => p.more]]) {
+for (const [label, test] of [['Neighborhoods', p => !p.mark && !p.more && (!cityOk || areaAt(p.lat, p.lon))], ['Landmarks, built by hand', p => p.mark || p.more]]) {
   const g = document.createElement('optgroup'); g.label = label; placeList.forEach((p, i) => { if (test(p)) g.append(new Option(p.name, i)); }); if (g.children.length) $('place').append(g);
 }
 function goTo(i) {
