@@ -187,10 +187,10 @@ const areaAt = (lat, lon) => { const g = city.g; return !!g && lat > g.rows[0] *
 // Hand-built models (viewer/landmarks/), made the first time their area is shown.
 const marks = new T.Group(), spinners = [], movers = []; scene.add(marks);
 function tickMarks(cx, cz) {
-  const t0 = performance.now(), room = () => performance.now() - t0 < 10, reach = 5200;
+  const t0 = performance.now(), room = () => performance.now() - t0 < (walk ? 5 : 10), reach = walk ? 1500 : 5200;
   for (const l of LANDMARKS) l.away = Math.hypot(l.at[0] - cx, -l.at[1] - cz);
   for (const l of [...LANDMARKS].sort((a, b) => a.away - b.away)) {
-    const show = l.away < reach || l.height > 90;
+    const show = l.away < reach || l.height > 90 && (!walk || l.away < 9000);
     if (show && l.todo?.length && room()) { while (l.todo.length && room()) l.group.add(l.todo.shift()().build()); liftMark(l); }
     if (show && !l.group && room()) {
       const f = l.fp && prints[l.fp]; if (l.fp && !f) continue;   // no outline: leave it out, and let the next one have its turn
@@ -301,7 +301,7 @@ function tickCells(cx, cz, height) {
   const reach = height > 3500 ? -1 : height > 1600 ? 1 : 2;
   if (pilotOn()) {   // nearest cells to what you're looking at come first; the farthest make room
     const px = walk ? cx : cx + (cam.position.x - cx) * .3, pz = walk ? cz : cz + (cam.position.z - cz) * .3, lat = LAT0 - pz / KY, lon = LON0 + px / KX, far = k => { const [i, j] = k.split('_').map(Number); return Math.hypot((i + .5) * .005 - lat, ((j + .5) * .0064 - lon) * KX / KY); };
-    const near = [...city.cells].map(k => [far(k), k]).sort((a, b) => a[0] - b[0]).slice(0, KEEP), want = height > 5200 ? 0 : MOST, hold = new Set(near.map(n => n[1]));
+    const near = [...city.cells].map(k => [far(k), k]).sort((a, b) => a[0] - b[0]).slice(0, KEEP), want = height > 5200 ? 0 : walk ? Math.min(MOST, 14) : MOST, hold = new Set(near.map(n => n[1]));
     for (const key of [...cells.keys()]) if (!hold.has(key)) dropCell(key);
     idle = true; for (const [, k] of near.slice(0, want)) { const c = cells.get(k); aerialOn(k); if (!c || (c.state === 'failed' && Date.now() > c.retryAt)) { idle = false; if (loading < 2) loadCell(...k.split('_').map(Number)); } else if (c.state === 'loading') idle = false; }
     return showStatus();
@@ -609,7 +609,7 @@ function hideHud(on) { document.body.classList.toggle('clean', on); const b = $(
 $('hud').onclick = e => { hideHud(!document.body.classList.contains('clean')); e.currentTarget.blur(); };
 addEventListener('keydown', e => { if (e.code === 'KeyH' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) hideHud(!document.body.classList.contains('clean')); });
 window.openStl = {   // for debugging and automated checks
-  scene, cam, controls, cells, LANDMARKS, places: placeList, city, idle: () => idle && !baking() && !loading && !!city.far && LANDMARKS.every(l => l.group && !l.todo?.length || l.away > 5200 && l.height <= 90 || l.fp && !prints[l.fp]), goTo, setTime, renderer: R, frame,
+  scene, cam, controls, cells, LANDMARKS, places: placeList, city, idle: () => idle && !baking() && !loading && !!city.far && LANDMARKS.every(l => l.group && !l.todo?.length || l.away > (walk ? 1500 : 5200) && l.height <= 90 || l.fp && !prints[l.fp]), goTo, setTime, renderer: R, frame,
   transit: () => transit, post, setWeather, weather, setLight, setTerrain, terrain, hereAt, traffic, driver, crash, ride, walker, walkTo(x, z, deg, pitch = 0) { enterWalk(x, z, deg * Math.PI / 180); walker.pitch = pitch; },
   look(tx, tz, x, y, z) { if (walk) exitWalk(); const g = hereAt(tx, -tz); controls.target.set(tx, g, tz); cam.position.set(x, g + y, z); controls.update(); },
 };

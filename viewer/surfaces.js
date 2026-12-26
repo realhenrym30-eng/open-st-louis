@@ -17,27 +17,29 @@ export const fill = (c, style, x, y, w, h) => { c.fillStyle = style; c.fillRect(
 const queue = []; let busy = false;
 export const baking = () => queue.length + (busy ? 1 : 0);
 function soon(fn) { queue.push(fn); if (!busy) { busy = true; setTimeout(next, 25); } }
-function next() { const f = queue.shift(); if (!f) { busy = false; return; } try { f(); } finally { setTimeout(next, 25); } }
+function next() { const f = queue.shift(); if (!f) { busy = false; return; } const job = f(), go = () => { let more = false; try { const t = performance.now(); do more = !job.next().done; while (more && performance.now() - t < 4); } finally { setTimeout(more ? go : next, more ? 8 : 25); } }; go(); }
 const dot = (r, g, b, srgb) => { const t = new T.DataTexture(new Uint8Array([r, g, b, 255]), 1, 1); if (srgb) t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; return t; };
 const stand = { map: dot(176, 166, 152, true), normalMap: dot(128, 128, 255), roughnessMap: dot(225, 225, 225) };
 
 // Bake three canvases into colour + normal + roughness textures. alpha: optional mask canvas kept in the colour map.
-export function bake(draw, W, H, px, { relief = 1.2, mask = false, grain = 5 } = {}) {
+export function bake(...a) { const j = bakeSteps(...a); let r; do r = j.next(); while (!r.done); return r.value; }
+// The same in small steps: after each yield the page may draw a picture.
+function* bakeSteps(draw, W, H, px, { relief = 1.2, mask = false, grain = 5 } = {}) {
   const C = canvas(W, H), Hh = canvas(W, H), S = canvas(W, H), M = canvas(W, H);
   const [g, h, s, m] = [C, Hh, S, M].map(c => c.getContext('2d', { willReadFrequently: true }));
   fill(h, grey(128), 0, 0, W, H); fill(s, grey(225), 0, 0, W, H); fill(m, '#fff', 0, 0, W, H);
-  draw(g, h, s, W, H, px, m);
-  const c = g.getImageData(0, 0, W, H).data, hd = h.getImageData(0, 0, W, H).data, sd = s.getImageData(0, 0, W, H).data, md = m.getImageData(0, 0, W, H).data;
+  yield; draw(g, h, s, W, H, px, m); yield;
+  const c = g.getImageData(0, 0, W, H).data; yield; const hd = h.getImageData(0, 0, W, H).data; yield; const sd = s.getImageData(0, 0, W, H).data; yield; const md = m.getImageData(0, 0, W, H).data; yield;
   const col = new Uint8Array(W * H * 4), nor = new Uint8Array(W * H * 4), rou = new Uint8Array(W * H * 4);
   let q = rnd() * 2 ** 31 | 0;
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+  for (let y = 0; y < H; y++) { if (y % 48 === 47) yield; for (let x = 0; x < W; x++) {
     const i = (y * W + x) * 4, o = ((H - 1 - y) * W + x) * 4; q = Math.imul(q ^ q >>> 15, 0x2c1b3c6d) + 0x9e3779b9 | 0; const n = ((q >>> 8 & 65535) / 65536 - .5) * grain * 2;
     for (let k = 0; k < 3; k++) { col[o + k] = Math.max(0, Math.min(255, c[i + k] + n)); }
     col[o + 3] = mask ? md[i] : 255;
     const dx = (hd[(y * W + (x + W - 1) % W) * 4] - hd[(y * W + (x + 1) % W) * 4]) / 255 * relief * 2, dy = (hd[((y + 1) % H * W + x) * 4] - hd[((y + H - 1) % H * W + x) * 4]) / 255 * relief * 2, L = Math.sqrt(dx * dx + dy * dy + 1);
     nor[o] = (dx / L * .5 + .5) * 255; nor[o + 1] = (dy / L * .5 + .5) * 255; nor[o + 2] = (1 / L * .5 + .5) * 255; nor[o + 3] = 255;
     rou[o] = rou[o + 1] = rou[o + 2] = sd[i]; rou[o + 3] = 255;
-  }
+  } }
   const tex = (d, srgb) => { const t = new T.DataTexture(d, W, H); t.wrapS = t.wrapT = T.RepeatWrapping; t.magFilter = T.LinearFilter; t.minFilter = T.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = 8; if (srgb) t.colorSpace = T.SRGBColorSpace; t.needsUpdate = true; t.onUpdate = () => { t.image.data = null; t.onUpdate = null; }; return t; };   // the graphics card has its own copy then: 4 MB saved each
   return { map: tex(col, true), normalMap: tex(nor), roughnessMap: tex(rou) };
 }
@@ -231,7 +233,7 @@ export function surface(name) {
   else {
     if (!PLAIN[name]) { console.warn('skipped: no material called', name); return surface('stucco'); }
     const [size, draw, opt] = PLAIN[name], mine = m = std({ ...stand, roughness: 1, normalScale: new T.Vector2(1, 1) });
-    soon(() => { const t = bake(draw, 1024, 1024, 1024 / size, { relief: 1.7, ...(opt || {}) }); for (const x of Object.values(t)) x.repeat.set(1 / size, 1 / size); Object.assign(mine, t); });   // UVs are in metres
+    soon(function* () { const t = yield* bakeSteps(draw, 1024, 1024, 1024 / size, { relief: 1.7, ...(opt || {}) }); for (const x of Object.values(t)) x.repeat.set(1 / size, 1 / size); Object.assign(mine, t); });   // UVs are in metres
   }
   if (/^(shopglass|darkglass|glass|blue)$/.test(name)) seeInside(m, name === 'shopglass'); else if (PLAIN[name] && !/ballast|roofing|slate|tile|copper|seats|metal|shrub|gunite|ledge|slatetan|rustjoint|thatch|logwood|tinroof|slatetiles|loopwalk|redclay|trackpad|loopbrick|rope|bark|bamboo|rock|redgranite|hide|mulch|rubber|asphalt|drystone|concretepath|washubrick|washulawn/.test(name)) weather(m);
   m.name = name; mats[name] = m; light(m); return m;
