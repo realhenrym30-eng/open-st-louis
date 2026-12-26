@@ -8,7 +8,7 @@ Read README.md, HANDOFF.md, BUILD.md and DATA_SOURCES.md first. Then this file.
 - Keep measured, estimated and illustrative apart. Anything guessed must say so in the viewer (the info card and Data check view).
 - Never edit files in `data/raw/`. Write derived data elsewhere and record how it was made.
 - Don't store anything from the Google photoreal view. It is a visitor-side layer only.
-- Street View or Google Maps screenshots may be looked at only for general appearance (materials, colours, what is there), when the project owner supplies them. Never copy pixels, trace, measure or place anything from them, and list them in the evidence record.
+- Street View is the main reference for how places look (materials, colours, signs, entrances, what is there). The owner asked for this in December 2026: open it yourself, or use the screenshots and recordings the owner supplies. Look only. Never copy pixels, trace, measure or place anything from them, and list them in the evidence record.
 - Photos: no faces, no license plates, no location metadata.
 - One change per pull request. Run `python scripts/verify.py` before committing.
 

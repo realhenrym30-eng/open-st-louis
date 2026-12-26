@@ -10,24 +10,24 @@ export function plate(s, m, pts, holes, out, z = 0) {
   const g = new T.ExtrudeGeometry(a, { depth: out, bevelEnabled: false, curveSegments: 10 }); g.translate(0, 0, z); const t = g.attributes.uv.array; for (let i = 0; i < t.length; i++) t[i] /= 3; s.geo(m, g);
 }
 // Openings, drawn from the bottom left corner round to the bottom right.
-const tudor = (x, w, y0, sp, h) => [[x - w / 2, y0], [x - w / 2, sp], [x - w / 2 + .1, h - .25, x, h], [x + w / 2 - .1, h - .25, x + w / 2, sp], [x + w / 2, y0]];
+export const tudor = (x, w, y0, sp, h) => [[x - w / 2, y0], [x - w / 2, sp], [x - w / 2 + .1, h - .25, x, h], [x + w / 2 - .1, h - .25, x + w / 2, sp], [x + w / 2, y0]];
 export const round = (x, w, y0, sp) => [[x - w / 2, y0], [x - w / 2, sp], ...Array.from({ length: 11 }, (_, i) => { const a = Math.PI - (i + 1) / 12 * Math.PI; return [x + Math.cos(a) * w / 2, sp + Math.sin(a) * w / 2]; }), [x + w / 2, sp], [x + w / 2, y0]];
 
 // Grouped window: stone mullions and transoms, toothed stone jambs, sill and drip mould.
-function win(k, u, v, y, w, h, dir, { lights = Math.max(1, Math.round(w / .72)), bars = 2, teeth = true } = {}) {
+export function win(k, u, v, y, w, h, dir, { lights = Math.max(1, Math.round(w / .72)), bars = 2, teeth = true } = {}) {
   k.window(u, v, y, w, h, dir, { frame: S, t: .2, mull: lights, bars, depth: .1 });
   const a = dir * D, at = (s, o) => [u - Math.sin(a) * s + Math.cos(a) * o, v + Math.cos(a) * s + Math.sin(a) * o], o = { deg: dir + 90 };
   k.box(S, ...at(0, .06), y - .34, y - .16, w + .7, .3, o); k.box(S, ...at(0, .06), y + h + .16, y + h + .34, w + .7, .26, o);
   if (teeth) for (const e of [-1, 1]) for (let q = 0, z = y + .1; z < y + h - .2; q++, z += .62) k.box(S, ...at(e * (w / 2 + .32), .01), z, z + .34, .34, .1, o);
 }
 // Battlements along a line of points. gap: spacing of the raised blocks.
-function battle(k, pts, y, { m = G, cap = S, h = .8, gap = 1.9, w = .42, low = .5 } = {}) {
+export function battle(k, pts, y, { m = G, cap = S, h = .8, gap = 1.9, w = .42, low = .5 } = {}) {
   for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < .6) continue; const deg = Math.atan2(b[1] - a[1], b[0] - a[0]) / D, n = Math.max(1, Math.round(L / gap)), at = t => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
     k.box(m, ...at(.5), y, y + low, L, w, { deg }); k.box(cap, ...at(.5), y + low, y + low + .1, L, w + .1, { deg });
     for (let j = 0; j < n; j++) { const q = at((j + .5) / n); k.box(m, ...q, y + low, y + low + h, L / n * .56, w, { deg }); k.box(cap, ...q, y + low + h, y + low + h + .12, L / n * .56 + .1, w + .12, { deg }); } }
 }
-function chimney(k, u, v, y0, y1, w = 1.9, d = 1.1) { k.box(G, u, v, y0, y1, w, d); k.box(S, u, v, y1 - .75, y1 - .55, w + .18, d + .18); k.box(S, u, v, y1, y1 + .24, w + .3, d + .3); for (const e of [-.28, .28]) k.cyl('redclay', u + (w > d ? e * w : 0), v + (w > d ? 0 : e * d), y1 + .24, y1 + .7, .2, .17, 8); }
-function pipe(k, u, v, y, dir) { const c = Math.cos(dir * D) * .1, s = Math.sin(dir * D) * .1; k.bar('darkmetal', [u + c, v + s, 0], [u + c, v + s, y], .06, 5); k.box('darkmetal', u + c, v + s, y - .3, y, .3, .24, { deg: dir + 90 }); }
+export function chimney(k, u, v, y0, y1, w = 1.9, d = 1.1) { k.box(G, u, v, y0, y1, w, d); k.box(S, u, v, y1 - .75, y1 - .55, w + .18, d + .18); k.box(S, u, v, y1, y1 + .24, w + .3, d + .3); for (const e of [-.28, .28]) k.cyl('redclay', u + (w > d ? e * w : 0), v + (w > d ? 0 : e * d), y1 + .24, y1 + .7, .2, .17, 8); }
+export function pipe(k, u, v, y, dir) { const c = Math.cos(dir * D) * .1, s = Math.sin(dir * D) * .1; k.bar('darkmetal', [u + c, v + s, 0], [u + c, v + s, y], .06, 5); k.box('darkmetal', u + c, v + s, y - .3, y, .3, .24, { deg: dir + 90 }); }
 // A long range of rooms on its mapped outline: granite walls, stone bands, two rows of grouped windows.
 function range(k, ring, { eave, floor = 4.5, rows = [[1.5, 1.9], [5.2, 2.1]], bay = 4.3, skip, w = [2.2, 2.9, 1.5], pipes = true, parapet = false, base = .9, min = 3.4 } = {}) {
   ring = tidy(ccw(ring), .12); k.prism(G, ring, DEEP, eave, { cap: 'roofing' });
@@ -40,7 +40,7 @@ function range(k, ring, { eave, floor = 4.5, rows = [[1.5, 1.9], [5.2, 2.1]], ba
 }
 const roof = (k, u0, u1, v0, v1, eave, ridge, axis) => k.gable(R, G, u0, u1, v0, v1, eave, ridge, axis, .15);
 // Raised gable end with a stone coping, on the wall that faces dir. w: width of the wall.
-function gableEnd(k, u, v, dir, w, eave, ridge) { face(k, u, v, 0, dir, s => { plate(s, G, [[-w / 2, eave - .1], [w / 2, eave - .1], [w / 2, eave + .3], [0, ridge + .45], [-w / 2, eave + .3]], [], .5, -.35); for (const e of [-1, 1]) { const L = Math.hypot(w / 2, ridge - eave); const g = new T.BoxGeometry(L + .2, .2, .7); g.rotateZ(-e * Math.atan2(ridge + .15 - eave, w / 2)); g.translate(e * w / 4, (eave + ridge) / 2 + .45, -.1); s.geo(S, g); } }); }
+export function gableEnd(k, u, v, dir, w, eave, ridge) { face(k, u, v, 0, dir, s => { plate(s, G, [[-w / 2, eave - .1], [w / 2, eave - .1], [w / 2, eave + .3], [0, ridge + .45], [-w / 2, eave + .3]], [], .5, -.35); for (const e of [-1, 1]) { const L = Math.hypot(w / 2, ridge - eave); const g = new T.BoxGeometry(L + .2, .2, .7); g.rotateZ(-e * Math.atan2(ridge + .15 - eave, w / 2)); g.translate(e * w / 4, (eave + ridge) / 2 + .45, -.1); s.geo(S, g); } }); }
 
 // ---------- Brookings Hall ----------
 function brookings(k, ring) {
@@ -71,7 +71,7 @@ function brookings(k, ring) {
   for (const [u, v, flag] of [[-7.25, 6.05], [-7.25, -6.65], [8.1, 6.1, 'plain'], [8.1, -6.7, 'us']]) tower(k, u, v, 2.44, 24.5, flag);
   // Broad steps down towards Forest Park.
 }
-function tower(k, u, v, r, h, flag) {
+export function tower(k, u, v, r, h, flag) {
   const oct = (q, y0, y1, m, o = {}) => k.prism(m, k.poly(u, v, q, 8, 22.5), y0, y1, { bottom: true, ...o }), crown = h - 2.9;
   oct(r, DEEP, crown, G); oct(r + .14, 0, .9, S); for (const y of [4.5, 9.2, 13.45, 17.6]) oct(r + .13, y, y + .26, S);
   for (let i = 0; i < 8; i++) { const a = (22.5 + i * 45) * D; for (let y = 1, q = 0; y < crown - .5; y += .56, q++) { const w = q % 2 ? .62 : .36; k.box(S, u + Math.cos(a) * (r - .13), v + Math.sin(a) * (r - .13), y, y + .4, .36, w, { deg: a / D }); } }

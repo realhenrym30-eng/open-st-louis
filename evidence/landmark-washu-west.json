@@ -1,0 +1,13 @@
+{
+  "claim": "Includes Graham Chapel, Danforth University Center, Umrath, Mallinckrodt, Simon, Seigle, Anheuser-Busch, Knight, Bauer, McMillan, Wrighton and Women's Building, Sumers Recreation Center. Outlines: OpenStreetMap. Wings, eaves, ridges and towers: 2017 USGS lidar. Materials, windows, doors and colours follow Street View, looked at for appearance only.",
+  "url": "https://www.openstreetmap.org/relation/12372248",
+  "locator": "building outlines, by the OpenStreetMap ids in the landmark's keys",
+  "credit": "OpenStreetMap contributors (ODbL); USGS 3DEP lidar, 2017",
+  "drawn_by_hand": "Window and dormer counts, gabled fronts, chimneys, doors, carving, and sides that Street View does not show.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/campus.js, viewer/landmarks/campus-data.js (made by tools/massing.py)",
+  "status": "needs checking",
+  "photos_looked_at": [
+    "Google Street View around the campus, looked at on 25 December 2026 for appearance only; nothing copied, traced or measured"
+  ]
+}

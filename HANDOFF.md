@@ -13,12 +13,14 @@ A 3D model of St. Louis that runs in the browser from files in this folder. Thre
 - Look: like rezone.basil.place, not like Google's 3D data.
 - Compare a render with his photo **from the same camera angle** before sending it. He has twice sent work back because it didn't look like the photo.
 - Be efficient: few screenshots, test before sending. Send pictures after each step.
+- 25 December 2026: "you dont need to keep doing the renders anymore." Check that models build without errors and run `verify.py`; skip pictures. Use Street View as the main look reference for everything (look only).
+- 25 December 2026, order of work: remaining lidar-only landmarks; river water shader along the whole river; every river bridge; Clayton Rd from his recording; Hacienda, Rio Vista and Brazillian Ct; Ladue High (outside, inside, field; branch `ladue-wip`); then random streets from Street View all night. Publish each finished piece to GitHub without asking.
 - Keep adding places until he says stop. Clayton comes last.
 
 ### Priority order
 
 1. The Loop from his video (done, see below; corrections welcome).
-2. **Washington University, "as the RIGHT COLOR and also hand modelled".** Brookings Hall and its quad are done (`washu.js`); the rest of the campus is next.
+2. **Washington University, "as the RIGHT COLOR and also hand modelled".** Brookings Hall and its quad are done (`washu.js`), and so is the rest of the campus (`campus.js`).
 3. Every landmark that still uses an automatic lidar model: the 56 in `data/derived/places.json` (4 of them are WashU).
 4. Rest of the zoo (list below).
 5. City-wide business signs from `data/raw/business.json` (3,027 names from OpenStreetMap).
@@ -47,6 +49,7 @@ Murals, posters, logos, mascots and statues are our own simple versions, not cop
 **The Loop** (`loop-fronts.js`): about 60 fronts written by hand from the owner's September 2026 video; mapped trolley tracks (`TRACKS` in `loop-data.js`); stops, planters, paving, string lights, people (`people.js`); City Hall and the roundabout; new car bodies (`car()` in `loop.js`, also used by all traffic).
 
 **Added after version 8, on the owner's computer** (published at https://github.com/realhenrym30-eng/open-st-louis, public page https://realhenrym30-eng.github.io/open-st-louis/; the owner wants every finished step pushed there)
+- `campus.js` + `campus-data.js`: the rest of Washington University, about 85 buildings in four groups (west campus, Olin Library and science halls, East End, South 40). `tools/massing.py campus` makes the data file: wings, eaves and ridges from OpenStreetMap outlines and the 2017 lidar. The `STYLE` table says how each building looks. McKelvey, Jubel, Weil, Schnuck, Sumers Welcome Center and the Shepley Drive garage have estimated heights. The models build without errors, but **no render of them has been compared with Street View**: the owner said on 25 December 2026 that renders are no longer needed.
 - `washu.js`: Brookings Hall, Ridgley, Cupples I, Busch, Duncker, January, Holmes Lounge, the quad and the east steps. Brookings was compared with `Brookings.jpg` from the same camera angle. The east front has not been compared with a photo.
 - `riverfront.js`: Old Cathedral, and an open covered footbridge at Walnut Street in place of a false building that stood on the highway. That the bridge has an open canopy is inferred. A landmark can now list `roads: [...]`, raised road ids that `main.js` then leaves out.
 - `eagleton.js`: Eagleton Courthouse, whole building, because the owner asked for the dome to be fixed. The dome is a curve fitted to the lidar average and the mapped 170 m, not measured. Compared with the photo from the west.
