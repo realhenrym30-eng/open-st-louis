@@ -5,8 +5,8 @@ import { terrain, liftAt, setLift } from './terrain.js';
 import { aerialSampler } from './houses.js';
 import { withDrape, DRAPE_GLSL, drape, dusk } from './textures.js';
 
-const get = (p, how = 'json') => fetch('../data/' + p).then(r => { if (!r.ok) throw new Error(p); return r[how](); });
-const unzip = async p => { const r = await fetch('../data/' + p); if (!r.ok) throw new Error(p); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
+const get = (p, how = 'json') => fetch('../data/' + p, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(p); return r[how](); });
+const unzip = async p => { const r = await fetch('../data/' + p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p); return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(); };
 export const LAYERS = 44;
 export const city = { d: null, cells: new Set(), root: new T.Group() };
 

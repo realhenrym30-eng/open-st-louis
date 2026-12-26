@@ -136,7 +136,8 @@ scene.add(shadowCatcher);
 // ---------- offline pilot ----------
 // data/pilot.json (made by scripts/pilot.py) switches this on: the viewer then reads only files in this
 // repo, on a baked aerial, until someone picks a place outside the pilot.
-const get = (p, d) => fetch('../data/' + p).then(r => r.ok ? r.json() : d).catch(() => d);
+// Files read once at the start are always checked with the server: an old saved copy next to new code left buildings missing.
+const get = (p, d) => fetch('../data/' + p, /^(overrides|city\/|derived\/[\w-]+\.json)/.test(p) ? { cache: 'no-cache' } : {}).then(r => r.ok ? r.json() : d).catch(() => d);
 const cityOk = await loadCity().then(() => true, e => { console.warn('no offline city', e); return false; });
 const pilotOn = () => cityOk;
 const [overrides, round, prints] = cityOk ? await Promise.all([get('overrides.json', {}), get('derived/landmarks.json', {}).then(j => j.round || {}), get('derived/landmark-footprints.json', {})]) : [{}, {}, {}];
@@ -181,7 +182,7 @@ function tickMarks(cx, cz) {
   for (const l of [...LANDMARKS].sort((a, b) => a.away - b.away)) {
     const show = l.away < reach || l.height > 90;
     if (show && !l.group && made < 1) {
-      made++; const f = l.fp && prints[l.fp]; if (l.fp && !f) continue;
+      const f = l.fp && prints[l.fp]; if (l.fp && !f) continue; made++;   // no outline: leave it out, and let the next one have its turn
       l.group = l.build({ outer: f?.outer, all: (l.keys || []).map(k => prints[k]?.outer) }).build(); l.group.position.set(l.at[0], 0, -l.at[1]); l.group.rotation.y = l.deg * Math.PI / 180; l.group.userData.landmark = l; liftMark(l);
       l.group.traverse(o => { if (o.userData.spin) spinners.push(o); if (o.userData.run || o.userData.turn) movers.push(o); }); marks.add(l.group);
     }
