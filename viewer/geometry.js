@@ -624,7 +624,9 @@ function scatterWoods(woods, box, out) {
 export function buildCell(parsed, box, lidar = null, landmarks = []) {
   const { roads, woods } = parsed, keys = new Set(landmarks.flatMap(l => l.keys || [])), gone = parsed.feats.filter(f => keys.has(f.key));
   const outlines = landmarks.flatMap(l => l.outlines || []), near = (p, l) => l.clear && Math.hypot(p[0] - l.at[0], p[1] - l.at[1]) < l.clear, covered = p => landmarks.some(l => (l.gone || []).some(([x, y, r]) => Math.hypot(p[0] - x, p[1] - y) < r)) || gone.some(g => inside(p, g.outer)) || outlines.some(r => inside(p, r));
-  const feats = parsed.feats.filter(f => { const c = centroid(f.outer); return !gone.includes(f) && !covered(c) && !landmarks.some(l => near(c, l) && (f.part || l.clear < 50)); });
+  // Shapes the lidar step found by itself can run across a landmark and past it: leave them out when a third of them does.
+  const onMark = f => { const xs = f.outer.map(p => p[0]), ys = f.outer.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), R = outlines.filter(r => r.some(p => p[0] > x0 && p[0] < x1 && p[1] > y0 && p[1] < y1) || inside([(x0 + x1) / 2, (y0 + y1) / 2], r)); if (!R.length) return false; let n = 0, k = 0; for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) { const q = [x0 + (x1 - x0) * (i + .5) / 12, y0 + (y1 - y0) * (j + .5) / 12]; if (inside(q, f.outer)) { n++; if (R.some(r => inside(q, r))) k++; } } return k > n * .33; };
+  const feats = parsed.feats.filter(f => { const c = centroid(f.outer); return !gone.includes(f) && !(f.tags?.found && onMark(f)) && !covered(c) && !landmarks.some(l => near(c, l) && (f.part || l.clear < 50)); });
   const trees = parsed.trees.filter(t => !covered(t) && !landmarks.some(l => l.clear < 50 && near(t, l)));
   const M = new Mesher(), meta = [], nearRoofs = [], sky = lidar?.sky;
   const dDown = p => Math.hypot(p[0], p[1]);

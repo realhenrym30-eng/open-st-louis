@@ -16,9 +16,9 @@ export const round = (x, w, y0, sp) => [[x - w / 2, y0], [x - w / 2, sp], ...Arr
 // Grouped window: stone mullions and transoms, toothed stone jambs, sill and drip mould.
 export function win(k, u, v, y, w, h, dir, { lights = Math.max(1, Math.round(w / .72)), bars = 2, teeth = true } = {}) {
   k.window(u, v, y, w, h, dir, { frame: S, t: .2, mull: lights, bars, depth: .1 });
-  const a = dir * D, at = (s, o) => [u - Math.sin(a) * s + Math.cos(a) * o, v + Math.cos(a) * s + Math.sin(a) * o], o = { deg: dir + 90 };
-  k.box(S, ...at(0, .06), y - .34, y - .16, w + .7, .3, o); k.box(S, ...at(0, .06), y + h + .16, y + h + .34, w + .7, .26, o);
-  if (teeth) for (const e of [-1, 1]) for (let q = 0, z = y + .1; z < y + h - .2; q++, z += .62) k.box(S, ...at(e * (w / 2 + .32), .01), z, z + .34, .34, .1, o);
+  const a = dir * D, at = (s, o) => [u - Math.sin(a) * s + Math.cos(a) * o, v + Math.cos(a) * s + Math.sin(a) * o];
+  k.trim(S, u, v, y - .34, y - .16, w + .7, .21, dir, true); k.trim(S, u, v, y + h + .16, y + h + .34, w + .7, .19, dir, true);
+  if (teeth) for (const e of [-1, 1]) for (let q = 0, z = y + .1; z < y + h - .2; q++, z += .62) k.trim(S, ...at(e * (w / 2 + .32), 0), z, z + .34, .34, .06, dir);
 }
 // Battlements along a line of points. gap: spacing of the raised blocks.
 export function battle(k, pts, y, { m = G, cap = S, h = .8, gap = 1.9, w = .42, low = .5 } = {}) {

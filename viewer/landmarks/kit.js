@@ -33,6 +33,12 @@ export class Kit {
   }
   rect(u, v, wu, wv, deg = 0) { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => [u + a * wu / 2 * c - b * wv / 2 * s, v + a * wu / 2 * s + b * wv / 2 * c]); }
   box(m, u, v, y0, y1, wu, wv, o = {}) { this.prism(m, this.rect(u, v, wu, wv, o.deg), y0, y1, { bottom: true, ...o }); }
+  // Flat trim on a wall that faces dir: only the sides one can see. Six times lighter than a box, or twice with its top and underside.
+  trim(m, u, v, y0, y1, w, out, dir, edges = false) {
+    const a = dir * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), h = w / 2, q = (t, o, y) => P(u - s * t + c * o, v + c * t + s * o, y);
+    this.quad(m, q(-h, out, y0), q(h, out, y0), q(h, out, y1), q(-h, out, y1)); if (!edges) return;
+    this.quad(m, q(-h, out, y1), q(h, out, y1), q(h, 0, y1), q(-h, 0, y1)); this.quad(m, q(-h, 0, y0), q(h, 0, y0), q(h, out, y0), q(-h, out, y0));
+  }
   frustum(m, u, v, y0, y1, a, b, o = {}) { this.prism(m, this.rect(u, v, a[0], a[1], o.deg), y0, y1, { top: this.rect(u, v, b[0], b[1], o.deg), ...o }); }
   poly(u, v, r, n, deg = 0) { return Array.from({ length: n }, (_, i) => { const a = (i / n * 360 + deg) * Math.PI / 180; return [u + r * Math.cos(a), v + r * Math.sin(a)]; }); }
   // Turned shape: profile [[radius, height], ...] from bottom to top. Sharp corners stay sharp.
@@ -72,7 +78,7 @@ export class Kit {
     const I = curve(w / 2), O = curve(w / 2 + t), c = [0, y + h / 2], fl = q => { const f = new T.Vector3().subVectors(q[1], q[0]).cross(new T.Vector3().subVectors(q[2], q[0])); return f.x * nu - f.z * nv < 0 ? q.reverse() : q; };
     I.forEach((p, i) => { const q = I[(i + 1) % I.length], r = O[i], s = O[(i + 1) % I.length];
       this.tri(glass, ...fl([at(...c, .03), at(...p, .03), at(...q, .03)]));
-      if (t) { this.quad(frame, ...fl([at(...p, depth), at(...q, depth), at(...s, depth), at(...r, depth)])); const e = [at(...r, 0), at(...s, 0), at(...s, depth), at(...r, depth)]; this.quad(frame, ...e); this.quad(frame, ...[...e].reverse()); } });
+      if (t) { this.quad(frame, ...fl([at(...p, depth), at(...q, depth), at(...s, depth), at(...r, depth)])); const e = [at(...r, 0), at(...s, 0), at(...s, depth), at(...r, depth)]; const mx = (r[0] + s[0]) / 2 - c[0], my = (r[1] + s[1]) / 2 - c[1], f = new T.Vector3().subVectors(e[1], e[0]).cross(new T.Vector3().subVectors(e[2], e[0])); this.quad(frame, ...(f.x * tu * mx + f.y * my - f.z * tv * mx < 0 ? e.reverse() : e)); } });
     const bar = (s, y0, y1, ww) => this.quad(frame, ...fl([at(s - ww, y0, .06), at(s + ww, y0, .06), at(s + ww, y1, .06), at(s - ww, y1, .06)]));
     for (let i = 1; i < mull; i++) bar(-w / 2 + w * i / mull, y, y + h - (arch ? w * .12 : 0), .05);
     for (let i = 1; i < bars; i++) { const yy = y + h * i / bars; this.quad(frame, ...fl([at(-w / 2, yy - .05, .06), at(w / 2, yy - .05, .06), at(w / 2, yy + .05, .06), at(-w / 2, yy + .05, .06)])); }
@@ -118,7 +124,7 @@ export class Kit {
 }
 // Widest span of a run of points.
 function extent(p, i0) { const lo = [1e9, 1e9, 1e9], hi = [-1e9, -1e9, -1e9]; for (let i = i0; i < p.length; i++) { const k = i % 3; if (p[i] < lo[k]) lo[k] = p[i]; if (p[i] > hi[k]) hi[k] = p[i]; } return Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]); }
-for (const f of ['prism', 'box', 'frustum', 'lathe', 'cyl', 'gable', 'hip', 'window', 'dress', 'tube', 'bar', 'geo', 'sphere', 'column', 'part']) {
+for (const f of ['prism', 'box', 'trim', 'frustum', 'lathe', 'cyl', 'gable', 'hip', 'window', 'dress', 'tube', 'bar', 'geo', 'sphere', 'column', 'part']) {
   const real = Kit.prototype[f]; Kit.prototype[f] = function (...a) { if (this.now) return real.apply(this, a); this.now = new Map(); try { return real.apply(this, a); } finally { const W = this.now; this.now = null; const thin = f === 'bar' ? (a[3] ?? .08) * 25 : f === 'tube' ? (a[2] ?? .06) * 25 : 1e9; let z = 0; for (const [B, i] of W) z = Math.max(z, extent(B.p, i)); z = Math.min(z, thin); if (z < 4) for (const [B, i] of W) if (B.p.length > i) (B.r ||= []).push([B.base + i / 9, B.base + B.p.length / 9, z]); } };
 }
 export { P };

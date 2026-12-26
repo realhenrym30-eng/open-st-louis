@@ -9,7 +9,7 @@ import { terrain, liftAt, hereAt, standing, setLift, footing } from './terrain.j
 import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGround, farBuildings } from './city.js';
 import { Walker } from './walk.js';
 import { LANDMARKS } from './landmarks/index.js';
-import { setSurfaces } from './surfaces.js';
+import { setSurfaces, baking } from './surfaces.js';
 import { Traffic, Driver, parkedCars, stallLines, trafficLight } from './traffic.js';
 import { Transit } from './transit.js';
 import { Weather, WEATHER } from './weather.js';
@@ -167,7 +167,13 @@ function setTerrain(on) { const y0 = hereAt(controls.target.x, -controls.target.
 // The city shows at once: land, water and plain buildings to the horizon. Detailed cells replace them near the camera.
 if (cityOk) {
   slab.add(farGround(slabTop), ...groundShapes({ water: city.water }, { water: waterMat, lot: mats.lot })); for (const m of slab.children) setLift(m.geometry, terrain.on);
-  farBuildings().then(g => { for (const m of g.children) liftOne(m); scene.add(g); city.far = g; });
+  farBuildings(ownerAt).then(g => { for (const m of g.children) liftOne(m); scene.add(g); city.far = g; });
+}
+// The hand-built landmark whose outline holds this point.
+let ownGrid; function ownerAt(x, y) {
+  if (!ownGrid) { ownGrid = new Map(); for (const l of LANDMARKS) for (const r of l.outlines || []) { const xs = r.map(p => p[0]), ys = r.map(p => p[1]); for (let i = Math.floor(Math.min(...xs) / 100); i <= Math.max(...xs) / 100; i++) for (let j = Math.floor(Math.min(...ys) / 100); j <= Math.max(...ys) / 100; j++) { const k = i + '_' + j; ownGrid.has(k) || ownGrid.set(k, []); ownGrid.get(k).push([l, r]); } } }
+  for (const [l, r] of ownGrid.get(Math.floor(x / 100) + '_' + Math.floor(y / 100)) || []) { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > y) !== (r[j][1] > y) && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; if (c) return l; }
+  return null;
 }
 function styleGround() { ground.group.visible = shadowCatcher.visible = !pilotOn(); drape.want = ground.kind === 'aerial'; drape.on.value = pilotOn() && drape.want && drape.far.value.image?.width > 1 ? 1 : 0; }
 for (const l of LANDMARKS) l.outlines = (l.keys || []).map(k => prints[k]?.world).filter(Boolean);
@@ -177,15 +183,17 @@ const areaAt = (lat, lon) => { const g = city.g; return !!g && lat > g.rows[0] *
 // Hand-built models (viewer/landmarks/), made the first time their area is shown.
 const marks = new T.Group(), spinners = [], movers = []; scene.add(marks);
 function tickMarks(cx, cz) {
-  let made = 0; const reach = 5200;
+  const t0 = performance.now(), room = () => performance.now() - t0 < 10, reach = 5200;
   for (const l of LANDMARKS) l.away = Math.hypot(l.at[0] - cx, -l.at[1] - cz);
   for (const l of [...LANDMARKS].sort((a, b) => a.away - b.away)) {
     const show = l.away < reach || l.height > 90;
-    if (show && !l.group && made < 1) {
-      const f = l.fp && prints[l.fp]; if (l.fp && !f) continue; made++;   // no outline: leave it out, and let the next one have its turn
-      l.group = l.build({ outer: f?.outer, all: (l.keys || []).map(k => prints[k]?.outer) }).build(); l.group.position.set(l.at[0], 0, -l.at[1]); l.group.rotation.y = l.deg * Math.PI / 180; l.group.userData.landmark = l; liftMark(l);
+    if (show && l.todo?.length && room()) { while (l.todo.length && room()) l.group.add(l.todo.shift()().build()); liftMark(l); }
+    if (show && !l.group && room()) {
+      const f = l.fp && prints[l.fp]; if (l.fp && !f) continue;   // no outline: leave it out, and let the next one have its turn
+      if (l.build.pieces) { l.todo = [...l.build.pieces]; l.group = l.todo.shift()().build(); } else l.group = l.build({ outer: f?.outer, all: (l.keys || []).map(k => prints[k]?.outer) }).build(); l.group.position.set(l.at[0], 0, -l.at[1]); l.group.rotation.y = l.deg * Math.PI / 180; l.group.userData.landmark = l; liftMark(l);
       l.group.traverse(o => { if (o.userData.spin) spinners.push(o); if (o.userData.run || o.userData.turn) movers.push(o); }); marks.add(l.group);
     }
+    if (l.early) l.early.visible = !(l.group && show && !l.todo?.length);
     if (l.group) { l.group.visible = show; if (l.foot) l.foot.visible = show && terrain.on; }
   }
 }
@@ -586,7 +594,7 @@ function hideHud(on) { document.body.classList.toggle('clean', on); const b = $(
 $('hud').onclick = e => { hideHud(!document.body.classList.contains('clean')); e.currentTarget.blur(); };
 addEventListener('keydown', e => { if (e.code === 'KeyH' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) hideHud(!document.body.classList.contains('clean')); });
 window.openStl = {   // for debugging and automated checks
-  scene, cam, controls, cells, LANDMARKS, places: placeList, city, idle: () => idle && !loading && !!city.far && LANDMARKS.every(l => l.group || l.away > 5200 && l.height <= 90 || l.fp && !prints[l.fp]), goTo, setTime, renderer: R, frame,
+  scene, cam, controls, cells, LANDMARKS, places: placeList, city, idle: () => idle && !baking() && !loading && !!city.far && LANDMARKS.every(l => l.group && !l.todo?.length || l.away > 5200 && l.height <= 90 || l.fp && !prints[l.fp]), goTo, setTime, renderer: R, frame,
   transit: () => transit, post, setWeather, weather, setLight, setTerrain, terrain, hereAt, traffic, driver, ride, walker, walkTo(x, z, deg, pitch = 0) { enterWalk(x, z, deg * Math.PI / 180); walker.pitch = pitch; },
   look(tx, tz, x, y, z) { if (walk) exitWalk(); const g = hereAt(tx, -tz); controls.target.set(tx, g, tz); cam.position.set(x, g + y, z); controls.update(); },
 };

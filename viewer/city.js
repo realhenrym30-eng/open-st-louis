@@ -53,25 +53,27 @@ export function farGround(mat) {   // hidden where a detailed cell stands
 
 // ---------- every building as a block ----------
 const WALLS = ['#b08a7c', '#ab8878', '#b09c90', '#b9b4ab', '#c4bbab', '#b3babd', '#cbc4b4'].map(c => new T.Color(c));
-export async function farBuildings() {
+// owner(x, y): the hand-built landmark standing there, if any. Its plain blocks get a mesh of their own, shown only until the model is ready.
+export async function farBuildings(owner = () => null) {
   const v = new DataView(await unzip('city/far.bin.gz')), out = new Map(), B = 8; let o = 0; const i16 = () => { const q = v.getInt16(o, true); o += 2; return q; };
   while (o < v.byteLength) {
-    const i = i16(), j = i16(), n = i16(), r = i - city.g.rows[0], c = j - city.g.cols[0], id = Math.floor(r / B) * 100 + Math.floor(c / B), x0 = city.x0 + c * city.w, y0 = city.y0 + r * city.h; let g = out.get(id); if (!g) out.set(id, g = { p: [], n: [], c: [], u: [], k: [], l: [] });
+    const i = i16(), j = i16(), n = i16(), r = i - city.g.rows[0], c = j - city.g.cols[0], id = Math.floor(r / B) * 100 + Math.floor(c / B), x0 = city.x0 + c * city.w, y0 = city.y0 + r * city.h; const fresh = key => { let g = out.get(key); if (!g) out.set(key, g = { p: [], n: [], c: [], u: [], k: [], l: [] }); return g; };
     for (let b = 0; b < n; b++) {
-      const m = i16(), kind = i16(), z0 = i16() / 10, z1 = i16() / 10, ring = []; for (let k = 0; k < m; k++) ring.push([x0 + i16() / 10, y0 + i16() / 10]);
+      const m = i16(), kind = i16(), z0 = i16() / 10, z1 = i16() / 10, ring = []; for (let k = 0; k < m; k++) ring.push([x0 + i16() / 10, y0 + i16() / 10]); const g = fresh(owner(ring.reduce((s, q) => s + q[0], 0) / m, ring.reduce((s, q) => s + q[1], 0) / m) || id);
       const lift = liftAt(ring[0][0], ring[0][1]), rnd = Math.abs(Math.sin(ring[0][0] * 12.9 + ring[0][1] * 78.2) * 43758.5) % 1, col = WALLS[kind === 0 && rnd > .8 ? 4 : kind] || WALLS[0], q = .84 + rnd * .3, at = [c, r], push = (a, y, nx, ny, nz, u, w) => { g.p.push(a[0], y, -a[1]); g.n.push(nx * 127, ny * 127, nz * 127); g.c.push(col.r * q * 255, col.g * q * 255, col.b * q * 255); g.u.push(u, w); g.k.push(...at); g.l.push(lift); };
       const lo = z0 > 0 ? z0 - .5 : -4; let run = 0; for (let k = 0; k < m; k++) { const a = ring[k], e = ring[(k + 1) % m], L = Math.hypot(e[0] - a[0], e[1] - a[1]) || 1, nx = (e[1] - a[1]) / L, nz = (e[0] - a[0]) / L; for (const [s, y, t] of [[a, lo, 0], [e, lo, L], [e, z1, L], [a, lo, 0], [e, z1, L], [a, z1, 0]]) push(s, y, nx, 0, nz, run + t, y); run += L; }
       for (const t of T.ShapeUtils.triangulateShape(ring.map(a => new T.Vector2(...a)), [])) for (const k of t) push(ring[k], z1, 0, 1, 0, 0, -99);
     }
   }
-  const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); mat.onBeforeCompile = s => { withDrape(s); s.uniforms.uDusk = dusk;
-    s.vertexShader = 'attribute vec2 cell; attribute vec2 face; varying vec2 vFace; varying vec3 vWorld; uniform sampler2D uCells;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWorld = (modelMatrix * vec4(position, 1.0)).xyz; vFace = face;').replace('#include <fog_vertex>', '#include <fog_vertex>\nif (texelFetch(uCells, ivec2(cell + 0.5), 0).g > 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);');
+  const paint = hide => { const mat = new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }); mat.customProgramCacheKey = () => 'far' + hide; mat.onBeforeCompile = s => { withDrape(s); s.uniforms.uDusk = dusk;
+    s.vertexShader = 'attribute vec2 cell; attribute vec2 face; varying vec2 vFace; varying vec3 vWorld; uniform sampler2D uCells;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWorld = (modelMatrix * vec4(position, 1.0)).xyz; vFace = face;').replace('#include <fog_vertex>', '#include <fog_vertex>' + (hide ? '\nif (texelFetch(uCells, ivec2(cell + 0.5), 0).g > 0.5) gl_Position = vec4(2.0, 2.0, 2.0, 1.0);' : ''));
     s.fragmentShader = 'varying vec2 vFace; varying vec3 vWorld; uniform float uDusk;\n' + s.fragmentShader.replace('void main() {', DRAPE_GLSL + '\nfloat lit = 0.0;\nvoid main() {').replace('#include <color_fragment>', `#include <color_fragment>
       if (vFace.y < -50.0) diffuseColor.rgb = drapeAt(vWorld.xz, vec3(0.42, 0.40, 0.37));
       else { vec2 q = vFace / vec2(2.9, 3.4), f = fract(q), w = fwidth(q); float fade = 1.0 - smoothstep(0.25, 0.8, max(w.x, w.y)); float win = smoothstep(0.24, 0.24 + w.x, f.x) * (1.0 - smoothstep(0.72, 0.72 + w.x, f.x)) * smoothstep(0.28, 0.28 + w.y, f.y) * (1.0 - smoothstep(0.80, 0.80 + w.y, f.y)); win = mix(0.24, win, fade); lit = win * uDusk * step(0.55, fract(sin(dot(floor(q), vec2(12.9, 78.2))) * 4375.5)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.075, 0.10), win * 0.85); }`)
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.72, 0.40) * lit * 0.55;'); };
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.72, 0.40) * lit * 0.55;'); }; return mat; }, mat = paint(true), early = paint(false);
   const root = new T.Group(); root.name = 'far-buildings';
-  for (const g of out.values()) { const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(g.p, 3)); geo.setAttribute('normal', new T.BufferAttribute(new Int8Array(g.n), 3, true)); geo.setAttribute('color', new T.BufferAttribute(new Uint8Array(g.c.map(v => Math.min(255, v))), 3, true)); geo.setAttribute('face', new T.Float32BufferAttribute(g.u, 2)); geo.setAttribute('cell', new T.BufferAttribute(new Uint8Array(g.k), 2)); geo.userData.lift = new Float32Array(g.l); geo.computeBoundingSphere(); const m = new T.Mesh(geo, mat); setLift(geo, terrain.on); root.add(m); }
+  for (const [key, g] of out) { if (!g.p.length) continue; const geo = new T.BufferGeometry(); geo.setAttribute('position', new T.Float32BufferAttribute(g.p, 3)); geo.setAttribute('normal', new T.BufferAttribute(new Int8Array(g.n), 3, true)); geo.setAttribute('color', new T.BufferAttribute(new Uint8Array(g.c.map(v => Math.min(255, v))), 3, true)); geo.setAttribute('face', new T.Float32BufferAttribute(g.u, 2)); geo.setAttribute('cell', new T.BufferAttribute(new Uint8Array(g.k), 2)); geo.userData.lift = new Float32Array(g.l); geo.computeBoundingSphere(); const l = typeof key === 'object' && key, m = new T.Mesh(geo, l ? early : mat); setLift(geo, terrain.on); root.add(m); if (l) { l.early = m; m.visible = !l.group?.visible; } }
+  out.clear();   // the painters above keep this function's memory alive
   root.add(await farTrees()); return root;
 }
 // The tallest trees of every cell as plain green crowns.
