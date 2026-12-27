@@ -2179,5 +2179,2151 @@
    "w238384577"
   ],
   "on": "2026-12-27"
+ },
+ "brick-works-brown": {
+  "name": "Brick works by Brown Avenue",
+  "main": "w1011408186",
+  "keys": [
+   "w1011408186"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "round-covered-basin-compton-hill-north": {
+  "name": "Round covered basin, Compton Hill (north)",
+  "main": "w1384900767",
+  "keys": [
+   "w1384900767"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "round-covered-basin-compton-hill-south": {
+  "name": "Round covered basin, Compton Hill (south)",
+  "main": "w626042851",
+  "keys": [
+   "w626042851"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "cleveland-school": {
+  "name": "Cleveland School",
+  "main": "w149541480",
+  "keys": [
+   "w149541480"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "concordia-publishing-house": {
+  "name": "Concordia Publishing House",
+  "main": "w621412612",
+  "keys": [
+   "w621412612"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-globe-building": {
+  "name": "The Globe Building",
+  "main": "w109152491",
+  "keys": [
+   "w109152491"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "city-of-st-louis-department-of-health": {
+  "name": "City of St. Louis Department of Health",
+  "main": "w28656269",
+  "keys": [
+   "w28656269"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clinical-science-and-research-building": {
+  "name": "Clinical Science and Research Building",
+  "main": "w451352799",
+  "keys": [
+   "w451352799"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-russell": {
+  "name": "Warehouse by Russell Boulevard",
+  "main": "w639816487",
+  "keys": [
+   "w639816487"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "federal-bureau-of-investigation-st-louis": {
+  "name": "Federal Bureau of Investigation St. Louis Field Office",
+  "main": "r18467736.0",
+  "keys": [
+   "r18467736.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-landing-st-louis": {
+  "name": "The Landing St. Louis",
+  "main": "r8518750.0",
+  "keys": [
+   "r8518750.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "freight-shed-kosciusko": {
+  "name": "Freight shed by Kosciusko Street",
+  "main": "w28741426",
+  "keys": [
+   "w28741426"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "institution-building-ohio": {
+  "name": "Brick building by Ohio Avenue",
+  "main": "r20020596.0",
+  "keys": [
+   "r20020596.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "long-factory-block-park": {
+  "name": "Long factory block by Park Avenue",
+  "main": "w1354922813",
+  "keys": [
+   "w1354922813"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-cherokee": {
+  "name": "Warehouse by Cherokee Street",
+  "main": "w133268520",
+  "keys": [
+   "w133268520"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-central-industrial": {
+  "name": "Warehouse by Central Industrial Avenue",
+  "main": "w623282055",
+  "keys": [
+   "w623282055"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "st-louis-centre-east-garage": {
+  "name": "St. Louis Centre East Garage",
+  "main": "w108706795",
+  "keys": [
+   "w108706795"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "soho-apartments": {
+  "name": "SOHO Apartments",
+  "main": "r19370765.0",
+  "keys": [
+   "r19370765.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "r19370765.0": 17.0
+  }
+ },
+ "st-louis-childrens-hospital-employee-gar": {
+  "name": "St. Louis Children's Hospital Employee Garage",
+  "main": "w366902776",
+  "keys": [
+   "w366902776"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "plant-knox-industrial": {
+  "name": "Plant by Knox Industrial Drive",
+  "main": "w1433938319",
+  "keys": [
+   "w1433938319"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "heat-transfer-systems": {
+  "name": "Heat Transfer Systems",
+  "main": "w388902845",
+  "keys": [
+   "w388902845"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "distribution-building-trudeau": {
+  "name": "Distribution building by South Trudeau Street",
+  "main": "w792739035",
+  "keys": [
+   "w792739035"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w792739035": 10.0
+  }
+ },
+ "clyde-miller-career-academy": {
+  "name": "Clyde Miller Career Academy",
+  "main": "w240537748",
+  "keys": [
+   "w240537748"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "fairlane-industries": {
+  "name": "Fairlane Industries",
+  "main": "w628179784",
+  "keys": [
+   "w628179784"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "siteman-cancer-center": {
+  "name": "Siteman Cancer Center",
+  "main": "w1340307834",
+  "keys": [
+   "w1340307834"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w1340307834": 42.0
+  }
+ },
+ "mill-sheds-riverview": {
+  "name": "Sheds by Riverview Drive",
+  "main": "w1471548940",
+  "keys": [
+   "w1471548940"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-fyler": {
+  "name": "Warehouse by Fyler Avenue",
+  "main": "w628492082",
+  "keys": [
+   "w628492082"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "national-sales-co": {
+  "name": "National Sales Co",
+  "main": "w271631227",
+  "keys": [
+   "w271631227"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-northrup": {
+  "name": "Warehouse by Northrup Avenue",
+  "main": "w397574159",
+  "keys": [
+   "w397574159"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-warehouse-mcree": {
+  "name": "Brick warehouse by McRee Avenue",
+  "main": "w1558623009",
+  "keys": [
+   "w1558623009"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "hickory-west-garage-east-block": {
+  "name": "Hickory West Garage (east block)",
+  "main": "w238760195",
+  "keys": [
+   "w238760195"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "hickory-west-garage-west-block": {
+  "name": "Hickory West Garage (west block)",
+  "main": "w238760253",
+  "keys": [
+   "w238760253"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-maryland": {
+  "name": "Office building by Maryland Avenue",
+  "main": "w620750710",
+  "keys": [
+   "w620750710"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-spruce": {
+  "name": "Office building by Spruce Street",
+  "main": "w238343880",
+  "keys": [
+   "w238343880"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "dierbergs": {
+  "name": "Dierbergs",
+  "main": "w1544074184",
+  "keys": [
+   "w1544074184"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w1544074184": 9.0
+  }
+ },
+ "truck-terminal-hall": {
+  "name": "Truck terminal by Hall Street",
+  "main": "w919373571",
+  "keys": [
+   "w919373571"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "metal-warehouse-stratford": {
+  "name": "Metal warehouse by Stratford Avenue",
+  "main": "w1471054322",
+  "keys": [
+   "w1471054322"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "residence-hall-barby-lane": {
+  "name": "Residence hall by Barby Lane",
+  "main": "r20146240.0",
+  "keys": [
+   "r20146240.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "process-plant-manchester": {
+  "name": "Process plant by Manchester Avenue",
+  "main": "w1442187151",
+  "keys": [
+   "w1442187151"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "st-louis-city-juvenile-detention-center": {
+  "name": "St. Louis City Juvenile Detention Center",
+  "main": "r8705078.0",
+  "keys": [
+   "r8705078.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "stadium-one-west": {
+  "name": "Stadium One West",
+  "main": "w202148869",
+  "keys": [
+   "w202148869"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "northwest-school": {
+  "name": "Northwest School",
+  "main": "w618488270",
+  "keys": [
+   "w618488270"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "missouri-school-for-the-blind": {
+  "name": "Missouri School for the Blind",
+  "main": "w1594713223",
+  "keys": [
+   "w1594713223"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "factory-prairie": {
+  "name": "Factory by Prairie Avenue",
+  "main": "w519760260",
+  "keys": [
+   "w519760260"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "busch-student-center": {
+  "name": "Busch Student Center",
+  "main": "w238488757",
+  "keys": [
+   "w238488757"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "stone-fabricators": {
+  "name": "Stone Fabricators",
+  "main": "w1175120174",
+  "keys": [
+   "w1175120174"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "row-of-works-folsom": {
+  "name": "Row of works by Folsom Avenue",
+  "main": "w1354922816",
+  "keys": [
+   "w1354922816"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-shortline": {
+  "name": "Warehouse by Shortline Drive",
+  "main": "w1190495996",
+  "keys": [
+   "w1190495996"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-park": {
+  "name": "Works by West Park Avenue",
+  "main": "w620203447",
+  "keys": [
+   "w620203447"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "twin-warehouses-walters-way-lane": {
+  "name": "Twin warehouses by Walters Way Lane",
+  "main": "w1174640915",
+  "keys": [
+   "w1174640915"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "lift-for-life-academy-high-school": {
+  "name": "Lift for Life Academy High School",
+  "main": "w1566890304",
+  "keys": [
+   "w1566890304"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "metal-warehouse-buchanan": {
+  "name": "Metal warehouse by Buchanan Street",
+  "main": "w1004092175",
+  "keys": [
+   "w1004092175"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "18th-street-garage": {
+  "name": "18th Street Garage",
+  "main": "w201971952",
+  "keys": [
+   "w201971952"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "row-of-works-park": {
+  "name": "Row of works by Park Avenue",
+  "main": "w1354922812",
+  "keys": [
+   "w1354922812"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shopping-strip-raford-court": {
+  "name": "Shopping strip by Raford Court",
+  "main": "w569791246",
+  "keys": [
+   "w569791246"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "taylor-avenue-building": {
+  "name": "Taylor Avenue Building",
+  "main": "w283532929",
+  "keys": [
+   "w283532929"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "mel-carnahan-high-school-of-the-future": {
+  "name": "Mel Carnahan High School of the Future",
+  "main": "w151647120",
+  "keys": [
+   "w151647120"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-walsh": {
+  "name": "Works by Walsh Street",
+  "main": "w627294660",
+  "keys": [
+   "w627294660"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "iff": {
+  "name": "IFF",
+  "main": "r7092912.0",
+  "keys": [
+   "r7092912.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "sheet-metal-workers-smart-local-union-no": {
+  "name": "Sheet Metal Workers SMART Local Union No. 36",
+  "main": "w581996060",
+  "keys": [
+   "w581996060"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "cortona-at-forest-park": {
+  "name": "Cortona at Forest Park",
+  "main": "r7464741.0",
+  "keys": [
+   "r7464741.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "motel-like-block-1st": {
+  "name": "Brick building by North 1st Street",
+  "main": "r8643576.0",
+  "keys": [
+   "r8643576.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-koeln": {
+  "name": "Warehouse by Koeln Avenue",
+  "main": "w622825649",
+  "keys": [
+   "w622825649"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "apartments-delcrest": {
+  "name": "Apartments by Delcrest Drive",
+  "main": "r20146162.0",
+  "keys": [
+   "r20146162.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "r20146162.0": 17.0
+  }
+ },
+ "enterprise-center-parking-garage": {
+  "name": "Enterprise Center Parking Garage",
+  "main": "w42369162",
+  "keys": [
+   "w42369162"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "old-works-steins": {
+  "name": "Old works by East Steins Street",
+  "main": "w1471642135",
+  "keys": [
+   "w1471642135"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "federal-reserve-bank-of-st-louis": {
+  "name": "Federal Reserve Bank of St. Louis",
+  "main": "w274989134",
+  "keys": [
+   "w274989134"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "metal-works-athlone": {
+  "name": "Metal works by Athlone Avenue",
+  "main": "w919380181",
+  "keys": [
+   "w919380181"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-2nd": {
+  "name": "Warehouse by South 2nd Street",
+  "main": "w511791766",
+  "keys": [
+   "w511791766"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-samuel-shepard": {
+  "name": "Warehouse by Samuel Shepard Drive",
+  "main": "w616029734",
+  "keys": [
+   "w616029734"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "wydown-middle-school": {
+  "name": "Wydown Middle School",
+  "main": "w422698562",
+  "keys": [
+   "w422698562"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schnucks": {
+  "name": "Schnucks",
+  "main": "w187114348",
+  "keys": [
+   "w187114348"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-destrehan": {
+  "name": "Works by Destrehan Street",
+  "main": "w627119865",
+  "keys": [
+   "w627119865"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "extra-space-storage": {
+  "name": "Extra Space Storage",
+  "main": "w628168521",
+  "keys": [
+   "w628168521"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-convent-block-highland": {
+  "name": "Brick building with tile roofs by Highland Avenue",
+  "main": "r8589586.0",
+  "keys": [
+   "r8589586.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "at-t-garage": {
+  "name": "AT&T Garage",
+  "main": "w108706676",
+  "keys": [
+   "w108706676"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-edwin-on-grand": {
+  "name": "The Edwin on Grand",
+  "main": "w583399352",
+  "keys": [
+   "w583399352"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w583399352": 17.0
+  }
+ },
+ "centennial-commons": {
+  "name": "Centennial Commons",
+  "main": "w1565014703",
+  "keys": [
+   "w1565014703"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-alabama": {
+  "name": "Warehouse by Alabama Avenue",
+  "main": "w622825648",
+  "keys": [
+   "w622825648"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "gateway-science-academy-high": {
+  "name": "Gateway Science Academy High",
+  "main": "w1428152811",
+  "keys": [
+   "w1428152811"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "workshops-fyler": {
+  "name": "Workshops by Fyler Avenue",
+  "main": "w1481197390",
+  "keys": [
+   "w1481197390"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-deck-westminster": {
+  "name": "Parking deck by Westminster Place",
+  "main": "w481106821",
+  "keys": [
+   "w481106821"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "metal-plant-1st": {
+  "name": "Metal plant by South 1st Street",
+  "main": "w639449643",
+  "keys": [
+   "w639449643"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "ofallon-park-rec-complex": {
+  "name": "O'Fallon Park Rec Complex",
+  "main": "w619257712",
+  "keys": [
+   "w619257712"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-monroe": {
+  "name": "Warehouse by Monroe Street",
+  "main": "w627743997",
+  "keys": [
+   "w627743997"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "apartments-mcree": {
+  "name": "Apartments by McRee Avenue",
+  "main": "w1443293494",
+  "keys": [
+   "w1443293494"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w1443293494": 13.0
+  }
+ },
+ "schnucks-2": {
+  "name": "Schnucks",
+  "main": "w431245488",
+  "keys": [
+   "w431245488"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-warehouse-natural-bridge": {
+  "name": "Brick warehouse by Natural Bridge Avenue",
+  "main": "w619917183",
+  "keys": [
+   "w619917183"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "metal-warehouse-vandeventer": {
+  "name": "Metal warehouse by South Vandeventer Avenue",
+  "main": "w1171761622",
+  "keys": [
+   "w1171761622"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shop-block-manchester": {
+  "name": "Shop block by Manchester Avenue",
+  "main": "w1471624551",
+  "keys": [
+   "w1471624551"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "church-and-school-block-doctor-martin-lu": {
+  "name": "Brick building by Doctor Martin Luther King Drive",
+  "main": "w519149504",
+  "keys": [
+   "w519149504"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-bulwer": {
+  "name": "Works by Bulwer Avenue",
+  "main": "w990107445",
+  "keys": [
+   "w990107445"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schnucks-3": {
+  "name": "Schnucks",
+  "main": "w254431340",
+  "keys": [
+   "w254431340"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "seminary-halls-seminary": {
+  "name": "College buildings by Seminary Place",
+  "main": "r15987320.0",
+  "keys": [
+   "r15987320.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "encore-at-forest-park": {
+  "name": "Encore at Forest Park",
+  "main": "r18722550.0",
+  "keys": [
+   "r18722550.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "newstead-garage": {
+  "name": "Newstead Garage",
+  "main": "w1271245557",
+  "keys": [
+   "w1271245557"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w1271245557": 22.0
+  }
+ },
+ "west-pine-lofts": {
+  "name": "West Pine Lofts",
+  "main": "w366902681",
+  "keys": [
+   "w366902681"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "carr-lane-vpa-middle-school": {
+  "name": "Carr Lane VPA Middle School",
+  "main": "w240552327",
+  "keys": [
+   "w240552327"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "saint-marys-high-school": {
+  "name": "Saint Mary's High School",
+  "main": "r8649103.0",
+  "keys": [
+   "r8649103.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "transportation-education-center": {
+  "name": "Transportation Education Center",
+  "main": "w1457285412",
+  "keys": [
+   "w1457285412"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w1457285412": 10.0
+  }
+ },
+ "truck-shops-etzel": {
+  "name": "Truck shops by Etzel Avenue",
+  "main": "w635820213",
+  "keys": [
+   "w635820213"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "devon-self-storage": {
+  "name": "Devon Self Storage",
+  "main": "w628158967",
+  "keys": [
+   "w628158967"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "simon-recreation-center": {
+  "name": "Simon Recreation Center",
+  "main": "w223979794",
+  "keys": [
+   "w223979794"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "aldi": {
+  "name": "Aldi",
+  "main": "w139761155",
+  "keys": [
+   "w139761155"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-3rd": {
+  "name": "Warehouse by South 3rd Street",
+  "main": "w511791481",
+  "keys": [
+   "w511791481"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "laclede-garage-2": {
+  "name": "Laclede Garage",
+  "main": "w352687118",
+  "keys": [
+   "w352687118"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "1234-kingshighway": {
+  "name": "1234 Kingshighway",
+  "main": "w623282070",
+  "keys": [
+   "w623282070"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-angelica": {
+  "name": "Works by Angelica Street",
+  "main": "w1004089546",
+  "keys": [
+   "w1004089546"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clean-uniform-company": {
+  "name": "CLEAN Uniform Company",
+  "main": "w1011859383",
+  "keys": [
+   "w1011859383"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-southwest": {
+  "name": "Warehouse by Southwest Avenue",
+  "main": "w628179785",
+  "keys": [
+   "w628179785"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "carondelet-park-rec-complex": {
+  "name": "Carondelet Park Rec Complex",
+  "main": "w276086653",
+  "keys": [
+   "w276086653"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-manchester": {
+  "name": "Warehouse by Manchester Avenue",
+  "main": "w628103855",
+  "keys": [
+   "w628103855"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "school-russell": {
+  "name": "School by Russell Boulevard",
+  "main": "w617917720",
+  "keys": [
+   "w617917720"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "ashley-street-power-house": {
+  "name": "Ashley Street Power House",
+  "main": "w270604096",
+  "keys": [
+   "w270604096"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-clinton": {
+  "name": "Warehouse by Clinton Street",
+  "main": "w271301368",
+  "keys": [
+   "w271301368"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "old-municipal-courts-building": {
+  "name": "Old Municipal Courts Building",
+  "main": "r8509951.0",
+  "keys": [
+   "r8509951.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "workshops-leland": {
+  "name": "Workshops by Leland Avenue",
+  "main": "w639201638",
+  "keys": [
+   "w639201638"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "west-campus-garage": {
+  "name": "West Campus Garage",
+  "main": "w912968537",
+  "keys": [
+   "w912968537"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "commercial-building-penrose": {
+  "name": "Commercial building by Penrose Avenue",
+  "main": "w987905951",
+  "keys": [
+   "w987905951"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w987905951": 6.0
+  }
+ },
+ "stix-early-childhood-center": {
+  "name": "Stix Early Childhood Center",
+  "main": "w273169831",
+  "keys": [
+   "w273169831"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brenntag-mid-south": {
+  "name": "Brenntag Mid-South",
+  "main": "w1360457731",
+  "keys": [
+   "w1360457731"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schnucks-4": {
+  "name": "Schnucks",
+  "main": "w149426658",
+  "keys": [
+   "w149426658"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "kiener-plaza-west-garage": {
+  "name": "Kiener Plaza West Garage",
+  "main": "w108704348",
+  "keys": [
+   "w108704348"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-orion-apartments": {
+  "name": "The Orion Apartments",
+  "main": "r8536507.0",
+  "keys": [
+   "r8536507.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "tank-yard-works-barton": {
+  "name": "Tank yard works by Barton Street",
+  "main": "w997986748",
+  "keys": [
+   "w997986748"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-barton": {
+  "name": "The Barton",
+  "main": "w697501450",
+  "keys": [
+   "w697501450"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-geraldine": {
+  "name": "Warehouse by Geraldine Avenue",
+  "main": "w619917187",
+  "keys": [
+   "w619917187"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "low-plant-macklind": {
+  "name": "Low plant by Macklind Avenue",
+  "main": "w1490721512",
+  "keys": [
+   "w1490721512"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-by-the-tanks-penrose": {
+  "name": "Works by Penrose Street",
+  "main": "w619917188",
+  "keys": [
+   "w619917188"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schnucks-5": {
+  "name": "Schnucks",
+  "main": "w152267167",
+  "keys": [
+   "w152267167"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-columbia": {
+  "name": "Warehouse by Columbia Avenue",
+  "main": "w628179807",
+  "keys": [
+   "w628179807"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-brown": {
+  "name": "Warehouse by Brown Avenue",
+  "main": "w619920662",
+  "keys": [
+   "w619920662"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "central-high-school": {
+  "name": "Central High School",
+  "main": "w615433936",
+  "keys": [
+   "w615433936"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "supermarket-merchandising-inc": {
+  "name": "Supermarket Merchandising Inc",
+  "main": "w627297466",
+  "keys": [
+   "w627297466"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-goodfellow": {
+  "name": "Warehouse by Goodfellow Boulevard",
+  "main": "w997532036",
+  "keys": [
+   "w997532036"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-59th": {
+  "name": "Warehouse by 59th Street",
+  "main": "w1442044752",
+  "keys": [
+   "w1442044752"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "lasalle-parking-garage": {
+  "name": "LaSalle Parking Garage",
+  "main": "w905233930",
+  "keys": [
+   "w905233930"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w905233930": 12.0
+  }
+ },
+ "kiener-plaza-east-garage": {
+  "name": "Kiener Plaza East Garage",
+  "main": "w108704345",
+  "keys": [
+   "w108704345"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "u-haul": {
+  "name": "U-Haul",
+  "main": "w241128314",
+  "keys": [
+   "w241128314"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-plant-lemp": {
+  "name": "Brick plant by Lemp Avenue",
+  "main": "w618723516",
+  "keys": [
+   "w618723516"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "duncan-taylor-garage": {
+  "name": "Duncan/Taylor Garage",
+  "main": "w366902777",
+  "keys": [
+   "w366902777"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schnucks-6": {
+  "name": "Schnucks",
+  "main": "w151635419",
+  "keys": [
+   "w151635419"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-eiler": {
+  "name": "Warehouse by Eiler Street",
+  "main": "w627294647",
+  "keys": [
+   "w627294647"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "school-building-bayer": {
+  "name": "School building by Bayer Drive",
+  "main": "w686405287",
+  "keys": [
+   "w686405287"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "greenhouse-complex": {
+  "name": "Greenhouse Complex",
+  "main": "r20750370.0",
+  "keys": [
+   "r20750370.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "yard-workshops-central-industrial": {
+  "name": "Yard workshops by Central Industrial Avenue",
+  "main": "w1436268710",
+  "keys": [
+   "w1436268710"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schnucks-7": {
+  "name": "Schnucks",
+  "main": "w619917128",
+  "keys": [
+   "w619917128"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "crane-shed-shreve": {
+  "name": "Crane shed by Shreve Avenue",
+  "main": "w1470898188",
+  "keys": [
+   "w1470898188"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-block-broadway": {
+  "name": "Brick block by South Broadway",
+  "main": "w451876732",
+  "keys": [
+   "w451876732"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schnucks-8": {
+  "name": "Schnucks",
+  "main": "w559181966",
+  "keys": [
+   "w559181966"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-market": {
+  "name": "Warehouse by Market Street",
+  "main": "w388299022",
+  "keys": [
+   "w388299022"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "long-works-broadway": {
+  "name": "Long works by South Broadway",
+  "main": "w622942390",
+  "keys": [
+   "w622942390"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "school-spring": {
+  "name": "School by North Spring Avenue",
+  "main": "w440654921",
+  "keys": [
+   "w440654921"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "garden-apartments-minnesota": {
+  "name": "Garden apartments by Minnesota Avenue",
+  "main": "w619116924",
+  "keys": [
+   "w619116924"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "milliporesigma": {
+  "name": "MilliporeSigma",
+  "main": "w269024659",
+  "keys": [
+   "w269024659"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "ronnoco-coffee": {
+  "name": "Ronnoco Coffee",
+  "main": "w564442808",
+  "keys": [
+   "w564442808"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "metal-warehouse-madison": {
+  "name": "Metal warehouse by Madison Street",
+  "main": "w271472700",
+  "keys": [
+   "w271472700"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "boys-girls-club": {
+  "name": "Boys & Girls Club",
+  "main": "w446415818",
+  "keys": [
+   "w446415818"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schnucks-9": {
+  "name": "Schnucks",
+  "main": "w156866704",
+  "keys": [
+   "w156866704"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "tall-brick-block-kingshighway": {
+  "name": "Tall brick block by North Kingshighway Boulevard",
+  "main": "w518705192",
+  "keys": [
+   "w518705192"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-portis": {
+  "name": "Warehouse by Portis Avenue",
+  "main": "w628168450",
+  "keys": [
+   "w628168450"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-kingshighway": {
+  "name": "Warehouse by South Kingshighway Boulevard",
+  "main": "w623282075",
+  "keys": [
+   "w623282075"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "saint-louis-public-schools": {
+  "name": "Saint Louis Public Schools",
+  "main": "w241296365",
+  "keys": [
+   "w241296365"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "cortex": {
+  "name": "Cortex",
+  "main": "w446407575",
+  "keys": [
+   "w446407575"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-boulevard-saint-louis-parking-garage": {
+  "name": "The Boulevard Saint Louis Parking Garage",
+  "main": "w272649272",
+  "keys": [
+   "w272649272"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "repair-shed-aurora": {
+  "name": "Repair shed by Aurora Avenue",
+  "main": "w919373567",
+  "keys": [
+   "w919373567"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-gasconade": {
+  "name": "Works by Gasconade Street",
+  "main": "w639449698",
+  "keys": [
+   "w639449698"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-mullanphy": {
+  "name": "Warehouse by Mullanphy Street",
+  "main": "w239253904",
+  "keys": [
+   "w239253904"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "bemiston-place-apartments": {
+  "name": "Bemiston Place Apartments",
+  "main": "r19472155.0",
+  "keys": [
+   "r19472155.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "r19472155.0": 22.0
+  }
+ },
+ "urban-chestnut-brewing-company": {
+  "name": "Urban Chestnut Brewing Company",
+  "main": "w288914396",
+  "keys": [
+   "w288914396"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "olive-street-parking-garage": {
+  "name": "Olive Street Parking Garage",
+  "main": "w237828473",
+  "keys": [
+   "w237828473"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "plant-brown": {
+  "name": "Plant by Brown Avenue",
+  "main": "w619920660",
+  "keys": [
+   "w619920660"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "washington-university-west-campus": {
+  "name": "Washington University West Campus",
+  "main": "w912968538",
+  "keys": [
+   "w912968538"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "rail-side-warehouse-etzel": {
+  "name": "Rail-side warehouse by Etzel Avenue",
+  "main": "w635820211",
+  "keys": [
+   "w635820211"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "modern-litho-st-louis": {
+  "name": "Modern Litho St. Louis",
+  "main": "w628179787",
+  "keys": [
+   "w628179787"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "dr-henry-givens-jr-administration-buildi": {
+  "name": "Dr. Henry Givens Jr. Administration Building",
+  "main": "w238459485",
+  "keys": [
+   "w238459485"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-loft-block-montgomery": {
+  "name": "Brick loft block by Montgomery Street",
+  "main": "w627743958",
+  "keys": [
+   "w627743958"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-kingshighway": {
+  "name": "Works by North Kingshighway Boulevard",
+  "main": "w591923475",
+  "keys": [
+   "w591923475"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "west-parking-garage": {
+  "name": "West Parking Garage",
+  "main": "w619001721",
+  "keys": [
+   "w619001721"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "workshops-manchester": {
+  "name": "Workshops by Manchester Avenue",
+  "main": "w1140711793",
+  "keys": [
+   "w1140711793"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-withers": {
+  "name": "Warehouse by Withers Avenue",
+  "main": "w843310310",
+  "keys": [
+   "w843310310"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "old-works-pitzman": {
+  "name": "Old works by Pitzman Avenue",
+  "main": "w637463973",
+  "keys": [
+   "w637463973"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "william-l-clay-sr-early-childhood-develo": {
+  "name": "William L. Clay Sr. Early Childhood Development / Parenting Education Center",
+  "main": "r8526845.0",
+  "keys": [
+   "r8526845.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "lohr-distributing": {
+  "name": "Lohr Distributing",
+  "main": "w269609008",
+  "keys": [
+   "w269609008"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "workshop-with-roof-lights-38th": {
+  "name": "Workshop with roof lights by South 38th Street",
+  "main": "w627294649",
+  "keys": [
+   "w627294649"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "metal-mill-wharf": {
+  "name": "Metal mill by South Wharf Street",
+  "main": "w997986751",
+  "keys": [
+   "w997986751"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "restaurant-depot": {
+  "name": "Restaurant Depot",
+  "main": "w381171327",
+  "keys": [
+   "w381171327"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "1950-olive-garage": {
+  "name": "1950 Olive Garage",
+  "main": "w1193907281",
+  "keys": [
+   "w1193907281"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "radisson": {
+  "name": "Radisson",
+  "main": "w241320694",
+  "keys": [
+   "w241320694"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-deck-vista": {
+  "name": "Parking deck by Vista Avenue",
+  "main": "w238765794",
+  "keys": [
+   "w238765794"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-lasalle": {
+  "name": "Warehouse by Lasalle Street",
+  "main": "w619013320",
+  "keys": [
+   "w619013320"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-riverview": {
+  "name": "Warehouse by Riverview Drive",
+  "main": "w919370282",
+  "keys": [
+   "w919370282"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "schlafly-library-and-lindell-euclid-gara": {
+  "name": "Schlafly Library and Lindell-Euclid garage",
+  "main": "w296603967",
+  "keys": [
+   "w296603967"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "low-warehouse-hereford": {
+  "name": "Low warehouse by Hereford Street",
+  "main": "w628158951",
+  "keys": [
+   "w628158951"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "residence-with-courts-oregon": {
+  "name": "Apartments with courts by Oregon Avenue",
+  "main": "w998023747",
+  "keys": [
+   "w998023747"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "workshops-president": {
+  "name": "Workshops by President Street",
+  "main": "w390627590",
+  "keys": [
+   "w390627590"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "rail-works-prescott": {
+  "name": "Rail works by Prescott Avenue",
+  "main": "w637463944",
+  "keys": [
+   "w637463944"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "old-bonhomme-elementary-school": {
+  "name": "Old Bonhomme Elementary School",
+  "main": "w526254087",
+  "keys": [
+   "w526254087"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-with-striped-roof-iron": {
+  "name": "Works with striped roof by Iron Street",
+  "main": "w1204677004",
+  "keys": [
+   "w1204677004"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-lasalle": {
+  "name": "Works by Lasalle Street",
+  "main": "w581996062",
+  "keys": [
+   "w581996062"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "warehouse-59th-2": {
+  "name": "Warehouse by 59th Street",
+  "main": "w1442044743",
+  "keys": [
+   "w1442044743"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-mill-michigan": {
+  "name": "Brick mill by Michigan Avenue",
+  "main": "w512133174",
+  "keys": [
+   "w512133174"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "compton-drew-ilc-middle-school": {
+  "name": "Compton-Drew ILC Middle School",
+  "main": "w382463782",
+  "keys": [
+   "w382463782"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "tall-warehouse-julian": {
+  "name": "Tall warehouse by Julian Avenue",
+  "main": "w638082695",
+  "keys": [
+   "w638082695"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "works-glasgow": {
+  "name": "Works by Glasgow Avenue",
+  "main": "w623612152",
+  "keys": [
+   "w623612152"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-and-warehouse-macklind": {
+  "name": "Office and warehouse by Macklind Avenue",
+  "main": "w1100736693",
+  "keys": [
+   "w1100736693"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "truck-terminal-gimblin": {
+  "name": "Truck terminal by Gimblin Road",
+  "main": "w919387521",
+  "keys": [
+   "w919387521"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "airgas": {
+  "name": "Airgas",
+  "main": "w621874179",
+  "keys": [
+   "w621874179"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "school-kingsbury": {
+  "name": "School by Kingsbury Place",
+  "main": "w842227242",
+  "keys": [
+   "w842227242"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "old-works-hamilton": {
+  "name": "Old works by Hamilton Avenue",
+  "main": "w631762172",
+  "keys": [
+   "w631762172"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "mary-ann-lee-technology-center": {
+  "name": "Mary Ann Lee Technology Center",
+  "main": "w212109435",
+  "keys": [
+   "w212109435"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
  }
 }
