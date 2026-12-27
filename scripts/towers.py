@@ -1,8 +1,9 @@
 """Measured shapes of the tall buildings: outline (OpenStreetMap) and the tiers of the 2017 USGS lidar, for viewer/landmarks/towers.js.
 
+`python scripts/towers.py bigs.json big-shapes.js` does the same for the large low buildings (viewer/landmarks/big-looks.js).
 Reads scripts/towers.json { id: {name, addr, main, keys, guess} }, writes viewer/landmarks/tower-shapes.js: at (map metres), deg, h, and tiers from the ground up as
 [top, [ring, ...]] in building axes. Every tier's ring holds the ones above it. Needs shapely."""
-import glob, json, math
+import glob, json, math, sys
 from pathlib import Path
 from shapely.geometry import Polygon, MultiPolygon, box
 from shapely import affinity
@@ -27,12 +28,14 @@ def tidy(g, base, least=30):
     return out
 
 
-def main():
-    want = json.loads((ROOT / "scripts/towers.json").read_text(encoding="utf8")); keys = {v["main"] for v in want.values()} | {k for v in want.values() for k in v["keys"]}; P, L = {}, {}
+def main(src="towers.json", dst="tower-shapes.js"):
+    want = json.loads((ROOT / "scripts" / src).read_text(encoding="utf8")); keys = {v["main"] for v in want.values()} | {k for v in want.values() for k in v["keys"]}; P, L = {}, {}
     for f in glob.glob(str(ROOT / "data/tiles/7*.json")) + glob.glob(str(ROOT / "data/derived/footprints/7*.json")):
         for e in json.loads(Path(f).read_text(encoding="utf8")).get("elements", []):
-            k = ("w" if e.get("type", "way") == "way" else "r") + str(e["id"])
-            if k in keys and e.get("geometry") and len(e["geometry"]) > 3: P[k] = Polygon([((q[1] + 90.191) * KX, (q[0] - 38.627) * KY) if isinstance(q, list) else ((q["lon"] + 90.191) * KX, (q["lat"] - 38.627) * KY) for q in e["geometry"]]).buffer(0)
+            k = f"w{e['id']}" if e.get("type", "way") == "way" else f"r{e['id']}.0"
+            if k not in keys: continue
+            g = e.get("geometry") or max((m["geometry"] for m in e.get("members", []) if m.get("role") == "outer" and m.get("geometry")), key=len, default=[])
+            if len(g) > 3: P[k] = Polygon([((q[1] + 90.191) * KX, (q[0] - 38.627) * KY) if isinstance(q, list) else ((q["lon"] + 90.191) * KX, (q["lat"] - 38.627) * KY) for q in g]).buffer(0)
     for f in glob.glob(str(ROOT / "data/derived/lidar/7*.json")):
         for k, b in json.loads(Path(f).read_text(encoding="utf8")).get("buildings", {}).items():
             if k in keys: L[k] = b
@@ -42,7 +45,7 @@ def main():
         o = (base.centroid.x, base.centroid.y); loc = lambda g: affinity.rotate(affinity.translate(g, -o[0], -o[1]), -deg, origin=(0, 0)); B = loc(base).simplify(.15); T = []; g0 = min([L[k]["g"] for k in v["keys"] if k in L and L[k].get("g")] or [0])
         for k in v["keys"]:
             r = L.get(k)
-            if not r or k not in P or not r.get("h"): continue
+            if not r or k not in P or not r.get("h") or k in v.get("guess", {}): continue      # guess: built after the lidar
             K = loc(max(parts(P[k]), key=lambda p: p.area)).simplify(.15); up = r["g"] - g0
             if r["t"] == "levels":
                 T += [(l["top"] + up, unary_union([loc(Polygon(q[0])).buffer(0) for q in l["rings"]]) if l.get("rings") else K, K) for l in r["layers"]]
@@ -68,8 +71,8 @@ def main():
             if R: tiers.append([t, [[[round(x, 1), round(y, 1)] for x, y in (p if p.exterior.is_ccw else p.reverse()).exterior.coords[:-1]] for p in R]])
         if not tiers: tiers = [[v.get("h", 40), [[[round(x, 1), round(y, 1)] for x, y in (B if B.exterior.is_ccw else B.reverse()).exterior.coords[:-1]]]]]
         out[i] = dict(at=[round(o[0], 1), round(o[1], 1)], deg=round(deg, 2), h=round(tiers[-1][0], 1), tiers=tiers)
-    (ROOT / "viewer/landmarks/tower-shapes.js").write_bytes(("// Written by scripts/towers.py from OpenStreetMap outlines and 2017 USGS lidar. Do not edit.\nexport const SHAPE = {\n" + "".join(f"  {json.dumps(i)}: {json.dumps(v, separators=(',', ':'))},\n" for i, v in out.items()) + "};\n").encode())
+    (ROOT / "viewer/landmarks" / dst).write_bytes(("// Written by scripts/towers.py from OpenStreetMap outlines and 2017 USGS lidar. Do not edit.\nexport const SHAPE = {\n" + "".join(f"  {json.dumps(i)}: {json.dumps(v, separators=(',', ':'))},\n" for i, v in out.items()) + "};\n").encode())
     for i, v in out.items(): print(i, v["h"], [(t, [round(Polygon(r).area) for r in R], [len(r) for r in R]) for t, R in v["tiers"]])
 
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": main(*sys.argv[1:])

@@ -1,0 +1,13 @@
+{
+  "claim": "Anheuser-Busch, service building. Outline and place: OpenStreetMap. Heights of the roofs: 2017 USGS lidar. Walls drawn while looking at Street View.",
+  "url": "https://www.openstreetmap.org/way/482921482",
+  "locator": "building w482921482; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Window and door counts, wall details and the sides not seen.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/big-looks.js, viewer/landmarks/big-shapes.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

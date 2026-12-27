@@ -1,0 +1,13 @@
+{
+  "claim": "One Foundry Way. Outline and place: OpenStreetMap. Walls drawn while looking at Street View.",
+  "url": "https://www.openstreetmap.org/way/1307505460",
+  "locator": "building w1307505460",
+  "credit": "OpenStreetMap contributors",
+  "drawn_by_hand": "Window and door counts, wall details and the sides not seen. Height worked out from the number of floors or by eye (needs checking).",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/big-looks.js, viewer/landmarks/big-shapes.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

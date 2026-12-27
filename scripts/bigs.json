@@ -1,0 +1,404 @@
+{
+ "alamo-drafthouse": {
+  "name": "Alamo Drafthouse Cinema City Foundry",
+  "main": "w884808774",
+  "keys": [
+   "w884808774"
+  ]
+ },
+ "fresh-thyme": {
+  "name": "Fresh Thyme Market, City Foundry",
+  "main": "w884808776",
+  "keys": [
+   "w884808776"
+  ]
+ },
+ "foundry-parking": {
+  "name": "City Foundry Parking",
+  "main": "w884808777",
+  "keys": [
+   "w884808777"
+  ],
+  "guess": {
+   "w884808777": 3.4
+  }
+ },
+ "foundry-3730": {
+  "name": "City Foundry, 3730 Foundry Way",
+  "main": "w1369757382",
+  "keys": [
+   "w1369757382"
+  ],
+  "guess": {
+   "w1369757382": 9
+  }
+ },
+ "foundry-3725": {
+  "name": "City Foundry, 3725 Foundry Way",
+  "main": "w1369757394",
+  "keys": [
+   "w1369757394"
+  ],
+  "guess": {
+   "w1369757394": 8.2
+  }
+ },
+ "element-midtown": {
+  "name": "Element St. Louis Midtown",
+  "main": "w842907217",
+  "keys": [
+   "w842907217"
+  ],
+  "guess": {
+   "w842907217": 24.5
+  }
+ },
+ "one-foundry-way": {
+  "name": "One Foundry Way",
+  "main": "w1307505460",
+  "keys": [
+   "w1307505460"
+  ],
+  "guess": {
+   "w1307505460": 47
+  }
+ },
+ "the-marshall": {
+  "name": "The Marshall",
+  "main": "w1307505461",
+  "keys": [
+   "w1307505461"
+  ],
+  "guess": {
+   "w1307505461": 24
+  }
+ },
+ "the-standard": {
+  "name": "The Standard at St. Louis",
+  "main": "r15956850.0",
+  "keys": [
+   "r15956850.0",
+   "w1167450789"
+  ],
+  "guess": {
+   "r15956850.0": 18
+  }
+ },
+ "city-lofts": {
+  "name": "City Lofts",
+  "main": "r19995654.0",
+  "keys": [
+   "r19995654.0"
+  ],
+  "guess": {
+   "r19995654.0": 25
+  }
+ },
+ "champion-garage": {
+  "name": "Garage of the City Lofts",
+  "main": "w388306851",
+  "keys": [
+   "w388306851"
+  ]
+ },
+ "aquinas-institute": {
+  "name": "Aquinas Institute of Theology",
+  "main": "w388306853",
+  "keys": [
+   "w388306853"
+  ]
+ },
+ "spring-street-lofts": {
+  "name": "Spring Street Lofts",
+  "main": "w388306854",
+  "keys": [
+   "w388306854"
+  ]
+ },
+ "forest-park-white": {
+  "name": "White cold-store building, Forest Park Avenue",
+  "main": "w556787918",
+  "keys": [
+   "w556787918"
+  ]
+ },
+ "forest-park-3690": {
+  "name": "3690 Forest Park Avenue",
+  "main": "w570017982",
+  "keys": [
+   "w570017982"
+  ]
+ },
+ "prospect-warehouse": {
+  "name": "Fair Saint Louis Foundation",
+  "main": "w1370909053",
+  "keys": [
+   "w1370909053"
+  ]
+ },
+ "laclede-garage": {
+  "name": "Laclede Parking Garage",
+  "main": "w156847519",
+  "keys": [
+   "w156847519"
+  ]
+ },
+ "ab-warehouse": {
+  "name": "Anheuser-Busch, warehouse below Broadway",
+  "main": "w29005190",
+  "keys": [
+   "w29005190"
+  ]
+ },
+ "stc-warehouse": {
+  "name": "STC Warehouse",
+  "main": "w29005303",
+  "keys": [
+   "w29005303"
+  ]
+ },
+ "ab-arsenal-hall": {
+  "name": "Anheuser-Busch, packaging hall on Arsenal Street",
+  "main": "r7111849.0",
+  "keys": [
+   "r7111849.0"
+  ]
+ },
+ "bevo-building": {
+  "name": "Bevo Building",
+  "main": "w106705074",
+  "keys": [
+   "w106705074"
+  ]
+ },
+ "ab-lynch-hall": {
+  "name": "Anheuser-Busch, plant on Lynch Street",
+  "main": "w360804493",
+  "keys": [
+   "w360804493"
+  ]
+ },
+ "ab-west-hall": {
+  "name": "Anheuser-Busch, west hall with the big sign",
+  "main": "w360804498",
+  "keys": [
+   "w360804498"
+  ]
+ },
+ "ab-south-hall": {
+  "name": "Anheuser-Busch, plant behind the Brew House",
+  "main": "w360804497",
+  "keys": [
+   "w360804497"
+  ]
+ },
+ "ab-cellar": {
+  "name": "Anheuser-Busch, cellar building",
+  "main": "w360804494",
+  "keys": [
+   "w360804494"
+  ]
+ },
+ "ab-north-cellar": {
+  "name": "Anheuser-Busch, north cellar",
+  "main": "w360804495",
+  "keys": [
+   "w360804495"
+  ]
+ },
+ "ab-old-cellar": {
+  "name": "Anheuser-Busch, building beside the Brew House",
+  "main": "w360804496",
+  "keys": [
+   "w360804496"
+  ]
+ },
+ "ab-wyoming-hall": {
+  "name": "Anheuser-Busch, hall on Arsenal and 13th",
+  "main": "w482922156",
+  "keys": [
+   "w482922156"
+  ]
+ },
+ "ab-wyoming-garage": {
+  "name": "Anheuser-Busch, Wyoming Street garage",
+  "main": "w482922154",
+  "keys": [
+   "w482922154",
+   "w482922162"
+  ]
+ },
+ "ab-arsenal-office": {
+  "name": "Anheuser-Busch, building on Broadway and Arsenal",
+  "main": "w482921489",
+  "keys": [
+   "w482921489"
+  ]
+ },
+ "one-busch-place": {
+  "name": "One Busch Place",
+  "main": "w482921481",
+  "keys": [
+   "w482921481"
+  ]
+ },
+ "ab-office-two": {
+  "name": "Anheuser-Busch, office building beside One Busch Place",
+  "main": "w482921478",
+  "keys": [
+   "w482921478"
+  ]
+ },
+ "ab-office-three": {
+  "name": "Anheuser-Busch, office building on 8th Street",
+  "main": "w1561118939",
+  "keys": [
+   "w1561118939"
+  ]
+ },
+ "ab-stock-house": {
+  "name": "Anheuser-Busch, stock house",
+  "main": "w360804499",
+  "keys": [
+   "w360804499"
+  ]
+ },
+ "ab-stock-south": {
+  "name": "Anheuser-Busch, stock house on Arsenal Street",
+  "main": "w482922160",
+  "keys": [
+   "w482922160"
+  ]
+ },
+ "ab-visitor-center": {
+  "name": "Budweiser Brewery Experience",
+  "main": "w106705071",
+  "keys": [
+   "w106705071",
+   "w1315358494"
+  ]
+ },
+ "ab-powerhouse": {
+  "name": "Anheuser-Busch, building by the old school",
+  "main": "w482922158",
+  "keys": [
+   "w482922158"
+  ]
+ },
+ "ab-school": {
+  "name": "Old School House",
+  "main": "w106705070",
+  "keys": [
+   "w106705070"
+  ]
+ },
+ "ab-clock-hall": {
+  "name": "Anheuser-Busch, hall beside the cellars",
+  "main": "w482921494",
+  "keys": [
+   "w482921494"
+  ]
+ },
+ "ab-castle-tower": {
+  "name": "Anheuser-Busch, castellated tower",
+  "main": "w482921471",
+  "keys": [
+   "w482921471"
+  ]
+ },
+ "ab-stable": {
+  "name": "Clydesdale Stable",
+  "main": "w106705078",
+  "keys": [
+   "w106705078"
+  ]
+ },
+ "ab-lynch-east": {
+  "name": "Anheuser-Busch, building on Lynch and Broadway",
+  "main": "w361641812",
+  "keys": [
+   "w361641812"
+  ]
+ },
+ "ab-shed": {
+  "name": "Anheuser-Busch, west shed",
+  "main": "w1561118924",
+  "keys": [
+   "w1561118924"
+  ],
+  "guess": {
+   "w1561118924": 8
+  }
+ },
+ "ab-small-1": {
+  "name": "Anheuser-Busch, service building",
+  "main": "w482922149",
+  "keys": [
+   "w482922149"
+  ]
+ },
+ "ab-small-2": {
+  "name": "Anheuser-Busch, service building",
+  "main": "w482922161",
+  "keys": [
+   "w482922161"
+  ]
+ },
+ "ab-small-3": {
+  "name": "Anheuser-Busch, service building",
+  "main": "w482922159",
+  "keys": [
+   "w482922159"
+  ]
+ },
+ "ab-small-4": {
+  "name": "Anheuser-Busch, service building",
+  "main": "w482922163",
+  "keys": [
+   "w482922163"
+  ]
+ },
+ "ab-small-5": {
+  "name": "Anheuser-Busch, service building",
+  "main": "w482921482",
+  "keys": [
+   "w482921482"
+  ]
+ },
+ "ab-small-6": {
+  "name": "Anheuser-Busch, service building",
+  "main": "w482922155",
+  "keys": [
+   "w482922155"
+  ]
+ },
+ "ab-small-7": {
+  "name": "Anheuser-Busch, service building",
+  "main": "w482922151",
+  "keys": [
+   "w482922151"
+  ]
+ },
+ "alsco": {
+  "name": "Alsco",
+  "main": "w997986742",
+  "keys": [
+   "w997986742"
+  ]
+ },
+ "together-credit-union": {
+  "name": "Together Credit Union",
+  "main": "w511791497",
+  "keys": [
+   "w511791497"
+  ]
+ },
+ "ab-pestalozzi-east": {
+  "name": "Warehouse on South 2nd Street",
+  "main": "w997986739",
+  "keys": [
+   "w997986739",
+   "w997986740"
+  ]
+ }
+}

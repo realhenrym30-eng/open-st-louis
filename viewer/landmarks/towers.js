@@ -1,7 +1,9 @@
 // Tall buildings. Outline, setbacks and heights are measured (tower-shapes.js, written by scripts/towers.py); how the walls look is drawn by hand from
 // looking at each one: material, window rhythm, base, top. Walls are a glass core with floor bands and piers in front of it, so a tower of thirty floors stays light.
 import { Kit, P, offset, ccw } from './parts.js';
-import { SHAPE } from './tower-shapes.js';
+import { SHAPE as TALL } from './tower-shapes.js';
+import { SHAPE as BIG } from './big-shapes.js';
+const SHAPE = { ...TALL, ...BIG };
 
 const len = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 const area = r => Math.abs(r.reduce((s, a, i) => { const b = r[(i + 1) % r.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)) / 2;
