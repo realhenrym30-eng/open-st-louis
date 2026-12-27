@@ -1,0 +1,13 @@
+{
+  "claim": "518 White Rose Lane, front yard. Height of the ground and place of the four largest trees: 2017 USGS lidar. Porch beds, walk, steps, lamp, mailbox and drive drawn by eye from Street View (March 2025 and October 2026).",
+  "url": "https://www.openstreetmap.org/way/18697188",
+  "locator": "street way 18697188; roof and ground from the 2017 USGS point cloud, cell 7733_-14122",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Shape and kind of every tree and bush, the exact line of walk and beds, and the drive behind the house.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/rose518.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View (March 2025 and October 2026) and a screenshot of it from the owner, looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}
