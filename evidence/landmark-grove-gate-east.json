@@ -1,0 +1,13 @@
+{
+  "claim": "The Grove gateway, east. Outline and place: OpenStreetMap. No lidar height exists for it.",
+  "url": "https://www.openstreetmap.org/way/1388445224",
+  "locator": "street, paths and position",
+  "credit": "OpenStreetMap contributors",
+  "drawn_by_hand": "All sizes, materials and lettering; the exact spot along the street is by eye (needs checking).",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/gateways.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}
