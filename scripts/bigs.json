@@ -4325,5 +4325,758 @@
   "on": "2026-12-27",
   "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
   "check": "The whole wall look needs checking."
+ },
+ "clayton-metrolink-parking-garage": {
+  "name": "Clayton MetroLink Parking Garage",
+  "main": "w132457468",
+  "keys": [
+   "w132457468"
+  ]
+ },
+ "parking-garage-forsyth": {
+  "name": "Parking garage by Forsyth Boulevard",
+  "main": "w912968536",
+  "keys": [
+   "w912968536"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-forsyth-2": {
+  "name": "Parking garage by Forsyth Boulevard",
+  "main": "w912968535",
+  "keys": [
+   "w912968535"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "forsythia-on-the-park": {
+  "name": "Forsythia on the Park",
+  "main": "w1427370413",
+  "keys": [
+   "w1427370413"
+  ],
+  "guess": {
+   "w1427370413": 15.0
+  }
+ },
+ "parking-garage-hanley": {
+  "name": "Parking garage by South Hanley Road",
+  "main": "w912968539",
+  "keys": [
+   "w912968539"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-with-tall-windows-bonhomm": {
+  "name": "Parking garage with tall windows by Bonhomme Avenue",
+  "main": "w623678438",
+  "keys": [
+   "w623678438"
+  ]
+ },
+ "meramec-elementary-school": {
+  "name": "Meramec Elementary School",
+  "main": "w622164547",
+  "keys": [
+   "w622164547"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shaw-park-place-condominiums": {
+  "name": "Shaw Park Place Condominiums",
+  "main": "r9226839.0",
+  "keys": [
+   "r9226839.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "r9226839.0": 14.0
+  }
+ },
+ "parking-garage-carondelet": {
+  "name": "Parking garage by Carondelet Avenue",
+  "main": "w664032025",
+  "keys": [
+   "w664032025"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clayton-plaza-hotel": {
+  "name": "Clayton Plaza Hotel",
+  "main": "w699860864",
+  "keys": [
+   "w699860864"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "201-south-central-avenue": {
+  "name": "201 South Central Avenue",
+  "main": "w699860861",
+  "keys": [
+   "w699860861"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-maryland": {
+  "name": "Parking garage by Maryland Avenue",
+  "main": "w912970925",
+  "keys": [
+   "w912970925"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "saint-louis-county-police-department": {
+  "name": "Saint Louis County Police Department",
+  "main": "w312982572",
+  "keys": [
+   "w312982572"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "courtyard-apartments-central": {
+  "name": "Courtyard apartments by North Central Avenue",
+  "main": "w1350302263",
+  "keys": [
+   "w1350302263"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-carondelet-2": {
+  "name": "Parking garage by Carondelet Avenue",
+  "main": "w912968531",
+  "keys": [
+   "w912968531"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "7501-maryland-avenue": {
+  "name": "7501 Maryland Avenue",
+  "main": "w1189298824",
+  "keys": [
+   "w1189298824"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clayton-post-office": {
+  "name": "Clayton Post Office",
+  "main": "w312987160",
+  "keys": [
+   "w312987160"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-parking-garage-shaw-park": {
+  "name": "Brick parking garage by Shaw Park Drive",
+  "main": "w1190434756",
+  "keys": [
+   "w1190434756"
+  ]
+ },
+ "8020-forsyth-boulevard": {
+  "name": "8020 Forsyth Boulevard",
+  "main": "w664032019",
+  "keys": [
+   "w664032019"
+  ]
+ },
+ "brick-office-building-forsyth": {
+  "name": "Brick office building by Forsyth Boulevard",
+  "main": "w912970918",
+  "keys": [
+   "w912970918"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-carondelet-3": {
+  "name": "Parking garage by Carondelet Avenue",
+  "main": "w912968522",
+  "keys": [
+   "w912968522"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "st-louis-county-library-mid-county-branc": {
+  "name": "St. Louis County Library Mid-County Branch",
+  "main": "w1190490807",
+  "keys": [
+   "w1190490807"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "grey-panelled-parking-garage-bonhomme": {
+  "name": "Grey panelled parking garage by Bonhomme Avenue",
+  "main": "w620753147",
+  "keys": [
+   "w620753147"
+  ]
+ },
+ "maryland-park-east": {
+  "name": "Maryland Park East",
+  "main": "w620750719",
+  "keys": [
+   "w620750719"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "maryland-plaza": {
+  "name": "Maryland Plaza",
+  "main": "w620750717",
+  "keys": [
+   "w620750717"
+  ]
+ },
+ "parking-garage-carondelet-4": {
+  "name": "Parking garage by Carondelet Avenue",
+  "main": "w664032023",
+  "keys": [
+   "w664032023"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-offices-hanley": {
+  "name": "Shops and offices by South Hanley Road",
+  "main": "w547773349",
+  "keys": [
+   "w547773349"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "100-south-brentwood-boulevard": {
+  "name": "100 South Brentwood Boulevard",
+  "main": "w664032017",
+  "keys": [
+   "w664032017"
+  ]
+ },
+ "apartments-maryland": {
+  "name": "Apartments by Maryland Avenue",
+  "main": "w1206011582",
+  "keys": [
+   "w1206011582"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-with-grey-panels-brentwo": {
+  "name": "Office building with grey panels by South Brentwood Boulevard",
+  "main": "w912968521",
+  "keys": [
+   "w912968521"
+  ]
+ },
+ "office-building-meramec": {
+  "name": "Office building by South Meramec Avenue",
+  "main": "w912968523",
+  "keys": [
+   "w912968523"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "forsyth-plaza": {
+  "name": "Forsyth Plaza",
+  "main": "w272699609",
+  "keys": [
+   "w272699609"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "row-of-brick-shops-maryland": {
+  "name": "Row of brick shops by Maryland Avenue",
+  "main": "w389103384",
+  "keys": [
+   "w389103384"
+  ]
+ },
+ "24-north-brentwood-boulevard": {
+  "name": "24 North Brentwood Boulevard",
+  "main": "w664037357",
+  "keys": [
+   "w664037357"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "curved-apartment-building-westmoreland": {
+  "name": "Curved apartment building by Westmoreland Avenue",
+  "main": "w987957164",
+  "keys": [
+   "w987957164"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "straubs-market": {
+  "name": "Straub's Market",
+  "main": "w254429920",
+  "keys": [
+   "w254429920"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "141-north-meramec-avenue": {
+  "name": "141 North Meramec Avenue",
+  "main": "w664037363",
+  "keys": [
+   "w664037363"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "commercial-building-bemiston": {
+  "name": "Commercial building by North Bemiston Avenue",
+  "main": "w587766030",
+  "keys": [
+   "w587766030"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "central-bank": {
+  "name": "Central Bank",
+  "main": "w354191883",
+  "keys": [
+   "w354191883"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "ac-hotel": {
+  "name": "AC Hotel",
+  "main": "w912968525",
+  "keys": [
+   "w912968525"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w912968525": 34.0
+  }
+ },
+ "219-south-central-avenue-apartments": {
+  "name": "219 South Central Avenue apartments",
+  "main": "w912968524",
+  "keys": [
+   "w912968524"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-building-carondelet": {
+  "name": "Brick building by Carondelet Avenue",
+  "main": "w912968527",
+  "keys": [
+   "w912968527"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-maryland-2": {
+  "name": "Parking garage by Maryland Avenue",
+  "main": "w912970926",
+  "keys": [
+   "w912970926"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "brick-building-rosiline": {
+  "name": "Brick building by Rosiline Drive",
+  "main": "w272613411",
+  "keys": [
+   "w272613411"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "8000-bonhomme-avenue-office-building": {
+  "name": "8000 Bonhomme Avenue office building",
+  "main": "w664032009",
+  "keys": [
+   "w664032009"
+  ]
+ },
+ "225-south-meramec-avenue": {
+  "name": "225 South Meramec Avenue",
+  "main": "w664032011",
+  "keys": [
+   "w664032011"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "commercial-building-carondelet-plaza": {
+  "name": "Commercial building by Carondelet Plaza",
+  "main": "w247338456",
+  "keys": [
+   "w247338456"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-forsyth": {
+  "name": "Shops by Forsyth Boulevard",
+  "main": "w912970916",
+  "keys": [
+   "w912970916"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-carondelet-5": {
+  "name": "Parking garage by Carondelet Avenue",
+  "main": "w972124914",
+  "keys": [
+   "w972124914"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w972124914": 9.0
+  }
+ },
+ "201-south-central-avenue-south-part": {
+  "name": "201 South Central Avenue (south part)",
+  "main": "w699860862",
+  "keys": [
+   "w699860862"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clayton-city-hall": {
+  "name": "Clayton City Hall",
+  "main": "w354191884",
+  "keys": [
+   "w354191884"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "19-north-brentwood-boulevard": {
+  "name": "19 North Brentwood Boulevard",
+  "main": "w620750716",
+  "keys": [
+   "w620750716"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "apartments-shirley": {
+  "name": "Apartments by Shirley Drive",
+  "main": "w1567418639",
+  "keys": [
+   "w1567418639"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "12-south-bemiston-avenue": {
+  "name": "12 South Bemiston Avenue",
+  "main": "w664032021",
+  "keys": [
+   "w664032021"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-forsyth-2": {
+  "name": "Shops by Forsyth Boulevard",
+  "main": "w380267096",
+  "keys": [
+   "w380267096"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "seven-gables-inn-tribute-portfolio": {
+  "name": "Seven Gables Inn Tribute Portfolio",
+  "main": "w912970928",
+  "keys": [
+   "w912970928"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "saint-joseph-catholic-church": {
+  "name": "Saint Joseph Catholic Church",
+  "main": "w664037353",
+  "keys": [
+   "w664037353"
+  ]
+ },
+ "commercial-building-colorado": {
+  "name": "Commercial building by Colorado Avenue",
+  "main": "w247338389",
+  "keys": [
+   "w247338389"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clayton-fire-department": {
+  "name": "Clayton Fire Department",
+  "main": "w1059730333",
+  "keys": [
+   "w1059730333"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-maryland": {
+  "name": "Shops by Maryland Avenue",
+  "main": "w374781731",
+  "keys": [
+   "w374781731"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "apartments-brentwood": {
+  "name": "Apartments by North Brentwood Boulevard",
+  "main": "w1350302248",
+  "keys": [
+   "w1350302248"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "7751-carondelet-avenue": {
+  "name": "7751 Carondelet Avenue",
+  "main": "w664032022",
+  "keys": [
+   "w664032022"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "48-south-bemiston-avenue": {
+  "name": "48 South Bemiston Avenue",
+  "main": "w664032024",
+  "keys": [
+   "w664032024"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-meramec": {
+  "name": "Shops by North Meramec Avenue",
+  "main": "w912970917",
+  "keys": [
+   "w912970917"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "7800-bonhomme-avenue": {
+  "name": "7800 Bonhomme Avenue",
+  "main": "w912968532",
+  "keys": [
+   "w912968532"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shaw-park-pool-building": {
+  "name": "Shaw Park pool building",
+  "main": "w622539956",
+  "keys": [
+   "w622539956"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "cafe-napoli": {
+  "name": "Cafe Napoli",
+  "main": "w547773348",
+  "keys": [
+   "w547773348"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "200-south-bemiston-avenue": {
+  "name": "200 South Bemiston Avenue",
+  "main": "w912968529",
+  "keys": [
+   "w912968529"
+  ]
+ },
+ "clayton-united-methodist-church": {
+  "name": "Clayton United Methodist Church",
+  "main": "w664037360",
+  "keys": [
+   "w664037360"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "pnc-bank": {
+  "name": "PNC Bank",
+  "main": "w380267095",
+  "keys": [
+   "w380267095"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-forsyth-3": {
+  "name": "Shops by North Forsyth Boulevard",
+  "main": "w620750722",
+  "keys": [
+   "w620750722"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-central": {
+  "name": "Shops by South Central Avenue",
+  "main": "w380267089",
+  "keys": [
+   "w380267089"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "bank-of-america-on-forsyth": {
+  "name": "Bank of America on Forsyth",
+  "main": "w697501451",
+  "keys": [
+   "w697501451"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-offices-central": {
+  "name": "Shops and offices by North Central Avenue",
+  "main": "w912970919",
+  "keys": [
+   "w912970919"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-offices-meramec": {
+  "name": "Shops and offices by North Meramec Avenue",
+  "main": "w912970915",
+  "keys": [
+   "w912970915"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "offices-brighton-way": {
+  "name": "Offices by Brighton Way",
+  "main": "w620750720",
+  "keys": [
+   "w620750720"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "offices-meramec": {
+  "name": "Offices by North Meramec Avenue",
+  "main": "w664037354",
+  "keys": [
+   "w664037354"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-offices-forsyth": {
+  "name": "Shops and offices by Forsyth Boulevard",
+  "main": "w380267093",
+  "keys": [
+   "w380267093"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
  }
 }

@@ -1,6 +1,6 @@
 // Large buildings that are not towers: warehouses, plants, garages, hospitals, big shops, the City Foundry blocks and the brewery. Outline and roof levels are measured
 // (big-shapes.js, written by `scripts/towers.py bigs.json big-shapes.js`); every wall is described by hand here after looking at Street View. Builder: towers.js.
-import { Kit, P, face, sign, poster, ccw } from './parts.js';
+import { Kit, P, face, sign, poster, ccw, hall, tower as belltower } from './parts.js';
 import { tower, walls } from './towers.js';
 const LS = 'limestone', RB = 'redbrick', CC = 'concrete', BF = 'buffbrick', BB = 'brownbrick', WH = 'white', DM = 'darkmetal', AL = 'aluminium', p = c => 'paint_' + c, D = Math.PI / 180;
 
@@ -28,8 +28,8 @@ export const box = (m, x, y0, y1, w, d = 1) => (k, W, H) => { const c = X(W.L, x
 const front = (W, x, y) => (W.bx || []).reduce((m, b) => x > b[0] && x < b[1] && y > b[2] && y < b[3] ? Math.max(m, b[4]) : m, 0);
 export const band = (m, y0, y1, d = .12) => on((s, L, h) => s.box(m, 0, -d / 2, y0 < 0 ? h + y0 : y0, y1 <= 0 ? h + y1 : y1, L, d));
 export const ribs = (m, gap, w, d, y0 = 0, y1 = 0) => on((s, L, h) => { const n = Math.max(1, Math.round(L / gap)); for (let i = 0; i <= n; i++) s.box(m, -L / 2 + L * i / n, -d / 2, y0, y1 <= 0 ? h + y1 : y1, w, d); });
-export const canopy = (m, x, y, w, d, post = 0) => on((s, L) => { const c = X(L, x); s.box(m, c, -d / 2, y, y + .35, w, d); if (post) for (let i = 0; i <= Math.round(w / post); i++) s.box(DM, c - w / 2 + .3 + (w - .6) * i / Math.round(w / post), -d + .3, 0, y, .22, .22); });
-export const panes = (x, y, w, h, n = 1, gap = 1.5, { mull = 5, bars = 4, frame = DM, arch = false } = {}) => (k, W, H) => on((s, L) => { for (let i = 0; i < n; i++) { const c = X(L, x) + (i - (n - 1) / 2) * (w + gap); s.window(c, -front(W, c, y + h / 2), y, w, h, -90, { frame, t: .14, mull, bars, arch }); } })(k, W, H);
+export const canopy = (m, x, y, w0, d, post = 0) => on((s, L) => { const c = X(L, x), w = Math.min(w0, 2 * (L / 2 - Math.abs(c)) + .6); if (w < 1) return; s.box(m, c, -d / 2, y, y + .35, w, d); if (post) for (let i = 0; i <= Math.round(w / post); i++) s.box(DM, c - w / 2 + .3 + (w - .6) * i / Math.round(w / post), -d + .3, 0, y, .22, .22); });
+export const panes = (x, y, w, h, n = 1, gap = 1.5, { mull = 5, bars = 4, frame = DM, arch = false } = {}) => (k, W, H) => on((s, L) => { for (let i = 0; i < n; i++) { const c = X(L, x) + (i - (n - 1) / 2) * (w + gap); if (Math.abs(c) + w / 2 > L / 2) continue; s.window(c, -front(W, c, y + h / 2), y, w, h, -90, { frame, t: .14, mull, bars, arch }); } })(k, W, H);
 const EVERY = ['E', 'N', 'W', 'S'], all = (...i) => Object.fromEntries(EVERY.map(s => [s, i]));
 const big = (id, { sides = {}, more, custom, ...o }) => custom ? () => { const k = new Kit(); custom(k); return k; } : tower(id, { parapet: .6, ...o, more: (k, S, H) => { for (const s in sides) side(k, S, s, sides[s]); if (more) more(k, S, H); } });
 
@@ -67,7 +67,90 @@ const storefronts = (m, at) => ({ z: [[null, blank(m)]], sides: also(all(band(CC
 const basin = { z: [[null, blank(p('d2cdbf'))]], cornice: [.7, .3, CC], mech: p('8a7f74') };
 const curtainOffice = { z: [[5, { ...shops(p('d9dad6')), f: 5 }], [null, curtain('glass', { wall: WH, sp: p('d9dad6'), f: 4, s: 1.3, bay: 3 })]], cornice: [.5, .6, WH], mech: WH };
 
+// Saint Joseph Catholic Church, Clayton: red brick, slate roof, square tower at the street end, lower part at the east.
+const stJoseph = k => { hall(k, -19, 9, -8.4, 8.4, 8.4, 15.4, { win: [1.5, 5.2, 2.2], n: 6, butt: .5, ends: [[-1, 5.5, 4.4, 5]] }); hall(k, 7, 19.5, -9.4, 9.4, 7.6, 13.4, { axis: 'v', win: [1.5, 4.6, 2.2], n: 3, ends: [[1, 3, 3.4, 5.5], [-1, 3, 3.4, 5.5]] });
+  belltower(k, -15.6, -8.2, 5.4, 15.4, { top: 'pyramid', th: 4.5, rows: [[4, 2.6, 1]], butt: .45 }); k.lathe('limestone', -20, 6.6, [[1.6, 0], [1.6, 5], [1.9, 5.2], [.05, 7.6]], 16); k.window(-19.1, 0, .1, 2.4, 3.6, 180, { arch: true, glass: 'wood', frame: LS, t: .7, mull: 2, bars: 1, depth: .5 }); k.box(LS, -20, 0, -.6, .1, 2.4, 6); };
+
 export const LOOK = {
+  // ---- Downtown Clayton, the blocks around the towers
+  'clayton-metrolink-parking-garage': { z: [[4.5, deck(CC, { f: 4.5 })], [null, { wall: p('9a5a4a'), sp: p('9a5a4a'), f: 1.1, s: .7, bay: 12, w: 1.2, glass: 'black', deep: .3, fin: 0 }]], cornice: [.6, .2, WH], mech: CC, sides: all(ribs(WH, 12, .7, .4)) },
+  'parking-garage-forsyth': park(CC),
+  'parking-garage-forsyth-2': park(p('cfccc2')),
+  'forsythia-on-the-park': flats(BF, BF),
+  'parking-garage-hanley': park(CC),
+  'parking-garage-with-tall-windows-bonhomm': { z: [[3.2, hole(p('c9c5bb'), { f: 3.2, s: .4, bay: 8.5, w: 3, glass: 'black', deep: .8 })], [null, hole(p('dcdcd6'), { f: 6.4, s: .9, bay: 8.5, w: 2.2, glass: 'glass', c: 1.1, fin: 5, finm: AL })]], cornice: [.4, .2, WH], mech: AL },
+  'meramec-elementary-school': schoolhouse(RB),
+  'shaw-park-place-condominiums': flats(RB, RB),
+  'parking-garage-carondelet': park(CC),
+  'clayton-plaza-hotel': { z: [[6, shops(LS, { f: 6 })], [null, hole(BF, { f: 3.2, s: 1.1, bay: 3.4, w: 1.7 })]], cornice: [.6, .4, LS], mech: BF, sides: { N: [canopy(DM, 0, 4, 14, 5, 7)] } },
+  '201-south-central-avenue': office5(p('b7aa96')),
+  'parking-garage-maryland': park(CC),
+  'saint-louis-county-police-department': { z: [[5, shops(LS, { f: 5, w: 1.6 })], [null, hole(RB, { f: 3.9, s: 1.5, bay: 3.2, w: 1.4 })]], belt: [.7, .4, LS], cornice: [.7, .4, LS], mech: RB, sides: { S: [canopy(CC, 0, 3.8, 9, 3, 4)] } },
+  'courtyard-apartments-central': { z: [[1.1, blank(LS)], [null, hole(RB, { f: 3, s: .9, bay: 3.4, w: 1.7, fin: 2, finm: WH })]], cornice: [.5, .3, LS], parapet: .8, mech: RB },
+  'parking-garage-carondelet-2': park(p('d6d3ca')),
+  '7501-maryland-avenue': { z: [[4.2, hole(LS, { f: 4.2, s: .8, bay: 4, w: 1.8 })], [null, hole(RB, { f: 3.4, s: 1, bay: 4, w: 2, fin: 2, finm: WH })]], belt: [.4, .2, LS], cornice: [.7, .6, LS], mech: 'slate' },
+  'clayton-post-office': { z: [[1, blank('granite')], [null, pier(BF, BF, { f: 4.6, s: 1.3, bay: 5, w: 2.4, out: .2 })]], cornice: [.6, .3, LS], mech: BF, sides: { W: [box(LS, 0, 0, 5, 8, .8), doors(0, 2, 1.7, 2.7, DM)], E: [docks(0, 6)] } },
+  'brick-parking-garage-shaw-park': park(RB, { s: 1.7 }),
+  '8020-forsyth-boulevard': { z: [[4.4, deck(RB, { f: 4.4, w: 1.4 })], [11.5, hole(RB, { f: 3.5, s: 1.1, bay: 4.4, w: 1.9, fin: 2 })], [null, hole('slate', { f: 3.8, s: .9, bay: 4.4, w: 2.6, out: .1 })]], belt: [.5, .5, WH], mech: 'slate' },
+  'brick-office-building-forsyth': { z: [[5, shops(LS, { f: 5 })], [null, strip(RB, { f: 4, s: 1.7, bay: 7, w: 1, fin: 4 })]], mech: RB },
+  'parking-garage-carondelet-3': park(RB),
+  'st-louis-county-library-mid-county-branc': { z: [[null, hole(BF, { f: 6.4, s: .8, bay: 6, w: 1.6, c: 1.4, glass: 'glass', fin: 4 })]], cornice: [.6, 1, AL], mech: AL, sides: { S: [box('shopglass', 0, 0, 5.6, 11, 1.2), canopy(AL, 0, 5.6, 14, 3.4)] } },
+  'grey-panelled-parking-garage-bonhomme': { z: [[3.4, deck(CC, { f: 3.4 })], [null, deck(p('8d979c'), { f: 3.3, s: 2.3, bay: 10, w: 3 })]], mech: p('8d979c') },
+  'maryland-park-east': office5(RB),
+  'maryland-plaza': { z: [[5, shops(RB, { f: 5, w: 1.6 })], [null, strip(RB, { f: 3.9, s: 1.9, bay: 8, w: .8, fin: 5, glass: 'glass' })]], mech: RB },
+  'parking-garage-carondelet-4': park(CC),
+  'shops-and-offices-hanley': { z: [[4.6, shops(LS, { f: 4.6 })], [null, hole(BF, { f: 3.8, s: 1, bay: 4, w: 1.6 })]], belt: [.5, .3, LS], cornice: [.6, .5, LS], mech: BF },
+  '100-south-brentwood-boulevard': { z: [[null, strip(RB, { f: 4.1, s: 2.1, bay: 9, w: .5, fin: 6 })]], mech: RB, sides: { W: [lettering('MONETA', .5, 5.1, 6, .9, { off: .2 })] } },
+  'apartments-maryland': { z: [[1, blank(LS)], [null, hole(RB, { f: 3, s: .9, bay: 3.6, w: 1.8, fin: 2, finm: WH })]], cornice: [.5, .3, LS], mech: RB },
+  'office-building-with-grey-panels-brentwo': { z: [[4.6, shops(AL, { f: 4.6 })], [12, hole(p('b9bdbf'), { f: 3.7, s: .3, bay: 3, w: .5, c: .3, glass: 'glass' })], [null, strip(p('d3d6d7'), { f: 4, s: 1.4, bay: 9, fin: 5, glass: 'glass' })]], cornice: [.5, .8, AL], mech: AL },
+  'office-building-meramec': office5(p('c4b8a4')),
+  'forsyth-plaza': { z: [[4.4, shops(RB, { f: 4.4 })], [null, strip(RB, { f: 3.8, s: 1.6, bay: 6, w: .8 })]], mech: RB },
+  'row-of-brick-shops-maryland': { z: [[null, blank(RB)]], sides: also(all(band(CC, -.4, 0, .2)), { S: [panes(0, .4, 4.4, 2.7, 9, 1.4), canopy(p('2f6b52'), -.4, 3.3, 14, 1.3), canopy(DM, .45, 3.3, 14, 1.3)], N: [doors(0, 5, 1.1, 2.2, DM, 9)] }) },
+  '24-north-brentwood-boulevard': { z: [[4, shops(BB, { f: 4 })], [null, hole(BB, { f: 3.5, s: 1, bay: 3.6, w: 1.6 })]], cornice: [.5, .3, LS], mech: BB },
+  'curved-apartment-building-westmoreland': { z: [[4.6, shops(p('5c6268'), { f: 4.6 })], [null, hole(p('8b9094'), { f: 3.2, s: .7, bay: 4, w: 1.6, glass: 'glass', bal: [3, 2.8, 1.4, DM] })]], cornice: [.4, .3, p('5c6268')], mech: p('8b9094') },
+  'straubs-market': { z: [[4.6, shops(RB, { f: 4.6, w: 1.4 })], [null, hole(RB, { f: 3.8, s: 1, bay: 4.4, w: 2.2 })]], belt: [.6, .3, LS], cornice: [.6, .4, LS], mech: RB },
+  '141-north-meramec-avenue': office5(BF),
+  'commercial-building-bemiston': { z: [[null, shops(BB, { f: 6, s: .6, bay: 6 })]], cornice: [.5, .3, LS], mech: BB },
+  'central-bank': { z: [[4.6, shops(LS, { f: 4.6 })], [null, pier(LS, p('8d8778'), { f: 5.4, s: .7, bay: 4, w: 1.1 })]], cornice: [.7, .5, LS], mech: LS, sides: { S: [lettering('CENTRAL BANK', 0, -1.4, 10, .9, { fg: '#2b3a55', off: .5 })] } },
+  'ac-hotel': { z: [[5, shops(p('4c5054'), { f: 5 })], [null, hole(p('cfd0cd'), { f: 3.1, s: .6, bay: 3.6, w: 1.5, glass: 'glass' })]], cornice: [.5, .3, p('4c5054')], mech: p('4c5054') },
+  '219-south-central-avenue-apartments': flats(BB, p('c9c2b4')),
+  'brick-building-carondelet': { z: [[4, shops(RB, { f: 4 })], [null, hole(RB, { f: 3.6, s: 1, bay: 3.4, w: 1.5 })]], cornice: [.5, .3, LS], mech: RB },
+  'parking-garage-maryland-2': park(CC),
+  'brick-building-rosiline': plain(RB, { bay: 4, w: 2, f: 3.6, s: 1, fin: 2, base: LS }),
+  '8000-bonhomme-avenue-office-building': { z: [[4, hole(p('9c9184'), { f: 4, s: .6, bay: 5, w: 1.4, glass: 'darkglass', deep: .8 })], [null, strip(p('d9d9d3'), { f: 3.7, s: 1.5, bay: 5, w: .4, fin: 2, ends: 'blank', endm: p('9c9184') })]], mech: p('9c9184') },
+  '225-south-meramec-avenue': { z: [[3.8, hole(CC, { f: 3.8, s: .4, bay: 6, w: 1, glass: 'black', deep: 1.2 })], [null, strip(BF, { f: 3.6, s: 1.6, bay: 5, w: .8 })]], mech: BF },
+  'commercial-building-carondelet-plaza': { z: [[4, shops(BF, { f: 4 })], [null, hole(BF, { f: 3.6, s: 1, bay: 4, w: 2 })]], cornice: [.4, .2, CC], mech: BF },
+  'shops-forsyth': { z: [[4, shops(LS, { f: 4 })], [null, hole(p('d3cbbb'), { f: 3.5, s: .9, bay: 3.4, w: 1.6 })]], cornice: [.6, .4, LS], mech: CC },
+  'parking-garage-carondelet-5': park(CC),
+  '201-south-central-avenue-south-part': office5(p('b7aa96')),
+  'clayton-city-hall': { z: [[1, blank(LS)], [null, hole(RB, { f: 4.2, s: 1, bay: 3.8, w: 2, fin: 2, finm: WH })]], belt: [.3, .15, LS], cornice: [.8, .5, LS], parapet: .9, mech: RB, sides: { W: [box(LS, 0, 0, 5, 5.4, .8), doors(0, 2, 1.3, 2.7, DM), lettering('CLAYTON CITY HALL', 0, 3.7, 4.8, .5, { off: 1, fg: '#4a4236' })] } },
+  '19-north-brentwood-boulevard': { z: [[4, shops(RB, { f: 4 })], [null, hole(RB, { f: 3.5, s: 1, bay: 3.6, w: 1.7, fin: 2, finm: WH })]], belt: [.4, .2, LS], cornice: [.6, .4, LS], mech: RB },
+  'apartments-shirley': flats(BF, BF),
+  '12-south-bemiston-avenue': { z: [[null, shops(p('d6d1c5'), { f: 3.4, s: .9, bay: 4 })]], cornice: [.4, .2, CC], mech: CC },
+  'shops-forsyth-2': storefronts(BB, 'S'),
+  'seven-gables-inn-tribute-portfolio': { z: [[4.4, hole(RB, { f: 4.4, s: .8, bay: 3.8, w: 1.8, fin: 3, finm: LS })], [null, hole('creamstucco', { f: 3.3, s: .8, bay: 3.8, w: 2, fin: 3 })]], belt: [.35, .2, p('4a382c')], cornice: [.4, .8, p('4a382c')], mech: 'slate', sides: also(all(ribs(p('4a382c'), 1.9, .2, .08, 4.4)), { W: [canopy(p('4a382c'), 0, 3.3, 5, 2)] }) },
+  'saint-joseph-catholic-church': { custom: stJoseph },
+  'commercial-building-colorado': storefronts(BF, 'S'),
+  'clayton-fire-department': { z: [[5, hole(RB, { f: 5, s: .3, bay: 5.2, w: 1.2, glass: p('8f3a34'), c: .8, fin: 0 })], [null, hole(RB, { f: 3.6, s: 1, bay: 3.8, w: 2 })]], belt: [.5, .2, LS], cornice: [.6, .4, LS], mech: RB },
+  'shops-maryland': storefronts(RB, 'S'),
+  'apartments-brentwood': { z: [[1, blank(LS)], [null, hole(RB, { f: 3, s: .9, bay: 3.6, w: 1.8, bal: [3, 2.4, 1.2, WH] })]], cornice: [.5, .3, LS], mech: RB },
+  '7751-carondelet-avenue': { z: [[5, shops(CC, { f: 5 })], [null, pier(p('cbbfa9'), p('8b7f6b'), { f: 3.7, s: 1.2, bay: 3.4, w: .9 })]], mech: p('cbbfa9') },
+  '48-south-bemiston-avenue': office5(p('bfae98')),
+  'shops-meramec': storefronts(BB, 'W'),
+  '7800-bonhomme-avenue': office5(RB),
+  'shaw-park-pool-building': plain(BB, { bay: 6, w: 3.6, f: 4, s: 2 }),
+  'cafe-napoli': storefronts(BB, 'S'),
+  '200-south-bemiston-avenue': { z: [[1, blank(LS)], [null, hole(p('b0937a'), { f: 3.4, s: .9, bay: 3.8, w: 1.9, fin: 2, bal: [4, 2.2, 1, DM] })]], belt: [.3, .15, LS], cornice: [.6, .4, LS], mech: p('b0937a') },
+  'clayton-united-methodist-church': { z: [[.9, blank(LS)], [null, hole(RB, { f: 5.6, s: 1.2, bay: 4, w: 2.6, fin: 2, finm: LS })]], cornice: [.5, .4, LS], mech: 'slate' },
+  'pnc-bank': { z: [[4.4, shops(LS, { f: 4.4 })], [null, strip(LS, { f: 4, s: 1.7, bay: 5, w: .8 })]], mech: LS, sides: { S: [lettering('PNC BANK', 0, -1.3, 7, .9, { fg: '#d9762b', off: .3 })] } },
+  'shops-forsyth-3': { z: [[4, shops(RB, { f: 4 })], [null, hole(RB, { f: 3.6, s: 1, bay: 3.6, w: 1.8 })]], cornice: [.5, .3, LS], mech: RB },
+  'shops-central': storefronts(RB, 'W'),
+  'bank-of-america-on-forsyth': { z: [[.8, blank('granite')], [null, hole(LS, { f: 5, s: .5, bay: 4.4, w: 1.6, glass: 'shopglass' })]], cornice: [.7, .6, LS], mech: LS, sides: { S: [lettering('BANK OF AMERICA', 0, -1.1, 9, .7, { fg: '#22336b' })] } },
+  'shops-and-offices-central': { z: [[4, shops(LS, { f: 4 })], [null, hole(BB, { f: 3.6, s: 1, bay: 3.2, w: 1.5 })]], cornice: [.6, .4, LS], mech: BB },
+  'shops-and-offices-meramec': { z: [[4.2, shops(LS, { f: 4.2 })], [null, hole(BF, { f: 3.5, s: 1, bay: 3.4, w: 1.6 })]], cornice: [.7, .5, LS], mech: BF },
+  'offices-brighton-way': plain(RB, { bay: 3.8, w: 2, f: 3.5, s: 1, fin: 2, base: LS }),
+  'offices-meramec': plain(RB, { bay: 3.8, w: 2, f: 3.4, s: 1, fin: 2, base: LS }),
+  'shops-and-offices-forsyth': { z: [[4.2, shops(RB, { f: 4.2 })], [null, hole(RB, { f: 3.6, s: 1, bay: 3.4, w: 1.7 })]], cornice: [.6, .4, LS], mech: RB },
   // ---- Buildings of 5,000 to 8,000 square metres. Walls guessed from use, height and roof, not seen from the street
   'brick-works-brown': works(RB, { sides: { S: [docks(0, 5)] } }),
   'round-covered-basin-compton-hill-north': basin,
