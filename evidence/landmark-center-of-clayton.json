@@ -1,0 +1,13 @@
+{
+  "claim": "The Center of Clayton. Outline: OpenStreetMap. Roof levels: 2017 USGS lidar. Materials and entrance front drawn while looking at Street View (April 2022).",
+  "url": "https://www.openstreetmap.org/way/120127044",
+  "locator": "building way w120127044; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "The height of the glass front beside the entrance (built after the lidar survey, needs checking), window counts, the pool side and the back, which were not seen.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/clayton-school.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View (April 2022), looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

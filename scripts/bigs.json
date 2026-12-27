@@ -1766,14 +1766,6 @@
   ],
   "on": "2026-12-27"
  },
- "clayton-high": {
-  "name": "Clayton High School",
-  "main": "w120127036",
-  "keys": [
-   "w120127036"
-  ],
-  "on": "2026-12-27"
- },
  "frontenac-hilton": {
   "name": "Hilton St. Louis Frontenac",
   "main": "w317875086",
@@ -1833,14 +1825,6 @@
   "main": "w564435545",
   "keys": [
    "w564435545"
-  ],
-  "on": "2026-12-27"
- },
- "center-of-clayton": {
-  "name": "The Center of Clayton",
-  "main": "w120127044",
-  "keys": [
-   "w120127044"
   ],
   "on": "2026-12-27"
  },
