@@ -32,8 +32,23 @@ MORE = [("library", "", "", r"\blibrary\b", "museum|marketplace|annex"), ("polic
 BIG = dict(flats=9000, loft=9000, hotel=9000, medical=16000, parking=16000, office=12000, works=30000, storage=12000, library=6000, dealer=9000)      # may be taller than a shop; largest outline in m2
 
 
-# The brick house of the neighbourhoods around Tower Grove Park (Shaw, Tower Grove South and East, Southwest Garden): plain houses inside this box of map metres.
-GROVE = (-7000, -3400, -3900, -900)
+# Neighbourhoods with a look of their own: kind of house, box in map metres (x from, to, y from, to), usual width of a lot. The first box that fits counts.
+# The boxes are drawn by hand around the streets, not taken from the city's neighbourhood map.
+HOODS = [("dogtown", -9830, -8440, -900, 620, 9.4), ("frame", -12200, -10700, -2750, -950, 13), ("carondelet", -7000, -5300, -9900, -7770, 9.8), ("ranch", -8700, -7000, -8300, -6500, 13),   # Dogtown, Maplewood, Carondelet, Boulevard Heights
+         ("gate", -3560, -2760, -1560, -600, 11), ("mansion", -4300, -3560, -2000, -1480, 17), ("bungalow", -9830, -8130, -2200, -900, 10.6), ("soulard", -3300, -2220, -4700, -3880, 7.6),   # Gate District, Compton Heights, Clifton Heights, Marine Villa
+         ("northside", -6800, -4900, 7200, 9000, 10.6), ("bungalow", -4600, -2800, 9000, 10300, 10.6), ("soulard", -1300, -200, 1900, 3100, 7.8), ("grove", -6750, -5200, -400, 700, 9.2),   # Walnut Park, Baden, Old North, Forest Park Southeast
+         ("grove", -6900, -5200, 2850, 3900, 9.6), ("mansion", -8800, -6900, 2900, 3900, 14), ("tudor", -10600, -9750, 1000, 1700, 15), ("tudor", -12900, -11900, 900, 1900, 15),   # Fountain Park, West End, DeMun, the Moorlands
+         ("soulard", -2220, -830, -3160, -1660, 7.4), ("soulard", -3300, -2220, -3880, -2660, 7.4), ("soulard", -2750, -2220, -2660, -1560, 7.6), ("lafayette", -2750, -1600, -1550, -560, 7.8),   # Soulard, Benton Park, McKinley Heights, Lafayette Square
+         ("hill", -8130, -6760, -1790, -400, 8.4), ("hill", -9830, -8440, -900, 620, 9.4), ("tudor", -11050, -9130, -5440, -3770, 13.5), ("bungalow", -11050, -9130, -3770, -2200, 11),   # The Hill, Dogtown, St. Louis Hills, Lindenwood Park
+         ("bungalow", -9130, -6350, -6000, -2900, 10.6), ("bungalow", -6350, -5000, -6300, -3900, 10.4), ("bungalow", -6870, -4700, -7770, -6000, 10.4), ("bungalow", -6000, -4200, 5000, 6600, 10.4),   # North Hampton to Princeton Heights, Bevo, Holly Hills, Penrose
+         ("mansion", -6700, -4700, 1780, 2850, 16), ("soulard", -2300, -900, 3900, 5000, 7.8), ("grove", -4200, -2300, 4600, 6300, 9.4), ("grove", -5000, -3300, -6700, -3900, 9.2),   # Central West End, Hyde Park, O'Fallon, Dutchtown
+         ("grove", -3400, -2220, -4500, -1560, 9), ("grove", -10300, -8300, 2200, 3900, 11), ("grove", -7000, -3400, -3900, -900, 9.4)]      # Gravois and Fox Park, Skinker DeBaliviere and the Loop, around Tower Grove Park
+LOW = ("hill", "bungalow", "tudor", "dogtown", "frame", "carondelet", "ranch", "northside")
+
+
+def hood(x, y): return next((q for q in HOODS if q[1] < x < q[2] and q[3] < y < q[4]), None)
+
+
 HOUSE = ("yes", "house", "detached", "residential", "semidetached_house", "terrace")
 
 
@@ -51,10 +66,10 @@ def kind(t):
         if (t["building"] in b.split() or t.get("shop") in s.split() or n and re.search(r, n)) and not (n and re.search(no, n)): return k, ""
 
 
-def row(p, deg, rec):
-    """Houses standing a metre apart come out of the lidar as one long shape. Cuts such a row into single houses about 9.4 m wide, at the lowest places
+def row(p, deg, rec, lot=9.4, least=4.4):
+    """Houses standing a metre apart come out of the lidar as one long shape. Cuts such a row into single houses about one lot wide, at the lowest places
     of the measured roofs where those are known. Returns [x, y, width, depth, height, eave] for each; the cuts are an estimate, not a survey."""
-    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); R = [(x * c + y * s, y * c - x * s) for x, y in p]; u0, u1 = min(q[0] for q in R), max(q[0] for q in R); n = max(1, round((u1 - u0) / 9.4)); g = (u1 - u0) / n
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); R = [(x * c + y * s, y * c - x * s) for x, y in p]; u0, u1 = min(q[0] for q in R), max(q[0] for q in R); n = max(1, round((u1 - u0) / lot)); g = (u1 - u0) / n
     def cut(u):      # where the line at u runs inside the outline
         v = sorted(a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]) for a, b in zip(R, R[1:] + R[:1]) if (a[0] > u) != (b[0] > u)); return list(zip(v[::2], v[1::2]))
     dm = rec.get("dm") if rec.get("t") == "surface" else None
@@ -72,7 +87,7 @@ def row(p, deg, rec):
             if best: B[i] = best[1]
     out = []
     for a, b in zip(B, B[1:]):
-        w = min(b - a - .9, 11.6); m = (a + b) / 2; T = [q[0] for q in (cut(m - w * .3), cut(m), cut(m + w * .3)) if q]
+        w = min(b - a - (.3 if lot < 8 else .9), lot * 1.24); m = (a + b) / 2; T = [q[0] for q in (cut(m - w * .3), cut(m), cut(m + w * .3)) if q]
         if w < 4 or not T: continue
         v0 = sorted(q[0] for q in T)[len(T) // 2]; v1 = sorted(q[1] for q in T)[len(T) // 2]; d = min(v1 - v0 - .3, 19)
         if d < 6: continue
@@ -80,8 +95,8 @@ def row(p, deg, rec):
         if dm:
             z = sorted(top(m + i * w / 5, v0 + 1 + j * (d - 2) / 6) for i in (-2, -1, 0, 1, 2) for j in range(7)); h, low = z[int(len(z) * .88)], z[int(len(z) * .3)]
             if h - low > 1.7: eave = round(max(low, h - 4.5), 1)
-        if h < 4.4: continue
-        v = v0 + d / 2 + .15; out.append([round(m * c - v * s, 1), round(m * s + v * c, 1), round(w, 1), round(d, 1), round(min(h, 13), 1), eave])
+        if h < least: continue
+        v = v0 + d / 2 + .15; out.append([round(m * c - v * s, 1), round(m * s + v * c, 1), round(w, 1), round(d, 1), round(min(h, 16), 1), eave])
     return out
 
 
@@ -102,11 +117,11 @@ def main():
         for k, b in json.loads(f.read_text()).get("buildings", {}).items():
             L[k] = b.get("h")
             if b.get("t") != "absent": Q[k] = b
-    found = {}      # shapes the lidar found near Tower Grove, not mapped as buildings
+    found = {}      # shapes the lidar found in those neighbourhoods, not mapped as buildings
     for f in (ROOT / "data/derived/footprints").glob("7*_*.json"):
         for e in json.loads(f.read_text(encoding="utf8")).get("elements", []):
             p = [((q[1] + 90.191) * KX, (q[0] - 38.627) * KY) if isinstance(q, list) else ((q["lon"] + 90.191) * KX, (q["lat"] - 38.627) * KY) for q in e.get("geometry") or []]
-            if len(p) > 3 and GROVE[0] < p[0][0] < GROVE[1] and GROVE[2] < p[0][1] < GROVE[3]: found[f"w{e['id']}"] = (e.get("tags") or {}, p[:-1])
+            if len(p) > 3 and hood(*p[0]): found[f"w{e['id']}"] = (e.get("tags") or {}, p[:-1])
     area = lambda p: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1]))) / 2; mid = lambda p: (sum(q[0] for q in p) / len(p), sum(q[1] for q in p) / len(p))
 
     gap = [0, 0]      # how far the street is, and whether it is a big one
@@ -150,18 +165,19 @@ def main():
     def house(k, p, h):
         v = long(p) if area(p) > 280 else front(p); c, s = math.cos(math.radians(v[2])), math.sin(math.radians(v[2])); U = [x * c + y * s for x, y in p]; V = [y * c - x * s for x, y in p]; w, d = max(U) - min(U), max(V) - min(V)
         if gap[0] > (45 if area(p) > 280 else 34): why['far from a street'] += area(p) > 280; return      # further back stand the garages on the alley
-        if w < 13 and d < 26 and area(p) < 280: out[k] = ["grove", "", *v]
+        q = hood(*mid(p)); big = q[0] in ("tudor", "mansion", "ranch", "frame", "gate")
+        if w < (24 if big else 13) and d < 26 and area(p) < (460 if big else 280): out[k] = [q[0], "", *v]
         elif not gap[1] and area(p) / w < 30:
-            r = row(p, v[2], Q.get(k, {}))
-            if r: out[k] = ["row", "", *v, r]
+            r = row(p, v[2], Q.get(k, {}), q[5], 3.7 if q[0] in LOW else 4.4)
+            if r: out[k] = ["row", q[0], *v, r]
         else: why['big street' if gap[1] else 'too deep'] += 1
     for k, (t, p) in found.items():
-        if k not in marks and k not in drop and k in Q and 62 < area(p) < 9000 and 4.9 < (L.get(k) or 0) < 13.5: house(k, p, L[k])
+        if k not in marks and k not in drop and k in Q and 58 < area(p) < 9000 and hood(*mid(p)) and (3.9 if hood(*mid(p))[0] in LOW else 4.9) < (L.get(k) or 0) < 16.5: house(k, p, L[k])
     for k, (t, p) in B.items():
         if k in marks or k in drop: continue
         q = kind(t)
         h = L.get(k) or 0; m = mid(p)
-        if not q and t["building"] in HOUSE and not t.get("name") and not t.get("shop") and GROVE[0] < m[0] < GROVE[1] and GROVE[2] < m[1] < GROVE[3] and 62 < area(p) < 4500 and 4.9 < h < 13.5:
+        if not q and t["building"] in HOUSE and not t.get("name") and not t.get("shop") and hood(*m) and 58 < area(p) < 4500 and (3.9 if hood(*m)[0] in LOW else 4.9) < h < 16.5:
             house(k, p, h); continue
         if not q or area(p) < 45: continue
         if q[0] in BIG:
@@ -186,7 +202,7 @@ def main():
         if n and n[1] not in out: out[n[1]] = ["gas", b, *front(B[n[1]][1])]
         out[k] = ["canopy", b, *front(B[k][1])]
     (ROOT / "data/derived/defaults.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf8")
-    print(sum(len(v[5]) for v in out.values() if v[0] == "row"), "houses in rows; left alone:", dict(why)); print(len(out), "buildings", Counter(v[0] for v in out.values()).most_common()); print({k: Counter(v[1] for v in out.values() if v[0] == k).most_common() for k in ("gas", "canopy", "food", "bank", "market", "auto", "coffee", "pharmacy")})
+    print(sum(len(v[5]) for v in out.values() if v[0] == "row"), "houses in rows", dict(sum((Counter({v[1]: len(v[5])}) for v in out.values() if v[0] == "row"), Counter())), "left alone:", dict(why)); print(len(out), "buildings", Counter(v[0] for v in out.values()).most_common()); print({k: Counter(v[1] for v in out.values() if v[0] == k).most_common() for k in ("gas", "canopy", "food", "bank", "market", "auto", "coffee", "pharmacy")})
 
 
 if __name__ == "__main__": main()
