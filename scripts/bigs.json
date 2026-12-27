@@ -414,5 +414,138 @@
   "keys": [
    "w388299029"
   ]
+ },
+ "sigma-plant": {
+  "name": "Chemical plant on South 2nd Street",
+  "main": "w1160040073",
+  "keys": [
+   "w1160040073",
+   "w1160040076",
+   "w1160040074",
+   "w1160040077"
+  ]
+ },
+ "arsenal-36": {
+  "name": "Building 36, St. Louis Arsenal",
+  "main": "w559190506",
+  "keys": [
+   "w559190506"
+  ]
+ },
+ "barton-warehouse": {
+  "name": "White warehouse on Barton Street",
+  "main": "w997986746",
+  "keys": [
+   "w997986746"
+  ]
+ },
+ "south-2nd-terminal": {
+  "name": "Truck terminal on South 2nd Street",
+  "main": "w442339244",
+  "keys": [
+   "w442339244"
+  ]
+ },
+ "south-2nd-brick": {
+  "name": "Brick warehouse on South 2nd Street",
+  "main": "w442339230",
+  "keys": [
+   "w442339230"
+  ]
+ },
+ "victor-warehouse-north": {
+  "name": "Warehouse on Victor Street, north",
+  "main": "w1451859550",
+  "keys": [
+   "w1451859550"
+  ],
+  "guess": {
+   "w1451859550": 13
+  }
+ },
+ "victor-warehouse-south": {
+  "name": "Warehouse on Victor Street, south",
+  "main": "w1451859551",
+  "keys": [
+   "w1451859551"
+  ],
+  "guess": {
+   "w1451859551": 13
+  }
+ },
+ "broadway-3519": {
+  "name": "Brick plant at Broadway and Cherokee",
+  "main": "w621412616",
+  "keys": [
+   "w621412616"
+  ]
+ },
+ "cherokee-long": {
+  "name": "Long brick building on Cherokee Street",
+  "main": "w451876738",
+  "keys": [
+   "w451876738",
+   "w451876740",
+   "w451876739"
+  ]
+ },
+ "broadway-powerhouse": {
+  "name": "Old powerhouse on South Broadway",
+  "main": "w451876737",
+  "keys": [
+   "w451876737"
+  ]
+ },
+ "sidney-warehouse": {
+  "name": "Warehouse on Sidney Street",
+  "main": "w997986738",
+  "keys": [
+   "w997986738"
+  ]
+ },
+ "sidney-brick": {
+  "name": "Red brick building at 110 Sidney Street",
+  "main": "w997986743",
+  "keys": [
+   "w997986743"
+  ]
+ },
+ "dekalb-office": {
+  "name": "Little brick office on DeKalb Street",
+  "main": "w1554336652",
+  "keys": [
+   "w1554336652"
+  ],
+  "guess": {
+   "w1554336652": 5.6
+  }
+ },
+ "lynch-garage": {
+  "name": "Building at Lynch and 9th Street",
+  "main": "w559193543",
+  "keys": [
+   "w559193543"
+  ]
+ },
+ "ninth-street-brick": {
+  "name": "Low brick building on 9th Street",
+  "main": "w559193541",
+  "keys": [
+   "w559193541"
+  ]
+ },
+ "sidney-office": {
+  "name": "Low office on Sidney Street",
+  "main": "w511791495",
+  "keys": [
+   "w511791495"
+  ]
+ },
+ "cherokee-shed": {
+  "name": "Metal hall on Cherokee Street",
+  "main": "w1237555597",
+  "keys": [
+   "w1237555597"
+  ]
  }
 }
