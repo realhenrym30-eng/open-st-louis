@@ -12,6 +12,7 @@ bridges it had measured treetops or signs and run long ramps down from them. Her
   5. bridges that lidar.py left out get a straight deck between their ends, and one that simply ends comes down to the ground.
   6. last, all slopes are rounded together (smooth): no kink where a ramp starts, ends or changes grade, and where a ramp still lies
      beside the road it leaves, both keep one height until they have parted.
+  0. where two highways lie on top of each other the lidar only saw the upper one, so the lower deck goes CLEAR + DECK below it (stacked).
   7. a road that crosses over another one without meeting it leaves at least CLEAR metres for the traffic below.
 Heights in RIVER are estimates: there the lidar saw cables, trusses or water instead of the road.
 """
@@ -50,7 +51,7 @@ def load():
             t = e.get("tags") or {}
             if e["type"] == "way" and t.get("highway") in WIDE and e["id"] not in ways and t.get("name") != "Eads Bridge":
                 p = [((q[1] if isinstance(q, list) else q["lon"]), (q[0] if isinstance(q, list) else q["lat"])) for q in e["geometry"]]
-                if len(p) > 1: ways[e["id"]] = (t, [((a + 90.191) * KX, (b - 38.627) * KY) for a, b in p])
+                if len(p) > 1: ways[e["id"]] = ({**t, **TAGS.get(e["id"], {})}, [((a + 90.191) * KX, (b - 38.627) * KY) for a, b in p])
     return g, ground, ways
 
 
@@ -66,6 +67,8 @@ RAILS = [[(543, 285), (1307, 181)], [(18, 5165), (141, 5203), (640, 5358)],
          [(323, -1257), (178, -1211), (14, -1154), (-68, -1115), (-155, -1062), (-234, -1012), (-269, -975), (-363, -855)]]
 
 
+# Map tags put right after looking at Street View: westbound I-64 past the 14th Street warehouse is the upper deck, but has no bridge tag there.
+TAGS = {118575786: {"bridge": "yes", "layer": "3"}}
 isbridge = lambda t: t.get("bridge") not in (None, "no") and t.get("tunnel") in (None, "no")
 MODELS = {1416872738, 73755690, 1416159085}   # zoo footbridges with models of their own (zoo.js): the only roads that no file draws
 CLEAR, DECK = 4.8, 1.5                        # free height below a bridge, and how thick the viewer draws its deck
@@ -247,6 +250,41 @@ def main(check=False):
                 for (a, u), (b, v) in zip(c, c[1:]):
                     if a <= x <= b or (a, u) == c[0] and x < a or (b, v) == c[-1] and x > b: Z[k] = u + (v - u) * min(1, max(0, (x - a) / (b - a))); break
         if any(v is not None for v in Z): R[i] = [S, P, V, G, Z, bool(c)]
+
+    def stacked(R):
+        """Highways right above each other: the measured height belongs to the upper one (by map layer), the lower one gets its clearance."""
+        big = [i for i, (t, _) in ways.items() if t["highway"].split("_")[0] in ("motorway", "trunk", "primary", "secondary") and isbridge(t)]; grid = collections.defaultdict(list); lay = lambda i: num(ways[i][0].get("layer")) or 1; out = collections.Counter(); ties = collections.Counter()
+        num = lambda v: float(v) if str(v or "").replace(".", "", 1).isdigit() else 0
+        for i in big:
+            if i not in R: S, P, V = line(ways[i][1]); R[i] = [S, P, V, [ground(*q) for q in P], [None] * len(P), False]
+            for k, q in enumerate(R[i][1]): grid[int(q[0] // 12), int(q[1] // 12)].append((i, k))
+        def way(i, k): P = R[i][1]; a, b = P[max(0, k - 1)], P[min(len(P) - 1, k + 1)]; L = math.dist(a, b) or 1; return (b[0] - a[0]) / L, (b[1] - a[1]) / L
+        half = {i: max(WIDE[ways[i][0]["highway"]], num(ways[i][0].get("lanes")) * 3.5) / 2 for i in big}; pairs = []
+        for i in big:
+            S, P, V, G, Z, _ = R[i]
+            for k, q in enumerate(P):
+                gx, gy, u = int(q[0] // 12), int(q[1] // 12), way(i, k); best = {}
+                for a in range(gx - 1, gx + 2):
+                    for b in range(gy - 1, gy + 2):
+                        for j, m in grid[a, b]:
+                            d = math.dist(q, R[j][1][m])
+                            if j != i and d < best.get(j, (99,))[0]: best[j] = (d, m)
+                for j, (d, m) in best.items():
+                    w = way(j, m); side = abs((R[j][1][m][0] - q[0]) * u[1] - (R[j][1][m][1] - q[1]) * u[0])
+                    if abs(u[0] * w[1] - u[1] * w[0]) > .26 or side > half[i] + half[j] - 4 or d > 9: continue
+                    if any(set(at[node(R[i][1][n])]) & {j} for n in V if abs(S[n] - S[k]) < 90): continue     # they meet here
+                    if lay(j) == lay(i): ties[min(i, j), max(i, j)] += 1; continue
+                    if lay(j) > lay(i): pairs.append((i, k, j, m))
+        for i, k, j, m in pairs:                                # the upper one first
+            if R[i][4][k] is not None and not R[j][5]: R[j][4][m] = max(R[j][4][m] or -99, R[i][4][k])
+        for i, k, j, m in sorted(pairs, key=lambda e: -lay(e[2])):
+            top = R[j][4][m]
+            if top is None or R[i][5]: continue
+            z = max(R[i][3][k], top - CLEAR - DECK)
+            if R[i][4][k] is None or R[i][4][k] > z + .3: R[i][4][k] = z; out[i, j] += 1
+        for i in [i for i in big if all(z is None for z in R[i][4])]: del R[i]
+        print("stacked highways, points of the lower deck put below the upper:", [(i, j, ways[i][0].get("name"), n, [round(v) for v in ways[i][1][0]]) for (i, j), n in out.items()], "\n  same layer on top of each other:", [(k, n, [round(v) for v in ways[k[0]][1][0]]) for k, n in ties.items() if n > 2], flush=True)
+    if not check: stacked(R)
 
     def loose():
         n = collections.Counter()
@@ -445,6 +483,7 @@ def main(check=False):
     for i, (S, P, V, G, Z, _) in sorted(R.items()):
         t = ways[i][0]; m = meta.get(i); k = t["highway"]; usual = max(WIDE[k], num(t.get("lanes")) * 3.5 if k != "footway" else 0)
         head = {q: v for q, v in m.items() if q != "pts"} if m else {"id": i, "kind": k, "bridge": bool(t.get("bridge")), "width": usual, "tags": {q: t[q] for q in ("name", "lanes", "oneway") if q in t}}
+        if i in TAGS: head["bridge"] = isbridge(t)
         head["width"] = round(road_width(t, usual), 1); head.pop("own", None); own = [385, 9999] if i == BIKE else OWN.get(t.get("bridge:name")) or OWN.get(t.get("name"))
         if own and t.get("bridge"): head["own"] = own
         pts = [[round(x, 1), round(y, 1), round(max(0, z - h), 2), round(h + datum, 2)] for (x, y), h, z in zip(P, G, Z)]; run, was = [], None

@@ -1,5 +1,6 @@
 data/raw/overpass/
 data/raw/lidar/
+data/raw/city/
 data/raw/imagery/
 data/raw/*.zip
 __pycache__/
