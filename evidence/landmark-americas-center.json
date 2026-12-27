@@ -1,0 +1,13 @@
+{
+  "claim": "America's Center. Outline and place: OpenStreetMap. Main heights: 2017 USGS lidar. Materials, arches, canopy, trusses and the Cole Street letters were drawn while looking at Street View (April 2025 to September 2026).",
+  "url": "https://www.openstreetmap.org/way/108706999",
+  "locator": "outline and position; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "The height of the north wing (built after the lidar; needs checking), dome and spire heights, window counts, docks, roof trusses away from the street.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/convention.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}
