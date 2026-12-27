@@ -1,0 +1,13 @@
+{
+  "claim": "Ladue Middle School Administration Building. Outline: OpenStreetMap. Heights: 2017 USGS lidar, except parts built since. Shapes and colours drawn while looking at Street View (2014 and 2018).",
+  "url": "https://www.openstreetmap.org/way/465323878",
+  "locator": "building way w465323878; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Window and door counts, and the sides and backs not seen.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/ladue-middle.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View (September 2014, August 2018), looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}
