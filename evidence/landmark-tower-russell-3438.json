@@ -1,0 +1,11 @@
+{
+  "claim": "3438 Russell Boulevard. Outline and place: OpenStreetMap. Height and setbacks: 2017 USGS lidar. The walls could not be seen from the street and are a guess.",
+  "url": "https://www.openstreetmap.org/way/997330412",
+  "locator": "building way w997330412; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Window and floor counts, piers, base and top, and the sides not seen.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/tower-looks.js, viewer/landmarks/tower-shapes.js",
+  "status": "illustrative",
+  "photos_looked_at": []
+}

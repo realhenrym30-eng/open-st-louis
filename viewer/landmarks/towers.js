@@ -19,13 +19,13 @@ function walls(k, ring, fn) {
   });
 }
 // One stretch of wall between two heights. wall/sp: pier and band material; f: floor height; s: band height (0 = none); bay, w: pier spacing and width; out: how far piers stand
-// before the bands; c: corner width; ends: 'blank' closes the short sides; bal: balconies [every n bays, width, depth, material]; fin: thin mullions per bay.
+// before the bands; c: corner width; ends: 'blank' closes the short sides; bal: balconies [every n bays, width, depth, material]; endm: their material; fin: thin mullions per bay.
 function skin(k, ring, y0, y1, o) {
-  const { wall = 'limestone', sp = wall, glass = 'darkglass', f = 3.8, s = 1.3, bay = 3.4, w = .9, out = .12, c = 1.1, deep = .32, ends, bal, fin = 0, finm = 'darkmetal', so = 0, blank } = o;
+  const { wall = 'limestone', sp = wall, glass = 'darkglass', f = 3.8, s = 1.3, bay = 3.4, w = .9, out = .12, c = 1.1, deep = .32, ends, bal, fin = 0, finm = 'darkmetal', so = 0, blank, endm = wall } = o;
   if (blank) { k.prism(wall, ring, y0, y1, { cap: null }); return; }
   k.prism(glass, offset(ring, -deep), y0, y1, { cap: null }); const n = Math.max(1, Math.round((y1 - y0) / f)), h = (y1 - y0) / n;
   walls(k, ring, W => {
-    const { L, M } = W; if (L < 1.6 || ends === 'blank' && L < M * .72) { W.band(ends || c ? wall : sp, y0, y1, out, -deep); return; }
+    const { L, M } = W; if (L < 1.6 || ends === 'blank' && L < M * .72) { W.band(ends ? endm : c ? wall : sp, y0, y1, out, -deep); return; }
     if (s) for (let i = 0; i < n; i++) W.band(sp, y0 + i * h, y0 + i * h + s, so, -deep, so * .99); W.band(sp, y1 - Math.min(.5, h * .15), y1, so, -deep);
     if (c) { W.pier(wall, c / 2, c, y0, y1, out, -deep); W.pier(wall, L - c / 2, c, y0, y1, out, -deep); }
     const m = Math.max(1, Math.round((L - c) / bay)), g = (L - c) / m; if (w) for (let j = 1; j < m; j++) W.pier(wall, c / 2 + j * g, Math.min(w, g * .8), y0, y1, out, -deep);

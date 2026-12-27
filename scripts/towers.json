@@ -444,5 +444,463 @@
    "w1471540788": 101,
    "w1471540787": 84
   }
+ },
+ "park-east-tower": {
+  "name": "Park East Tower",
+  "addr": "4919 Laclede Avenue",
+  "main": "w303553442",
+  "keys": [
+   "w1363005820",
+   "w1363005821",
+   "w1363005822",
+   "w303553442"
+  ]
+ },
+ "att-2600-olive": {
+  "name": "AT&T",
+  "addr": "2651 Olive Street",
+  "main": "w616027669",
+  "keys": [
+   "w616027669",
+   "w616027670"
+  ]
+ },
+ "plaza-west-tower": {
+  "name": "Plaza West Tower",
+  "addr": "North Kingshighway Boulevard",
+  "main": "w1090542042",
+  "keys": [
+   "w1090542042"
+  ]
+ },
+ "council-tower-apartments": {
+  "name": "Council Tower Apartments",
+  "addr": "310 South Grand Boulevard",
+  "main": "w238384632",
+  "keys": [
+   "w238384632"
+  ]
+ },
+ "executive-house-apartments": {
+  "name": "Executive House Apartments",
+  "addr": "4466 West Pine Boulevard",
+  "main": "w319056778",
+  "keys": [
+   "w319056778",
+   "w615737926"
+  ]
+ },
+ "the-dorchester": {
+  "name": "The Dorchester on Forest Park",
+  "addr": "665 South Skinker Boulevard",
+  "main": "w238687001",
+  "keys": [
+   "w238687001"
+  ]
+ },
+ "towne-house-apartments": {
+  "name": "Towne House Apartments",
+  "addr": "4400 Lindell Boulevard",
+  "main": "w614640523",
+  "keys": [
+   "w614640523",
+   "w615693331"
+  ]
+ },
+ "parkview-tower": {
+  "name": "Parkview Tower",
+  "addr": "1 Parkview Place",
+  "main": "w477987796",
+  "keys": [
+   "w477987796"
+  ]
+ },
+ "northwest-tower": {
+  "name": "Northwest Tower",
+  "addr": "",
+  "main": "w483560667",
+  "keys": [
+   "w483560667"
+  ]
+ },
+ "bjc-institute-of-health": {
+  "name": "BJC Institute of Health at Washington University",
+  "addr": "425 South Euclid Avenue",
+  "main": "w483560665",
+  "keys": [
+   "w483560665"
+  ]
+ },
+ "doisy-research-center": {
+  "name": "Edward A. Doisy Research Center",
+  "addr": "1100 South Grand Boulevard",
+  "main": "w1146130685",
+  "keys": [
+   "w1146130685"
+  ]
+ },
+ "center-for-outpatient-health": {
+  "name": "Barnes-Jewish Center for Outpatient Health",
+  "addr": "4901 Forest Park Avenue",
+  "main": "w303553444",
+  "keys": [
+   "w303553444"
+  ]
+ },
+ "801-south-skinker": {
+  "name": "801 South Skinker Boulevard",
+  "addr": "801 South Skinker Boulevard",
+  "main": "w619601820",
+  "keys": [
+   "w619601820"
+  ]
+ },
+ "heritage-house-apartments": {
+  "name": "Heritage House Apartments",
+  "addr": "2800 Olive Street",
+  "main": "w237859807",
+  "keys": [
+   "w237859807"
+  ]
+ },
+ "congress-apartments": {
+  "name": "Era Collective - Congress",
+  "addr": "265-275 Union Boulevard",
+  "main": "w625158029",
+  "keys": [
+   "w625158029"
+  ]
+ },
+ "university-plaza-apartments": {
+  "name": "University Plaza Apartments",
+  "addr": "607 North Grand Boulevard",
+  "main": "w202545477",
+  "keys": [
+   "w202545477"
+  ]
+ },
+ "mid-campus-center": {
+  "name": "Mid Campus Center",
+  "addr": "4590 Children's Place",
+  "main": "w702895005",
+  "keys": [
+   "w702895005"
+  ]
+ },
+ "the-coronado": {
+  "name": "The Coronado",
+  "addr": "3701 Lindell Boulevard",
+  "main": "w338496219",
+  "keys": [
+   "w338496219",
+   "w481106819"
+  ]
+ },
+ "hawthorne-apartments": {
+  "name": "Hawthorne Apartments",
+  "addr": "4475 West Pine Boulevard",
+  "main": "w615737927",
+  "keys": [
+   "w615737927",
+   "w615737928"
+  ]
+ },
+ "parc-frontenac": {
+  "name": "Parc Frontenac",
+  "addr": "40 North Kingshighway Boulevard",
+  "main": "w614640524",
+  "keys": [
+   "w614640524",
+   "w614640525"
+  ]
+ },
+ "mcmillan-building": {
+  "name": "McMillan Building",
+  "addr": "517 South Euclid Avenue",
+  "main": "w451352798",
+  "keys": [
+   "w451352798"
+  ]
+ },
+ "625-south-skinker": {
+  "name": "625 South Skinker Condominium",
+  "addr": "625 South Skinker Boulevard",
+  "main": "w619601829",
+  "keys": [
+   "w619601829"
+  ]
+ },
+ "the-pierre-chouteau": {
+  "name": "The Pierre Chouteau",
+  "addr": "4440 Lindell Boulevard",
+  "main": "w615693332",
+  "keys": [
+   "w615693332",
+   "w615693333"
+  ]
+ },
+ "lindell-terrace": {
+  "name": "Lindell Terrace",
+  "addr": "4501 Lindell Boulevard",
+  "main": "w303681368",
+  "keys": [
+   "w303681368"
+  ]
+ },
+ "lindell-towers-west": {
+  "name": "Lindell Towers West",
+  "addr": "",
+  "main": "w802262841",
+  "keys": [
+   "w802262841"
+  ]
+ },
+ "griesedieck-hall": {
+  "name": "Griesedieck Hall",
+  "addr": "3630 West Pine Mall",
+  "main": "w616419022",
+  "keys": [
+   "w616419022"
+  ],
+  "see": "Outline and place: OpenStreetMap. Height and setbacks: 2017 USGS lidar. The walls could not be seen from the street and are a guess."
+ },
+ "hampden-hall": {
+  "name": "Hampden Hall Condominium",
+  "addr": "4400 North Newstead Avenue",
+  "main": "w618650804",
+  "keys": [
+   "w618650804",
+   "w618650807"
+  ]
+ },
+ "grand-and-lindell-tower": {
+  "name": "Tower at Grand and Lindell",
+  "addr": "3601 Lindell Boulevard",
+  "main": "w202545480",
+  "keys": [
+   "w202545480",
+   "w482938551"
+  ]
+ },
+ "montclair-on-the-park": {
+  "name": "Montclair on the Park",
+  "addr": "18 South Kingshighway Boulevard",
+  "main": "w352846741",
+  "keys": [
+   "w352846741"
+  ]
+ },
+ "lindell-towers-east": {
+  "name": "Lindell Towers East",
+  "addr": "",
+  "main": "w802262842",
+  "keys": [
+   "w802262842"
+  ]
+ },
+ "angad-arts-hotel": {
+  "name": "Angad Arts Hotel St. Louis",
+  "addr": "3550 Samuel Shepard Drive",
+  "main": "w202425812",
+  "keys": [
+   "w202425812",
+   "w482939050"
+  ]
+ },
+ "midtown-300": {
+  "name": "Midtown 300",
+  "addr": "300 South Grand Boulevard",
+  "main": "w1370958774",
+  "keys": [
+   "w1370958774"
+  ]
+ },
+ "lindell-4540-tower": {
+  "name": "Glass apartment tower on Lindell Boulevard",
+  "addr": "4605 Lindell Boulevard",
+  "main": "w617113602",
+  "keys": [
+   "w617113602",
+   "w617113603",
+   "w617113604"
+  ]
+ },
+ "wohl-building": {
+  "name": "Wohl Building",
+  "addr": "",
+  "main": "w483560690",
+  "keys": [
+   "w483560690"
+  ]
+ },
+ "citizen-park-apartments": {
+  "name": "Citizen Park Apartments",
+  "addr": "4643 Lindell Boulevard",
+  "main": "w617113599",
+  "keys": [
+   "w617113599",
+   "w617113600"
+  ]
+ },
+ "greystone-condominium": {
+  "name": "Greystone Condominium",
+  "addr": "410 North Newstead Avenue",
+  "main": "w618633012",
+  "keys": [
+   "w618632998",
+   "w618633012",
+   "w618633013"
+  ]
+ },
+ "701-westgate": {
+  "name": "701 Westgate Avenue",
+  "addr": "701 Westgate Avenue",
+  "main": "w255613046",
+  "keys": [
+   "w255613046"
+  ]
+ },
+ "east-mcdonnell-research": {
+  "name": "East McDonnell Specialized Research Facility",
+  "addr": "",
+  "main": "w266160417",
+  "keys": [
+   "w266160417"
+  ]
+ },
+ "parkview-apartments": {
+  "name": "Parkview Apartments",
+  "addr": "4451 Forest Park Avenue",
+  "main": "w352850186",
+  "keys": [
+   "w1471888717",
+   "w352850186"
+  ]
+ },
+ "the-jackson-arms": {
+  "name": "The Jackson Arms",
+  "addr": "4482 Lindell Boulevard",
+  "main": "w617097742",
+  "keys": [
+   "w617097742"
+  ]
+ },
+ "del-coronado": {
+  "name": "Del Coronado",
+  "addr": "4949 West Pine Boulevard",
+  "main": "w296603816",
+  "keys": [
+   "w296603816"
+  ]
+ },
+ "heritage-arms-apartments": {
+  "name": "Heritage Arms Apartments",
+  "addr": "",
+  "main": "w285707113",
+  "keys": [
+   "w285707113"
+  ]
+ },
+ "marchetti-towers-east": {
+  "name": "Marchetti Towers East",
+  "addr": "3520 Laclede Avenue",
+  "main": "w238472625",
+  "keys": [
+   "w238472625"
+  ]
+ },
+ "marchetti-towers-west": {
+  "name": "Marchetti Towers West",
+  "addr": "3530 Laclede Avenue",
+  "main": "w238472653",
+  "keys": [
+   "w238472653"
+  ]
+ },
+ "the-president-apartments": {
+  "name": "The President Apartments",
+  "addr": "4615 Lindell Boulevard",
+  "main": "w617113601",
+  "keys": [
+   "w617113601"
+  ]
+ },
+ "lindell-4533-tower": {
+  "name": "4533 Lindell Boulevard",
+  "addr": "4545 Lindell Boulevard",
+  "main": "w617113605",
+  "keys": [
+   "w617113605",
+   "w617113607"
+  ]
+ },
+ "lindell-4501": {
+  "name": "Apartment tower on Lindell Boulevard near Taylor Avenue",
+  "addr": "4515 Lindell Boulevard",
+  "main": "w615737929",
+  "keys": [
+   "w615737929",
+   "w615737930"
+  ]
+ },
+ "delmar-5621": {
+  "name": "5621-5623 Delmar Boulevard",
+  "addr": "5621-5623 Delmar Boulevard",
+  "main": "w620513705",
+  "keys": [
+   "w620513705"
+  ]
+ },
+ "pear-tree-inn": {
+  "name": "Pear Tree Inn St. Louis Near Union Station",
+  "addr": "2211 Market Street",
+  "main": "w202241669",
+  "keys": [
+   "w202241669"
+  ]
+ },
+ "tramore-castle": {
+  "name": "Tramore Castle",
+  "addr": "4525 Lindell Boulevard",
+  "main": "w303681369",
+  "keys": [
+   "w303681369"
+  ]
+ },
+ "soho-tower": {
+  "name": "Soho Tower",
+  "addr": "5340 Delmar Boulevard",
+  "main": "w563726107",
+  "keys": [
+   "w563726107"
+  ]
+ },
+ "russell-3438": {
+  "name": "3438 Russell Boulevard",
+  "addr": "",
+  "main": "w997330412",
+  "keys": [
+   "w997330412"
+  ],
+  "see": "Outline and place: OpenStreetMap. Height and setbacks: 2017 USGS lidar. The walls could not be seen from the street and are a guess."
+ },
+ "the-versailles": {
+  "name": "The Versailles Condominium",
+  "addr": "701 South Skinker Boulevard",
+  "main": "w619601816",
+  "keys": [
+   "w619601816"
+  ]
+ },
+ "neuroscience-research-building": {
+  "name": "Neuroscience Research Building",
+  "addr": "4370 Duncan Avenue",
+  "main": "w1271235858",
+  "keys": [
+   "w1271235858"
+  ],
+  "guess": {
+   "w1271235858": 48
+  }
  }
 }
