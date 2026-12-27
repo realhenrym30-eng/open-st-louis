@@ -116,6 +116,8 @@ Murals, posters, logos, mascots and statues are our own simple versions, not cop
 
 **Last larger downtown buildings without a look** (27 December 2026): 18 in `big-looks.js` (City Justice Center, both police headquarters, Live! by Loews, 21c Museum Hotel, United Way, Crowne Plaza tower, DOORWAYS, CITY Pavilion and others). Fronts drawn after looking at Street View. Needs checking: heights of those newer than the survey, the back walls, the taller parts of DOORWAYS and the Gamble Community Center. Taken out: the lidar shape at Market and Beaumont (`w9442800088`); Street View of August 2026 shows an open building site there. Then 15 blocks with a guessed look got a hand look: Tudor Lofts, 700 North Broadway, Ely Walker Lofts, Marriott ballrooms, The Post Building, The Westin, Gallery Villas, the garage at 601 Pine, HUPP, Blanke, the VA, 1005 Convention Plaza, KIPP High, Confluence Prep, Grand Center Arts Academy. About 535 smaller downtown blocks still have guessed default looks.
 
+**High schools** (27 December 2026): every high school found on the downloaded map now has a hand look; the last were Rosati-Kain, Metro Academic, BELIEVE Academy and Nottingham (backs guessed). Also Jefferson, KIPP Inspire and Blewett. High schools outside the downloaded map (Maplewood Richmond Heights, Brentwood, MICDS, John Burroughs, Chaminade, Visitation, Whitfield and others) need new map squares, which needs the owner's yes.
+
 ## Next task in detail: Washington University
 
 Campus box in local metres: x -10880 to -9500, y 1880 to 2590. List it with `python tools/buildings.py -10880 1880 -9500 2590` (gives id, name, size, wing width, lidar height).

@@ -6874,5 +6874,69 @@
   ],
   "area": "cwe",
   "on": "2026-12-27"
+ },
+ "rosati-kain": {
+  "name": "Rosati-Kain Academy",
+  "main": "r8534157.0",
+  "keys": [
+   "r8534157.0"
+  ],
+  "area": "cwe",
+  "on": "2026-12-27"
+ },
+ "metro-academic": {
+  "name": "Metro Academic and Classical High School",
+  "main": "w156866700",
+  "keys": [
+   "w156866700"
+  ],
+  "area": "cwe",
+  "on": "2026-12-27",
+  "check": "OpenStreetMap gives this building no name; matched by its address (needs checking)."
+ },
+ "believe-academy": {
+  "name": "BELIEVE Academy",
+  "main": "w238465699",
+  "keys": [
+   "w238465699"
+  ],
+  "area": "cwe",
+  "on": "2026-12-27"
+ },
+ "nottingham-high": {
+  "name": "Nottingham Community Access and Job Training High School",
+  "main": "w620687606",
+  "keys": [
+   "w620687606"
+  ],
+  "area": "cwe",
+  "on": "2026-12-27"
+ },
+ "jefferson-school": {
+  "name": "Jefferson Elementary School",
+  "main": "w575030207",
+  "keys": [
+   "w575030207"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "kipp-inspire": {
+  "name": "KIPP Inspire Academy",
+  "main": "w240567875",
+  "keys": [
+   "w240567875"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "blewett-school": {
+  "name": "Blewett Middle School",
+  "main": "w240570118",
+  "keys": [
+   "w240570118"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
  }
 }
