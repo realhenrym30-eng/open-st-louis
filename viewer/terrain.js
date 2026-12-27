@@ -8,6 +8,11 @@ export function liftAt(x, y) {
   const d = terrain.d; if (!d) return 0; const u = Math.min(d.nx - 1.001, Math.max(0, (x - d.x0) / d.sx)), v = Math.min(d.ny - 1.001, Math.max(0, (y - d.y0) / d.sy)), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * d.nx + i, z = d.z;
   return (a >= b ? z[k] + a * (z[k + 1] - z[k]) + b * (z[k + d.nx + 1] - z[k + 1]) : z[k] + b * (z[k + d.nx] - z[k]) + a * (z[k + d.nx + 1] - z[k + d.nx])) * .05;
 }
+// Levels the ground under a building or field: every grid point inside the ring, or within reach of it, takes one height (the ring is in map metres).
+export function level(ring, y, reach = 4) {
+  const d = terrain.d; if (!d) return; const X = ring.map(p => p[0]), Y = ring.map(p => p[1]), i0 = Math.floor((Math.min(...X) - reach - d.x0) / d.sx), i1 = Math.ceil((Math.max(...X) + reach - d.x0) / d.sx), j0 = Math.floor((Math.min(...Y) - reach - d.y0) / d.sy), j1 = Math.ceil((Math.max(...Y) + reach - d.y0) / d.sy);
+  for (let j = Math.max(0, j0); j <= Math.min(d.ny - 1, j1); j++) for (let i = Math.max(0, i0); i <= Math.min(d.nx - 1, i1); i++) { const x = d.x0 + i * d.sx, z = d.y0 + j * d.sy; let on = false, D = 1e9; ring.forEach((b, k) => { const a = ring[(k + ring.length - 1) % ring.length]; if ((a[1] > z) !== (b[1] > z) && x < (a[0] - b[0]) * (z - b[1]) / (a[1] - b[1]) + b[0]) on = !on; const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (z - a[1]) * dy) / (dx * dx + dy * dy || 1))); D = Math.min(D, Math.hypot(x - a[0] - dx * t, z - a[1] - dy * t)); }); if (on || D < reach) d.z[j * d.nx + i] = Math.round(y / .05); }
+}
 export const hereAt = (x, y) => terrain.on ? liftAt(x, y) : 0;
 // Where a building stands: the middle of the ground heights around it, and the lowest of them for its footing.
 export function standing(ring) { if (!terrain.d) return [0, 0]; const h = []; ring.forEach((a, i) => { const b = ring[(i + 1) % ring.length], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8)); for (let k = 0; k < n; k++) h.push(liftAt(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n)); }); h.sort((p, q) => p - q); return [h[h.length >> 1], h[0]]; }

@@ -1,0 +1,13 @@
+{
+  "claim": "Energizer Park. Roof outline, its openings, the blocks in the outer wall and the roof height of 18 m: OpenStreetMap. Field size of 114 by 74 yards, about 12 m below the street, and opening in 2022: Wikipedia.",
+  "url": "https://en.wikipedia.org/wiki/Energizer_Park",
+  "locator": "whole page; outlines and heights in data/tiles/7726_-14096.json",
+  "credit": "OpenStreetMap contributors (ODbL); Wikipedia (CC BY-SA)",
+  "drawn_by_hand": "Seat rows, colours, walkway height, glass building, steps, signs and the hourglass pillars. How the heights sit on the sloping ground is estimated.",
+  "date_checked": "2026-12-26",
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/west-downtown.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

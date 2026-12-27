@@ -1,0 +1,13 @@
+{
+  "claim": "J.C. Penney Warehouse (Edison) and its mural. Outline: OpenStreetMap. Roof heights: 2017 USGS lidar. Built 1928-1929 and painted from 1983 by Richard Haas on three sides, themes from the 1904 World’s Fair (Wikipedia).",
+  "url": "https://en.wikipedia.org/wiki/J._C._Penney_Co._Warehouse_Building_(St._Louis,_Missouri)",
+  "locator": "whole page; outlines and heights in data/derived/lidar/7724_-14095.json",
+  "credit": "OpenStreetMap contributors (ODbL); Wikipedia (CC BY-SA); USGS 3DEP lidar, 2017",
+  "drawn_by_hand": "The mural is our own simple version, not a copy. Window counts, the north wall and the figures are drawn.",
+  "date_checked": "2026-12-26",
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/west-downtown.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

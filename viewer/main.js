@@ -5,7 +5,7 @@ import { parse, buildCell, LAT0, LON0, KX, KY, toX, toY } from './geometry.js';
 import { CellSource, cellOf, cellBox } from './data.js';
 import { treeGeometry, treeMaterial } from './trees.js';
 import { groundMaterial, waterMaterial, groundShapes, setNear, clock, skyLook } from './ground.js';
-import { terrain, liftAt, hereAt, standing, setLift, footing } from './terrain.js';
+import { terrain, liftAt, hereAt, standing, setLift, footing, level } from './terrain.js';
 import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGround, farBuildings, farView } from './city.js';
 import { Walker } from './walk.js';
 import { LANDMARKS } from './landmarks/index.js';
@@ -145,6 +145,7 @@ scene.add(shadowCatcher);
 const get = (p, d) => fetch('../data/' + p, /^(overrides|city\/|derived\/[\w-]+\.json)/.test(p) ? { cache: 'no-cache' } : {}).then(r => r.ok ? r.json() : d).catch(() => d);
 const cityOk = await loadCity().then(() => true, e => { console.warn('no offline city', e); return false; });
 const pilotOn = () => cityOk;
+for (const l of LANDMARKS) for (const p of l.pads || []) level(p.ring, p.y, p.reach);   // sunken fields
 const [overrides, round, passages, prints] = cityOk ? await Promise.all([get('overrides.json', {}), get('derived/landmarks.json', {}).then(j => j.round || {}), get('derived/passages.json', {}), get('derived/landmark-footprints.json', {})]) : [{}, {}, {}, {}];
 const twice = new Set(cityOk ? await get('derived/overlaps.json', []) : []);   // shapes that stand inside another building (scripts/overlaps.py)
 const slab = new T.Group(); scene.add(slab);
