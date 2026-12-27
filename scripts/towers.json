@@ -1,0 +1,448 @@
+{
+ "one-us-bank-plaza": {
+  "name": "One US Bank Plaza",
+  "addr": "505 North 7th Street",
+  "main": "w661600408",
+  "keys": [
+   "w1363019945",
+   "w661600408"
+  ]
+ },
+ "laclede-gas-building": {
+  "name": "Laclede Gas Building",
+  "addr": "720 Olive Street",
+  "main": "w109152485",
+  "keys": [
+   "w109152485",
+   "w481461443"
+  ]
+ },
+ "bank-of-america-plaza": {
+  "name": "Bank of America Plaza",
+  "addr": "800 Market Street",
+  "main": "w42686520",
+  "keys": [
+   "w42686520",
+   "w481119265"
+  ]
+ },
+ "600-washington": {
+  "name": "600 Washington",
+  "addr": "600 Washington Avenue",
+  "main": "w241178817",
+  "keys": [
+   "w241178817"
+  ]
+ },
+ "tower-at-opop": {
+  "name": "Tower at OPOP",
+  "addr": "411 North 8th Street",
+  "main": "w241184526",
+  "keys": [
+   "w241184526"
+  ]
+ },
+ "1010-market-street": {
+  "name": "1010 Market Street",
+  "addr": "1010 Market Street",
+  "main": "w28656289",
+  "keys": [
+   "w1363019946",
+   "w28656289"
+  ]
+ },
+ "mansion-house-center": {
+  "name": "Mansion House Center",
+  "addr": "303 North 4th Street",
+  "main": "w319756577",
+  "keys": [
+   "w316545893",
+   "w319756577"
+  ]
+ },
+ "the-gentry-s-landing": {
+  "name": "The Gentry's Landing",
+  "addr": "400 North 4th Street",
+  "main": "w316546098",
+  "keys": [
+   "w316546098"
+  ]
+ },
+ "500-broadway": {
+  "name": "500 Broadway",
+  "addr": "500 North Broadway",
+  "main": "w241177017",
+  "keys": [
+   "w241177017"
+  ]
+ },
+ "broadway-tower": {
+  "name": "Broadway Tower",
+  "addr": "100 North Broadway",
+  "main": "w108704341",
+  "keys": [
+   "w108704341",
+   "w481116945"
+  ]
+ },
+ "10-south-broadway": {
+  "name": "10 South Broadway",
+  "addr": "10 South Broadway",
+  "main": "w108704198",
+  "keys": [
+   "w108704198",
+   "w481116942"
+  ]
+ },
+ "horseshoe-st-louis": {
+  "name": "Horseshoe St. Louis",
+  "addr": "999 North 2nd Street",
+  "main": "w482917419",
+  "keys": [
+   "w482917416",
+   "w482917419"
+  ]
+ },
+ "hilton-st-louis-at-the-ballpark": {
+  "name": "Hilton St. Louis at the Ballpark",
+  "addr": "1 South Broadway",
+  "main": "w108704211",
+  "keys": [
+   "w108704211",
+   "w307094662",
+   "w481119267"
+  ]
+ },
+ "park-pacific": {
+  "name": "Park Pacific",
+  "addr": "1226 Olive Street",
+  "main": "w109152816",
+  "keys": [
+   "w109152816"
+  ]
+ },
+ "gateway-tower": {
+  "name": "Gateway Tower",
+  "addr": "1 Memorial Drive",
+  "main": "w481116943",
+  "keys": [
+   "w481116943",
+   "w481116944"
+  ]
+ },
+ "courtyard-st-louis-downtown-convention-center": {
+  "name": "Courtyard St. Louis Downtown/Convention Center",
+  "addr": "823 Washington Avenue",
+  "main": "w202288173",
+  "keys": [
+   "w202288173"
+  ]
+ },
+ "200-north-broadway": {
+  "name": "200 North Broadway",
+  "addr": "200 North Broadway",
+  "main": "w108706792",
+  "keys": [
+   "w108706792"
+  ]
+ },
+ "millennium-center": {
+  "name": "Millennium Center",
+  "addr": "515 Olive Street",
+  "main": "w253482348",
+  "keys": [
+   "w253482348"
+  ]
+ },
+ "hyatt-regency-st-louis-at-the-arch": {
+  "name": "Hyatt Regency St. Louis at the Arch",
+  "addr": "315 Chestnut Street",
+  "main": "w108704347",
+  "keys": [
+   "w108704347",
+   "w481116939"
+  ]
+ },
+ "netrality-data-centers": {
+  "name": "Netrality Data Centers",
+  "addr": "210 North Tucker Boulevard",
+  "main": "w42323063",
+  "keys": [
+   "w42323063"
+  ]
+ },
+ "pointe-400": {
+  "name": "Pointe 400",
+  "addr": "400 South 4th Street",
+  "main": "w316550557",
+  "keys": [
+   "w316550557",
+   "w482147743"
+  ]
+ },
+ "801-chestnut-street": {
+  "name": "801 Chestnut Street",
+  "addr": "801 Chestnut Street",
+  "main": "w108706677",
+  "keys": [
+   "w108706677"
+  ]
+ },
+ "one-financial-plaza": {
+  "name": "One Financial Plaza",
+  "addr": "501 North Broadway",
+  "main": "w108706793",
+  "keys": [
+   "w108706793",
+   "w481455286"
+  ]
+ },
+ "marquette-building": {
+  "name": "Marquette Building",
+  "addr": "300 North Broadway",
+  "main": "w253314621",
+  "keys": [
+   "w253314621"
+  ]
+ },
+ "webster-university-gateway-campus": {
+  "name": "Webster University Gateway Campus",
+  "addr": "812 Olive Street",
+  "main": "w481461447",
+  "keys": [
+   "w481461447"
+  ]
+ },
+ "the-syndicate": {
+  "name": "The Syndicate",
+  "addr": "915 Olive Street",
+  "main": "w42323064",
+  "keys": [
+   "w42323064"
+  ]
+ },
+ "701-market": {
+  "name": "701 Market",
+  "addr": "701 Market Street",
+  "main": "w108704340",
+  "keys": [
+   "w108704340"
+  ]
+ },
+ "paul-brown-loft-apartments": {
+  "name": "Paul Brown Loft Apartments",
+  "addr": "818 Olive Street",
+  "main": "w241361295",
+  "keys": [
+   "w241361295"
+  ]
+ },
+ "nestl-purina-headquarters": {
+  "name": "Nestlé Purina Headquarters",
+  "addr": "801 Chouteau Avenue",
+  "main": "w269581956",
+  "keys": [
+   "w269581956"
+  ]
+ },
+ "deloitte": {
+  "name": "Deloitte",
+  "addr": "100 South 4th Street",
+  "main": "w42434674",
+  "keys": [
+   "w42434674"
+  ]
+ },
+ "gallery-1014": {
+  "name": "Gallery 1014",
+  "addr": "1014 Locust Street",
+  "main": "w253471679",
+  "keys": [
+   "w253471679"
+  ]
+ },
+ "1015-locust-building": {
+  "name": "1015 Locust Building",
+  "addr": "1015 Locust Street",
+  "main": "w253482355",
+  "keys": [
+   "w253482355"
+  ]
+ },
+ "terra-cotta-lofts": {
+  "name": "Terra Cotta Lofts",
+  "addr": "1501 Locust Street",
+  "main": "w201981605",
+  "keys": [
+   "w201981605"
+  ]
+ },
+ "magnolia-hotel-st-louis": {
+  "name": "Magnolia Hotel St. Louis",
+  "addr": "421 North 8th Street",
+  "main": "w313316299",
+  "keys": [
+   "w313316299"
+  ]
+ },
+ "frisco-building": {
+  "name": "Frisco Building",
+  "addr": "906 Olive Street",
+  "main": "w253309118",
+  "keys": [
+   "w253309118"
+  ]
+ },
+ "10th-street-lofts": {
+  "name": "10th Street Lofts",
+  "addr": "1010 Saint Charles Street",
+  "main": "w253482352",
+  "keys": [
+   "w253482352"
+  ]
+ },
+ "jefferson-arms": {
+  "name": "Jefferson Arms",
+  "addr": "415 North Tucker Boulevard",
+  "main": "w269697492",
+  "keys": [
+   "w269697492"
+  ]
+ },
+ "the-laurel-apartments": {
+  "name": "The Laurel Apartments",
+  "addr": "622 North 7th Street",
+  "main": "w109152484",
+  "keys": [
+   "w109152484"
+  ]
+ },
+ "fashion-square-building": {
+  "name": "Fashion Square Building",
+  "addr": "1307 Washington Avenue",
+  "main": "w202280866",
+  "keys": [
+   "w202280866"
+  ]
+ },
+ "louderman-building": {
+  "name": "Louderman Building",
+  "addr": "317 North 11th Street",
+  "main": "w253682979",
+  "keys": [
+   "w253682979"
+  ]
+ },
+ "hampton-inn-at-the-arch": {
+  "name": "Hampton Inn at the Arch",
+  "addr": "333 Washington Avenue",
+  "main": "w108706994",
+  "keys": [
+   "w108706994",
+   "w481456863"
+  ]
+ },
+ "railton-apartments": {
+  "name": "Railton Apartments",
+  "addr": "205 North 18th Street",
+  "main": "w202148880",
+  "keys": [
+   "w202148880"
+  ]
+ },
+ "st-louis-university-scott-hall": {
+  "name": "St. Louis University Scott Hall",
+  "addr": "100 North Tucker Boulevard",
+  "main": "w42434679",
+  "keys": [
+   "w42434679"
+  ]
+ },
+ "hotel-indigo-st-louis-downtown": {
+  "name": "Hotel Indigo St. Louis - Downtown",
+  "addr": "501 Olive Street",
+  "main": "w253482351",
+  "keys": [
+   "w253482351"
+  ]
+ },
+ "level-on-locust": {
+  "name": "Level on Locust",
+  "addr": "917 Locust Street",
+  "main": "w202319225",
+  "keys": [
+   "w202319225"
+  ]
+ },
+ "storyboard-on-pine": {
+  "name": "Storyboard on Pine",
+  "addr": "1405 Pine Street",
+  "main": "w202246434",
+  "keys": [
+   "w202246434"
+  ]
+ },
+ "blu-condominiums": {
+  "name": "Blu Condominiums",
+  "addr": "210 North 17th Street",
+  "main": "w201971928",
+  "keys": [
+   "w201971928"
+  ]
+ },
+ "1600-pine-street": {
+  "name": "1600 Pine Street",
+  "addr": "1600 Pine Street",
+  "main": "w201971922",
+  "keys": [
+   "w201971922"
+  ]
+ },
+ "111-north-15th-street": {
+  "name": "111 North 15th Street",
+  "addr": "111 North 15th Street",
+  "main": "w201971934",
+  "keys": [
+   "w201971934"
+  ]
+ },
+ "city-parc-pine": {
+  "name": "City Parc @ Pine",
+  "addr": "1531 Pine Street",
+  "main": "w201971923",
+  "keys": [
+   "w201971923"
+  ]
+ },
+ "1500-olive-street": {
+  "name": "1500 Olive Street",
+  "addr": "1500 Olive Street",
+  "main": "w201971925",
+  "keys": [
+   "w201971925"
+  ]
+ },
+ "110-north-17th-street": {
+  "name": "110 North 17th Street",
+  "addr": "110 North 17th Street",
+  "main": "w201971933",
+  "keys": [
+   "w201971933"
+  ]
+ },
+ "one-cardinal-way": {
+  "name": "One Cardinal Way",
+  "addr": "1 Cardinal Way",
+  "main": "w743116499",
+  "keys": [
+   "w1471540787",
+   "w1471540788",
+   "w743116499"
+  ],
+  "guess": {
+   "w743116499": 27,
+   "w1471540788": 101,
+   "w1471540787": 84
+  }
+ }
+}

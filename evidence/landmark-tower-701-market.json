@@ -1,0 +1,13 @@
+{
+  "claim": "701 Market. Outline and place: OpenStreetMap. Height and setbacks: 2017 USGS lidar. Walls drawn while looking at Street View.",
+  "url": "https://www.openstreetmap.org/way/108704340",
+  "locator": "building way w108704340; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Window and floor counts, piers, base and top, and the sides not seen.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/tower-looks.js, viewer/landmarks/tower-shapes.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

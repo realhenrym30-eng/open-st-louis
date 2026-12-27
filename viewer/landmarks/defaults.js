@@ -10,7 +10,7 @@ const pt = c => 'paint_' + c;
 // brand: [name on the sign, wall, main colour, second colour or roof]
 const FUEL = {
   phillips66: ['PHILLIPS 66', WH, 'b0342c', '2b2d30'], quiktrip: ['QT', 'brownbrick', 'a83232', 'a83232'], circlek: ['CIRCLE K', WH, 'c04a2c', 'c04a2c'], bp: ['bp', WH, '3f8f4a', 'd8c23a'], seven: ['7-ELEVEN', WH, '3f7f52', 'cf7a34'], mobil: ['Mobil', WH, '2f4f9a', 'b0342c'],
-  shell: ['SHELL', 'cream', 'd9b13a', 'b0342c'], conoco: ['CONOCO', WH, 'b0342c', 'b0342c'], zx: ['ZX', WH, '3f6fa8', '3f6fa8'], gasmart: ['GAS MART', WH, '2f5f8f', 'b0342c'], motomart: ['MotoMart', WH, 'b0342c', '2f4f8a'], shop: ['FOOD MART', RB, '4a4d52', '4a4d52'], other: ['FOOD MART', WH, '4b7fa0', '4b7fa0'],
+  loves: ["Love's", WH, 'd9b13a', 'b0342c'], shell: ['SHELL', 'cream', 'd9b13a', 'b0342c'], conoco: ['CONOCO', WH, 'b0342c', 'b0342c'], zx: ['ZX', WH, '3f6fa8', '3f6fa8'], gasmart: ['GAS MART', WH, '2f5f8f', 'b0342c'], motomart: ['MotoMart', WH, 'b0342c', '2f4f8a'], shop: ['FOOD MART', RB, '4a4d52', '4a4d52'], other: ['FOOD MART', WH, '4b7fa0', '4b7fa0'],
 };
 // brand: [sign, kind of building, wall, accent, options]
 const FOOD = {
