@@ -215,13 +215,29 @@ function tickMarks(cx, cz) {
     if (show && l.todo?.length && room()) { while (l.todo.length && room()) l.group.add(l.todo.shift()().build()); liftMark(l); }
     if (show && !l.group && room()) {
       const f = l.fp && prints[l.fp]; if (l.fp && !f) continue;   // no outline: leave it out, and let the next one have its turn
-      if (l.build.pieces) { l.todo = [...l.build.pieces]; l.group = l.todo.shift()().build(); } else l.group = l.build({ outer: f?.outer, all: (l.keys || []).map(k => prints[k]?.outer) }).build(); l.group.position.set(l.at[0], 0, -l.at[1]); l.group.rotation.y = l.deg * Math.PI / 180; l.group.userData.landmark = l; liftMark(l);
+      if (l.build.pieces) { l.todo = [...l.build.pieces]; l.group = l.todo.shift()().build(); } else { const kit = l.build({ outer: f?.outer, all: (l.keys || []).map(k => prints[k]?.outer) }); l.group = kit.build(); if (kit.inside) openUp(l, kit.inside); } l.group.position.set(l.at[0], 0, -l.at[1]); l.group.rotation.y = l.deg * Math.PI / 180; l.group.userData.landmark = l; liftMark(l);
       l.group.traverse(o => { if (o.userData.spin) spinners.push(o); if (o.userData.run || o.userData.turn) movers.push(o); }); marks.add(l.group);
     }
     if (l.early) l.early.visible = !(l.group && show && !l.todo?.length);
     if (l.group) { l.group.visible = show; if (l.foot) l.foot.visible = show && terrain.on; }
   }
 }
+
+// Buildings you can walk into. inside: { solid: [[u0, v0, u1, v1, low, high]...], floors: [{ u0, u1, v0, v1, y, y1, axis }...], rooms, shut, box }.
+// rooms is only drawn from close by; shut holds the dark panes that stand in for it further away.
+const interiors = [], walkOpen = [];
+function openUp(l, q) {
+  const a = l.deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), w = (u, v) => [l.at[0] + u * c - v * s, l.at[1] + u * s + v * c], base = () => l.group.position.y;
+  l.inside = q; interiors.push(l); q.local = (x, y) => { const X = x - l.at[0], Y = y - l.at[1]; return [X * c + Y * s, -X * s + Y * c]; };
+  walkOpen.push({ streets: [], walls: [], edges: q.solid.map(([u0, v0, u1, v1, lo, hi]) => [...w(u0, v0), ...w(u1, v1), lo > 1 ? -1e9 : (l.stand || 0) + hi, lo, hi, base]) });
+}
+// Highest floor that is no more than a step above the feet. g: the ground, which counts too.
+function floorAt(x, y, foot, g) {
+  let best = g; for (const l of interiors) { const [u, v] = l.inside.local(x, y), B = l.inside.box; if (u < B[0] || u > B[1] || v < B[2] || v > B[3]) continue; const at = l.group.position.y, top = foot === undefined ? at + .7 : foot + .65;
+    for (const f of l.inside.floors) if (u >= f.u0 && u <= f.u1 && v >= f.v0 && v <= f.v1) { const h = at + (f.y1 === undefined ? f.y : f.y + (f.y1 - f.y) * (f.axis === 'u' ? (u - f.u0) / (f.u1 - f.u0) : (v - f.v0) / (f.v1 - f.v0))); if (h <= top && h > best) best = h; } }
+  return best;
+}
+function tickInside() { for (const l of interiors) { const q = l.inside, [u, v] = q.local(cam.position.x, -cam.position.z), B = q.box, d = Math.hypot(Math.max(B[0] - u, 0, u - B[1]), Math.max(B[2] - v, 0, v - B[3]), Math.max(0, cam.position.y - l.group.position.y - 12)), near = d < 120; q.rooms.visible = near; q.shut.visible = !near; for (const s of q.sets || []) s.o.visible = near && Math.hypot(Math.max(0, Math.abs(s.u - u) - 20), Math.max(0, Math.abs(s.v - v) - 20)) < 45; } }
 
 // Leaves out what is too small to see from here, and swaps far trees for simpler ones.
 const spot = new T.Vector3();
@@ -463,8 +479,8 @@ function goTo(i) {
 // ---------- walking ----------
 let walk = false, aiming = false, eyeGround = 0, lastGroundCheck = 0;
 const solidMarks = new Set(['old-courthouse', 'union-station', 'cathedral-basilica']);
-const walkData = [], walker = new Walker({ camera: cam, floor: (x, y, z) => !pilotOn() ? 0 : z === undefined || !terrain.on ? hereAt(x, y) : crash.step(x, y, z), dom: R.domElement, aside: (x, y) => crash.aside(x, y, walker.foot + walker.p.y), onExit: () => exitWalk(), onPick: () => pickAt(0, 0),
-  data: () => { walkData.length = 0; for (const c of cells.values()) if (c.walls) walkData.push(c); walkData.push(markWalls()); return walkData; },
+const walkData = [], walker = new Walker({ camera: cam, floor: (x, y, z) => !pilotOn() ? 0 : floorAt(x, y, z, z === undefined || !terrain.on ? hereAt(x, y) : crash.step(x, y, z)), dom: R.domElement, aside: (x, y) => crash.aside(x, y, walker.foot + walker.p.y), onExit: () => exitWalk(), onPick: () => pickAt(0, 0),
+  data: () => { walkData.length = 0; for (const c of cells.values()) if (c.walls) walkData.push(c); walkData.push(markWalls(), ...walkOpen); return walkData; },
   onLabel: (street, face) => { $('walk-street').textContent = street || 'Off street'; $('walk-face').textContent = face; } });
 let markData; function markWalls() { return markData ||= { streets: [], walls: LANDMARKS.filter(l => l.solid).flatMap(l => { const c = Math.cos(l.deg * Math.PI / 180), n = Math.sin(l.deg * Math.PI / 180); return l.solid.map(r => Object.assign(r.map(([u, v]) => [l.at[0] + u * c - v * n, l.at[1] + u * n + v * c]), { top: l.height, stand: l.stand })); }).concat(LANDMARKS.filter(l => !l.open).flatMap(l => (l.outlines || []).map(r => Object.assign(r, { top: l.height, stand: standing(r)[0] })))) }; }
 function enterWalk(x, z, face) {
@@ -619,7 +635,7 @@ function frame(t) {
   if (t - lastTick > (walk ? 200 : 350)) {
     lastTick = t;
     ground.update(focus.x, focus.z, Math.max(height, walk ? 60 : 0));
-    tickCells(focus.x, focus.z, height); tickMarks(focus.x, focus.z); tickDetail(); tickStreet(t);
+    tickCells(focus.x, focus.z, height); tickMarks(focus.x, focus.z); tickDetail(); tickStreet(t); tickInside();
     if (photo) updateCredits();
   }
   for (const r of trains) { const u = (t / 1000 * 12 / r.len) % 1; r.m.position.copy(r.path.getPointAt(u)); r.m.lookAt(r.m.position.clone().add(r.path.getTangentAt(u))); }

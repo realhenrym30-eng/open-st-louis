@@ -1,10 +1,16 @@
 {
-  "claim": "Plan traced from the June 2022 aerial; older parts have 2017 lidar heights. The 280,000 sq ft addition and renovation finished in 2018, after the lidar flight.",
+  "claim": "Plan from the 2022 USGS aerial and the OpenStreetMap outline; older parts have 2017 lidar heights. The west wing opened in 2018, after the lidar flight. The place of the main stairs, the library (up the stairs, on the left) and the cafeteria (north-east) comes from someone who knows the school. You can walk in.",
   "url": "https://schooldesigns.com/Projects/ladue-horton-watkins-high-school-addition-and-renovation",
   "locator": "needs checking: find the exact passage for each size and date in the claim",
   "credit": "schooldesigns.com",
-  "drawn_by_hand": "Height of the 2018 wing (judged from its shadow), and all wall materials, windows, columns and colours. These need photos.",
+  "drawn_by_hand": "Heights of the 2018 wing, the stand and the light masts, the front of the stadium building, and which room is where apart from the stairs, library and cafeteria: no floor plan is public. Materials, colours and furniture follow photos, looked at only. The seal, ram and lettering are our own simple versions.",
   "date_checked": null,
   "used_in": "viewer/landmarks/index.js",
-  "status": "needs checking"
+  "status": "needs checking",
+  "also_used": [
+    "USGS NAIP aerial 2022 (public domain): plan, track, turf markings, stand, jump pits, light masts (from their shadows)",
+    "2017 USGS lidar: heights of the older parts and of the stadium building",
+    "OpenStreetMap ways w149430312 and w1172780129: outlines"
+  ],
+  "photos_looked_at": "18 photos and one massing picture supplied by the owner; looked at for materials, colours and furniture only, never measured or copied"
 }
