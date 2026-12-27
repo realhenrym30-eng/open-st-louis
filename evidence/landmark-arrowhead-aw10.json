@@ -1,0 +1,13 @@
+{
+  "claim": "1318 Arrowhead Drive. Place, length and roof height: 2017 USGS lidar and public aerial pictures. Walls, windows, doors, carport and colours of the front drawn by eye from Street View (March 2025 and October 2026).",
+  "url": "https://www.openstreetmap.org/way/235328756",
+  "locator": "street way 235328756; roofs from the 2017 USGS point cloud, cells 7735_-14120 and 7736_-14120",
+  "credit": "OpenStreetMap contributors; USGS 3DEP; USDA NAIP",
+  "drawn_by_hand": "Sizes of windows and doors, planting, and the back and end walls, which the street does not show.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/arrowhead.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View (March 2025 and October 2026), looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

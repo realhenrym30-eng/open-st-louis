@@ -86,6 +86,8 @@ function rubble(g, h, W, H, px, tones = ROSE, rows = 14) {
     for (const q of L) { const w = q * z, t = tones[Math.floor(rnd() * tones.length)], k = .9 + rnd() * .2, up = 135 + rnd() * 60; for (const o of [0, -W]) { if (x + o > W || x + o + w < 0) continue; fill(g, tone(...t, k), x + o, i * ph, w - j, ph - j); fill(h, grey(up), x + o, i * ph, w - j, ph - j); for (let n = 0; n < 12; n++) { const a = x + o + rnd() * (w - j) * .8, b = (i + rnd() * .75) * ph, c = 95 + rnd() * 140; h.globalAlpha = .45; fill(h, grey(c), a, b, w * .2, ph * .2); h.globalAlpha = 1; } } x += w; } }
   speckle(g, 0, 0, W, H, 16000, 50, 225, .13, 3);
 }
+// Asphalt shingles in any colour, and painted or paler brick.
+const shingles = (a, b, c) => [3, (g, h, s, W, H) => { const r = H / 16, w = W / 10; fill(g, tone(a, b, c, .6), 0, 0, W, H); for (let j = 0; j < 16; j++) for (let i = -1; i < 10; i++) { const x = (i + (j % 2) / 2) * w, k = .84 + rnd() * .26; fill(g, tone(a, b, c, k), x, j * r, w - 1.5, r - 2.5); fill(h, grey(110 + rnd() * 60), x, j * r, w - 1.5, r - 2.5); } speckle(g, 0, 0, W, H, 16000, 60, 220, .16, 3); }];
 const PLAIN = {
   gunite: [5, (g, h, s, W, H) => shotcrete(g, h, W, H, '#a98a66', ['190,160,120', '150,112,78', '122,96,72', '176,128,84']), { relief: 2.4 }],
   gunitered: [5, (g, h, s, W, H) => shotcrete(g, h, W, H, '#8a6146', ['140,88,58', '112,78,58', '160,116,82', '84,60,46']), { relief: 2.4 }],
@@ -175,6 +177,16 @@ const PLAIN = {
   tanrock: [5, (g, h, s, W, H) => boulderSkin(g, h, W, H, '#a5937a', ['122,106,86', '200,184,156', '142,124,100', '86,76,64']), { relief: 2.4 }],
   greyrock: [5, (g, h, s, W, H) => boulderSkin(g, h, W, H, '#8d857a', ['104,96,88', '176,168,156', '120,112,102', '70,66,62']), { relief: 2.4 }],
   slate: [3, (g, h, s, W, H) => { const r = H / 14, c = W / 12; for (let j = 0; j < 14; j++) for (let i = -1; i < 12; i++) { const x = (i + (j % 2) / 2) * c, k = .78 + rnd() * .3; fill(g, tone(104, 108, 114, k), x, j * r, c - 2, r - 2); fill(h, grey(110 + rnd() * 60), x, j * r, c - 2, r - 2); } }],
+  slatered: shingles(112, 74, 66),
+  slatesand: shingles(150, 132, 108),
+  slatepale: shingles(152, 152, 146),
+  slatedark: shingles(70, 72, 75),
+  slateoak: shingles(128, 116, 100),
+  slaterust: shingles(134, 98, 74),
+  slateblue: shingles(86, 96, 106),
+  bricksoft: [2.56, (g, h, s, W, H, px) => bricks(g, h, s, 0, 0, W, H, px, [172, 118, 96], .12)],
+  brickash: [2.56, (g, h, s, W, H, px) => bricks(g, h, s, 0, 0, W, H, px, [150, 148, 144], .08)],
+  brickdust: [2.56, (g, h, s, W, H, px) => bricks(g, h, s, 0, 0, W, H, px, [172, 152, 140], .12)],
   roofing: [6, (g, h, s, W, H) => { fill(g, '#b9b6ae', 0, 0, W, H); speckle(g, 0, 0, W, H, 9000, 120, 235, .25, 2); }],
   seats: [1.7, (g, h, s, W, H) => { fill(g, '#8f8d88', 0, 0, W, H); for (let j = 0; j < 2; j++) { fill(g, '#7d3a42', 0, (j * .5 + .1) * H, W, H * .28); fill(h, grey(230), 0, (j * .5 + .1) * H, W, H * .28); } for (let i = 0; i < 3; i++) fill(g, '#55282d', i * W / 3, 0, 6, H); }],
 };
