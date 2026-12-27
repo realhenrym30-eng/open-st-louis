@@ -1,5 +1,5 @@
 // Anheuser-Busch Brew House (1892). Axes: u east, v north. Outline and roof levels are measured; the walls are drawn after a 360 degree picture from the courtyard on the north-east.
-import { Kit, face, sign, poster, rect, D } from './parts.js';
+import { Kit, P, face, sign, poster, rect, D } from './parts.js';
 const RB = 'redbrick', G = 'paint_b59a94', DG = 'paint_9a807b', TR = 'paint_8f4a3a', LS = 'limestone', BF = 'paint_c9ad77', GR = 'paint_3f6b4c', RF = 'paint_7d2f2a';
 
 // Battlements along the top of a rectangle: a corbelled band, merlons and higher corners.
@@ -40,7 +40,7 @@ export function brewHouse() {
     });
     const q = dir * D; poster(k, u + Math.cos(q) * .2, v + Math.sin(q) * .2, 38.6, 3.9, 3.9, dir, clock, .5);
   }
-  crown(k, a, b, c, d, 43.6, { step: 1.5, h: 1.2, corner: 2 }); k.bar('white', [7.2, 19.8, 43.6], [7.2, 19.8, 51], .07); k.quad('red', [7.3, 19.8, 49], [9.6, 19.8, 49], [9.6, 19.8, 50.6], [7.3, 19.8, 50.6]); k.quad('red', [9.6, 19.8, 49], [7.3, 19.8, 49], [7.3, 19.8, 50.6], [9.6, 19.8, 50.6]);
+  crown(k, a, b, c, d, 43.6, { step: 1.5, h: 1.2, corner: 2 }); k.bar('white', [7.2, 19.8, 43.6], [7.2, 19.8, 51], .07); k.quad('red', P(7.3, 19.8, 49), P(9.6, 19.8, 49), P(9.6, 19.8, 50.6), P(7.3, 19.8, 50.6)); k.quad('red', P(9.6, 19.8, 49), P(7.3, 19.8, 49), P(7.3, 19.8, 50.6), P(9.6, 19.8, 50.6));
   for (let y = .8; y < 8.4; y += .8) { const w = 10.8 - 1.1 * y / 8.6 + .05; k.box('paint_7d656a', 7.2, 19.8, y, y + .07, w, w); }
   // North side of the tower: the slit in the granite and two buff half circles in the brick.
   face(k, 7.2, d, 0, 90, s => { s.box('black', 0, -.72, 3, 6.4, .45, .5); s.box(G, 0, -.7, 6.4, 6.9, 1.5, .5); for (const x of [-1.6, 1.6]) { s.window(x, -.03, 9.9, 1.2, 2.6, -90, { arch: true, glass: RB, frame: BF, t: .62, mull: 1, bars: 1 }); s.box(RB, x, -.1, 9.7, 11.7, 2.9, .3); } });
