@@ -135,6 +135,27 @@ def nameless(t, a, h, m, big, dist, use):
     return ("walkup" if CITY(x) else "garden") if h > 7.4 else "metalshed" if c < 4 else "lowoffice"
 
 
+# Downtown and Downtown West: more types for its ordinary blocks, the tall ones too (viewer/landmarks/downtown-types.js). A guess from size, height and chance; needs checking.
+DOWN = (-2500, 650, -900, 1950)
+PLAIN = ("storefront", "lowoffice", "walkup", "brickworks", "metalshed", "loft", "works", "office", "flats", "hall", "strip", "smallshop", "garden", "bigbox")
+
+
+def downtown(q, t, a, h, m):
+    if not (DOWN[0] < m[0] < DOWN[1] and DOWN[2] < m[1] < DOWN[3]) or q and q not in PLAIN: return q
+    b, n = t.get("building", "yes"), (t.get("name") or "").lower()
+    if not q and (a < 110 or not 4 < h < 70 or b in ("roof", "carport", "greenhouse", "bridge", "silo", "storage_tank", "tower", "stadium", "ruins", "construction", "public", "government", "train_station", "transportation")): return q
+    if not q and (b == "parking" or "garage" in n): return "parking" if h > 7 else q
+    c = chance(m[0], m[1], 24); live = b in ("apartments", "residential", "dormitory") or "loft" in n or "apartment" in n
+    pick = lambda *z: z[c % len(z)]
+    if b == "hotel" or "hotel" in n: return pick("oldhotel", "oldhotel", "deco")
+    if live: return q if q and h < 7.5 else pick("newflats", "romanesque", "newflats", "oldhotel") if h < 15 else pick("romanesque", "glazedblock", "daylight", "romanesque", "oldhotel", "coldstore", "romanesque", "deco") if h < 50 else pick("deco", "concreteblock", "oldhotel")
+    if h < 5: return q
+    if h < 7.6: return pick(q or "showroom", "showroom", "ribbon", q or "smallshop") if a < 260 else pick("showroom", "ribbon", q or "showroom", "daylight", "oldbank" if a < 700 else "showroom", q or "ribbon")
+    if h < 13: return pick("ironfront", q or "storefront", "storefront", "showroom", "ribbon", "glazedblock") if a < 420 else pick("romanesque", "daylight", "showroom", "ribbon", "coldstore", "glazedblock", "oldtheatre" if 500 < a < 1800 else "daylight", "newflats", "glassbox", "ironfront" if a < 900 else "romanesque", q or "brickworks", "deco")
+    if h < 34: return pick("romanesque", "glazedblock", "daylight", "ironfront" if a < 700 and h < 22 else "romanesque", "deco", "concreteblock", "coldstore", "ribbon", "newflats" if h < 25 else "glazedblock", "glassbox", "romanesque", "oldhotel")
+    return pick("glazedblock", "deco", "concreteblock", "oldhotel", "glassbox", "ribbon", "romanesque")
+
+
 def main():
     B, S, L, Q = {}, {}, {}, {}
     marks = set(re.findall(r"'([wr]\d+(?:\.\d+)?)'", "\n".join(" ".join(re.findall(r"keys: \[[^\]]*\]", f.read_text(encoding="utf8"))) for f in (ROOT / "viewer/landmarks").glob("*.js"))))
@@ -231,11 +252,14 @@ def main():
         elif q[0] not in ("church", "school") and (h > 13 or area(p) > (12000 if q[0] == "market" else 4500)) or q[0] == "church" and area(p) > 3500 or q[0] == "school" and h > 26: continue
         out[k] = [*q, *front(p)]
     fresh = Counter()      # all the rest
+    for k, v in out.items():
+        if v[0] in PLAIN and k in B: v[0] = downtown(v[0], B[k][0], area(B[k][1]), L.get(k) or 0, mid(B[k][1]))
     for k, (t, p) in [*found.items(), *B.items()]:
         if k in out or k in marks or k in drop or len(p) < 3: continue
         a, m, h = area(p), mid(p), L.get(k) or 0; lot = Q.get(k)
         if not lot or a < 9: continue
         v = front(p); near, big = gap; q = nameless(t, a, h, m, big, near, use(m))
+        z = q; q = downtown(q, t, a, h, m); fresh["downtown"] += q != z
         if not q or a > 1800 and lot.get("t") == "levels" and len(lot.get("layers") or []) > 2: continue      # a big building in several steps keeps its measured shape
         if q == "house":
             z = hood(*m); c = chance(m[0], m[1], 12); street = chance(math.floor(m[0] / 260), math.floor(m[1] / 260), 60); w = (OLD[street % 4] if CITY(m[0]) else SUBURB[street % 5])
