@@ -204,6 +204,7 @@ function light(m) {
   if (/glass$/.test(m.name)) { m.emissive.set(now.night ? 0xffb463 : 0); m.emissiveIntensity = now.night > 1 ? .55 : .3; }
 }
 export function setSurfaces(tex, n) { night.value = [0, .75, 1][+n]; now.tex = tex; now.night = n; for (const m of Object.values(mats)) light(m); for (const q of signs) q.m.emissiveIntensity = q.k * [.25, 1.3, 2.6][+n]; }
+export function dropSign(m) { const i = signs.findIndex(s => s.m === m); if (i >= 0) signs.splice(i, 1); m.map?.dispose(); m.dispose(); }
 export function addSign(m, k) { signs.push({ m, k }); m.emissiveIntensity = k * [.25, 1.3, 2.6][+now.night]; }
 export function adopt(m) { mats['_' + m.name] = m; light(m); return m; }
 export function surface(name) {

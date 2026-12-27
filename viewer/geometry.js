@@ -628,7 +628,7 @@ function scatterWoods(woods, box, out) {
 // lidar: optional { dataset, buildings: { key: record } } from data/derived/lidar/<cell>.json
 // landmarks: hand-built models (landmarks/index.js) whose mapped buildings are left out here
 // Works a few milliseconds at a time and lets a picture be drawn in between, so driving into a new part of town doesn't stop the game.
-const breath = () => { let t = performance.now(); return async (most = 5) => { if (performance.now() - t < most) return; await new Promise(r => setTimeout(r, 0)); await new Promise(r => document.hidden ? r() : requestAnimationFrame(r)); t = performance.now(); }; };
+export const breath = () => { let t = performance.now(); return async (most = 5) => { if (performance.now() - t < most) return; await new Promise(r => setTimeout(r, 0)); await new Promise(r => document.hidden ? r() : requestAnimationFrame(r)); t = performance.now(); }; };
 export async function buildCell(parsed, box, lidar = null, landmarks = []) {
   const rest = breath();
   const { roads, woods, lines } = parsed, keys = new Set(landmarks.flatMap(l => l.keys || [])), gone = parsed.feats.filter(f => keys.has(f.key));
@@ -646,7 +646,7 @@ export async function buildCell(parsed, box, lidar = null, landmarks = []) {
   const flown = lidar?.flown ? `, flown ${lidar.flown[0] === lidar.flown[1] ? lidar.flown[0] : lidar.flown.join(' to ')}` : '';
   const recs = new Map(), solid = [];
   for (const f of feats) { const o = lidar?.overrides?.[f.key], r = lidar?.buildings[f.key]; if (o) recs.set(f, { ...o, t: 'levels' }); else if (r) recs.set(f, { ...r, src: `measured by USGS 3DEP lidar (${lidar.dataset}${flown})${r.mast_left_out_m ? `; a mast up to ${r.mast_left_out_m} m is left out` : ''}` }); }
-  const replaced = new Set();
+  const replaced = new Set(), autos = [];   // autos: places that get a default model (landmarks/defaults.js)
   for (const f of feats) if (!f.part) for (const p of parts) {
     if (inside(centroid(p.outer), f.outer) || p.outer.filter(q => inside(q, f.outer)).length > .7 * p.outer.length) {
       if (recs.has(f) && recs.get(f).t !== 'absent') { replaced.add(p); continue; }   // lidar already has the whole shape
@@ -675,6 +675,7 @@ export async function buildCell(parsed, box, lidar = null, landmarks = []) {
       shape: d.shape, shapeSrc: d.shapeSrc, style: d.style, styleSrc: d.styleSrc, roofSrc: d.roofSrc, quality: d.quality,
       address: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ') });
     let [stand, low] = standing(ring); if (rec?.low) stand = low; if (t.building !== 'roof' && !(parseFloat(t.min_height) > 2)) solid.push(Object.assign(f.outer.slice(), { top: d.wallTop + d.roofH, eaves: d.open ? 0 : rec?.layers?.length ? Math.min(...rec.layers.map(q => q.top)) : rec?.eave ?? d.wallTop, stand, open: d.open, yards: f.holes })); M.liftOf = d.minH > 0.5 && !rec ? () => stand : p => p[1] <= 0.02 ? low - 0.4 : stand;
+    const auto = lidar?.defaults?.[f.key]; if (auto) { contact(M, ring, id); autos.push({ q: auto, ring: f.outer, h: d.wallTop + d.roofH, eave: rec?.eave, stand, low, id }); meta[id].styleSrc = 'one default look for this kind of place; illustrative'; continue; }
     try { building(M, f, ring, holes, d, id, rec); } catch (err) { console.warn('skipped building', f.id, err); }
   }
   M.liftOf = onGround; await rest(0);
@@ -689,5 +690,5 @@ export async function buildCell(parsed, box, lidar = null, landmarks = []) {
   for (const [x, y, h] of lidar?.trees || []) if (!taken.has(Math.floor(x / 6) + '_' + Math.floor(y / 6)) && !covered([x, y]) && !landmarks.some(l => l.clear < 50 && near([x, y], l))) treePts.push([x, y, Math.min(2.6, h / 7.6)]);
   scatterWoods(woods, box, treePts);
   // Nothing grows or stands in a lane.
-  await rest(0); return { geometries: await M.geometries(rest), meta, trees: treePts.filter(([x, y]) => !onRoad(x, y, .5) && !blocked(x, y, 1)), streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, rails, walks, onRoad, walls: solid, lawn: sky && (lawnAt => (x, y) => lawnAt(x, y) && !onRoad(x, y, .3) && !onPath(x, y) && !blocked(x, y, .5) && !covered([x, y]))(sky.lawn()) };
+  await rest(0); return { geometries: await M.geometries(rest), meta, autos, trees: treePts.filter(([x, y]) => !onRoad(x, y, .5) && !blocked(x, y, 1)), streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, rails, walks, onRoad, walls: solid, lawn: sky && (lawnAt => (x, y) => lawnAt(x, y) && !onRoad(x, y, .3) && !onPath(x, y) && !blocked(x, y, .5) && !covered([x, y]))(sky.lawn()) };
 }

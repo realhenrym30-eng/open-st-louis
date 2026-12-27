@@ -1,7 +1,7 @@
 import * as T from 'three';
 import { MapControls } from 'three/addons/controls/MapControls.js';
 import { makeMaterials, dusk, quality, drape, withDrape, DRAPE_GLSL, setEnvironment } from './textures.js';
-import { parse, buildCell, LAT0, LON0, KX, KY, toX, toY } from './geometry.js';
+import { parse, buildCell, breath, LAT0, LON0, KX, KY, toX, toY } from './geometry.js';
 import { CellSource, cellOf, cellBox } from './data.js';
 import { treeGeometry, treeMaterial } from './trees.js';
 import { groundMaterial, waterMaterial, groundShapes, setNear, clock, skyLook } from './ground.js';
@@ -9,7 +9,8 @@ import { terrain, liftAt, hereAt, standing, setLift, footing, level } from './te
 import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGround, farBuildings, farView } from './city.js';
 import { Walker } from './walk.js';
 import { LANDMARKS } from './landmarks/index.js';
-import { setSurfaces, baking } from './surfaces.js';
+import { defaultModels } from './landmarks/defaults.js';
+import { dropSign, setSurfaces, baking } from './surfaces.js';
 import { Traffic, stallLines, trafficLight } from './traffic.js';
 import { Crash, Driver, solidsOf } from './drive.js';
 import { Horizon } from './horizon.js';
@@ -147,6 +148,7 @@ const cityOk = await loadCity().then(() => true, e => { console.warn('no offline
 const pilotOn = () => cityOk;
 for (const l of LANDMARKS) for (const p of l.pads || []) level(p.ring, p.y, p.reach);   // sunken fields
 const [overrides, round, passages, prints] = cityOk ? await Promise.all([get('overrides.json', {}), get('derived/landmarks.json', {}).then(j => j.round || {}), get('derived/passages.json', {}), get('derived/landmark-footprints.json', {})]) : [{}, {}, {}, {}];
+const defaults = cityOk ? await get('derived/defaults.json', {}) : {};   // which buildings are churches, petrol stations and so on (scripts/defaults.py)
 const twice = new Set(cityOk ? await get('derived/overlaps.json', []) : []);   // shapes that stand inside another building (scripts/overlaps.py)
 const slab = new T.Group(); scene.add(slab);
 const slabTop = groundMaterial(), waterMat = waterMaterial();
@@ -159,7 +161,7 @@ function liftAll() {
   for (const l of LANDMARKS) if (l.group) liftMark(l);
 }
 function liftCell(g) { for (const m of g.children) liftOne(m); }
-function liftOne(m) { if (m.isInstancedMesh) { const l = m.userData.lift || [], up = m.userData.up || 0, want = terrain.on ? 1 : 0; if (up !== want) { const a = m.instanceMatrix.array; for (let i = 0; i < l.length; i++) a[i * 16 + 13] += l[i] * (want - up); m.instanceMatrix.needsUpdate = true; m.userData.up = want; m.computeBoundingSphere(); } } else setLift(m.geometry, terrain.on); }
+function liftOne(m) { if (m.userData.rise !== undefined) { m.userData.y0 ??= m.position.y; m.position.y = m.userData.y0 + (terrain.on ? m.userData.rise : 0); return; } if (m.isInstancedMesh) { const l = m.userData.lift || [], up = m.userData.up || 0, want = terrain.on ? 1 : 0; if (up !== want) { const a = m.instanceMatrix.array; for (let i = 0; i < l.length; i++) a[i * 16 + 13] += l[i] * (want - up); m.instanceMatrix.needsUpdate = true; m.userData.up = want; m.computeBoundingSphere(); } } else setLift(m.geometry, terrain.on); }
 function liftMark(l) {
   if (l.ground) {   // parks and seating bowls: every piece rises on its own
     const c = Math.cos(l.deg * Math.PI / 180), s = Math.sin(l.deg * Math.PI / 180), up = (u, v) => liftAt(l.at[0] + u * c - v * s, l.at[1] + u * s + v * c);
@@ -225,6 +227,7 @@ function tickDetail() {
   const trim = o => { if (!o.isMesh || o.isInstancedMesh || !o.geometry.attributes.position) return; let far = o.userData.far; if (far === undefined) { const r = sizeOf(o.geometry).radius; far = o.userData.far = r < 8 ? Math.max(160, r * 420) : 0; } if (!far) return; const s = sizeOf(o.geometry); spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius * o.matrixWorld.getMaxScaleOnAxis() < far; };
   for (const g of marks.children) if (g.visible) g.traverse(trim); if (transit?.group.visible) transit.group.traverse(trim);
   for (const g of world.children) for (const o of g.children) if (o.name === 'prop') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < o.userData.reach; } }
+  for (const g of world.children) for (const o of g.children) if (o.userData.auto) o.traverse(trim);
   for (const g of world.children) for (const o of g.children) if (o.name === 'stall-lines') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < 260; } }
   for (const g of world.children) for (const o of g.children) if (o.userData.trees) { const s = o.boundingSphere; spot.copy(s.center).applyMatrix4(o.matrixWorld); o.geometry = spot.distanceTo(at) - s.radius < 90 ? treeGeo : treeFar; }
 }
@@ -283,12 +286,17 @@ async function loadCell(i, j) {
     const data = await source.load(i, j);
     const box = cellBox(i, j);
     let lidar = null;
-    if (allCells.has(key)) { const r = await fetch(`../data/derived/lidar/${key}.json`), x = await get(`derived/footprints/${key}.json`, null); if (x) data.elements = data.elements.concat(x.elements); const [up, ids, tr] = await Promise.all([get(`derived/roads/${key}.json`, null), city.raised, get(`derived/trees/${key}.json`, null)]); if (r.ok) lidar = { ...(await r.json()), roads: { roads: (up?.roads || []).filter(q => !LANDMARKS.some(l => l.roads?.includes(q.id))), ids, near: up?.near }, trees: tr?.trees_x_y_height || [], flown: city.d.lidar.flown, overrides, round, passages, twice }; }
+    if (allCells.has(key)) { const r = await fetch(`../data/derived/lidar/${key}.json`), x = await get(`derived/footprints/${key}.json`, null); if (x) data.elements = data.elements.concat(x.elements); const [up, ids, tr] = await Promise.all([get(`derived/roads/${key}.json`, null), city.raised, get(`derived/trees/${key}.json`, null)]); if (r.ok) lidar = { ...(await r.json()), roads: { roads: (up?.roads || []).filter(q => !LANDMARKS.some(l => l.roads?.includes(q.id))), ids, near: up?.near }, trees: tr?.trees_x_y_height || [], flown: city.d.lidar.flown, overrides, round, passages, twice, defaults }; }
     if (lidar && city.aerial.has(key)) lidar.sky = await cellSky(key);
     const built = await buildCell(parse(data.elements, box, cellOf, key), box, lidar, LANDMARKS); built.key = key;
     const c = cells.get(key);
     if (!c || c.cancel) { cells.delete(key); return; }
     const group = makeGroup(built);
+    if (built.autos.length) {
+      const [x, y] = built.autos[0].q.slice(2), { meshes, signs } = await defaultModels(built.autos, x, y, breath()); if (c.cancel) { cells.delete(key); return; }
+      const which = p => { let b = null; for (const a of built.autos) { const d = Math.hypot(p.x - a.q[2], -p.z - a.q[3]) - Math.sqrt(a.ring.length) * .01; if (!b || d < b[0]) b = [d, a.id]; } return built.meta[b[1]]; };
+      for (const m of [...meshes, ...signs]) { m.position.x += x; m.position.z -= y; m.userData.auto = which; group.add(m); } group.userData.pickables.push(...meshes);
+    }
     if (pilotOn()) { group.add(cellGround(key, slabTop)); if (city.lots.has(key)) { const lots = await get(`city/lots/${key}.json`, null); if (lots) group.add(...groundShapes({ parking: lots }, { lot: mats.lot })); if (c.cancel) { cells.delete(key); return; } } mark(key, 1, 255); }
     liftCell(group); world.add(group);
     traffic.add(key, built.lanes); cells.set(key, { state: 'ready', solid: solidsOf(group.userData.street), signals: group.userData.signals, walls: built.walls, streets: built.streets, lawn: built.lawn, group, snapshot: data.snapshot, from: data.from });
@@ -307,7 +315,7 @@ function dropCell(key) {
   const c = cells.get(key);
   if (c.state === 'loading') { c.cancel = true; return; }
   if (pilotOn()) { mark(key, 1, 0); aerialOff(key); }
-  if (c.group) { world.remove(c.group); c.group.traverse(o => { if (o.geometry && o.geometry !== treeGeo && o.geometry !== treeFar && o.name !== 'prop') o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
+  if (c.group) { world.remove(c.group); for (const o of c.group.children) if (o.userData.rise !== undefined) o.traverse(q => { if (q.isMesh) dropSign(q.material); }); c.group.traverse(o => { if (o.geometry && o.geometry !== treeGeo && o.geometry !== treeFar && o.name !== 'prop') o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
   cells.delete(key);
 }
 
@@ -411,6 +419,7 @@ function pickAt(nx, ny) {
   const hit = ray.intersectObjects(targets, false)[0], mark = ray.intersectObjects(marks.children.filter(g => g.visible), true)[0];
   if (mark && (!hit || mark.distance <= hit.distance)) { let o = mark.object; while (o && !o.userData.landmark) o = o.parent; return showLandmark(o.userData.landmark); }
   if (!hit) return;
+  if (hit.object.userData.auto) return showInfo(hit.object.userData.auto(hit.point));
   const bid = hit.object.geometry.attributes.bid.getX(hit.face.a);
   const m = hit.object.userData.meta[bid];
   if (m) showInfo(m);
