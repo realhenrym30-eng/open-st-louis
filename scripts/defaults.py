@@ -1,7 +1,7 @@
 """Which mapped buildings get a default model (viewer/landmarks/defaults.js): the most common kinds of places, found by name and tags.
 
 Writes data/derived/defaults.json: { key: [kind, brand, x, y, deg] }, x/y the middle in map metres, deg the direction of the wall that looks at
-the nearest street. Hand-built landmarks are left out, so are towers and names that only sound like one (a bank's garage, "Shell Building").
+the nearest street; "row" entries end with a list of single houses. Hand-built landmarks are left out, so are towers and names that only sound like one (a bank's garage, "Shell Building").
 Run again after the map or viewer/landmarks/ changes."""
 import json, math, re
 from collections import Counter
@@ -32,6 +32,11 @@ MORE = [("library", "", "", r"\blibrary\b", "museum|marketplace|annex"), ("polic
 BIG = dict(flats=9000, loft=9000, hotel=9000, medical=16000, parking=16000, office=12000, works=30000, storage=12000, library=6000, dealer=9000)      # may be taller than a shop; largest outline in m2
 
 
+# The brick house of the neighbourhoods around Tower Grove Park (Shaw, Tower Grove South and East, Southwest Garden): plain houses inside this box of map metres.
+GROVE = (-7000, -3400, -3900, -900)
+HOUSE = ("yes", "house", "detached", "residential", "semidetached_house", "terrace")
+
+
 def kind(t):
     n = (t.get("name") or "").lower().replace("\u2019", "'")
     if t["building"] == "roof": return None
@@ -46,8 +51,42 @@ def kind(t):
         if (t["building"] in b.split() or t.get("shop") in s.split() or n and re.search(r, n)) and not (n and re.search(no, n)): return k, ""
 
 
+def row(p, deg, rec):
+    """Houses standing a metre apart come out of the lidar as one long shape. Cuts such a row into single houses about 9.4 m wide, at the lowest places
+    of the measured roofs where those are known. Returns [x, y, width, depth, height, eave] for each; the cuts are an estimate, not a survey."""
+    c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); R = [(x * c + y * s, y * c - x * s) for x, y in p]; u0, u1 = min(q[0] for q in R), max(q[0] for q in R); n = max(1, round((u1 - u0) / 9.4)); g = (u1 - u0) / n
+    def cut(u):      # where the line at u runs inside the outline
+        v = sorted(a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]) for a, b in zip(R, R[1:] + R[:1]) if (a[0] > u) != (b[0] > u)); return list(zip(v[::2], v[1::2]))
+    dm = rec.get("dm") if rec.get("t") == "surface" else None
+    if dm:
+        ca, sa = math.cos(rec["a"]), math.sin(rec["a"])
+        def top(u, v):
+            x, y = u * c - v * s, u * s + v * c; i, j = round((x * ca + y * sa - rec["u0"]) / rec["s"]), round((y * ca - x * sa - rec["v0"]) / rec["s"]); return dm[j * rec["nx"] + i] / 10 if 0 <= i < rec["nx"] and 0 <= j < rec["ny"] else 0
+    B = [u0 + i * g for i in range(n + 1)]
+    if dm:
+        for i in range(1, n):
+            best = None
+            for k in range(-4, 5):
+                u = B[i] + k * .5; a = [top(u, v0 + m) for v0, v1 in cut(u)[:1] for m in range(2, int(min(v1 - v0, 16)), 2)]
+                if a and (best is None or sum(a) / len(a) + abs(k) * .05 < best[0]): best = (sum(a) / len(a) + abs(k) * .05, u)
+            if best: B[i] = best[1]
+    out = []
+    for a, b in zip(B, B[1:]):
+        w = min(b - a - .9, 11.6); m = (a + b) / 2; T = [q[0] for q in (cut(m - w * .3), cut(m), cut(m + w * .3)) if q]
+        if w < 4 or not T: continue
+        v0 = sorted(q[0] for q in T)[len(T) // 2]; v1 = sorted(q[1] for q in T)[len(T) // 2]; d = min(v1 - v0 - .3, 19)
+        if d < 6: continue
+        h, eave = rec.get("h") or 0, None
+        if dm:
+            z = sorted(top(m + i * w / 5, v0 + 1 + j * (d - 2) / 6) for i in (-2, -1, 0, 1, 2) for j in range(7)); h, low = z[int(len(z) * .88)], z[int(len(z) * .3)]
+            if h - low > 1.7: eave = round(max(low, h - 4.5), 1)
+        if h < 4.4: continue
+        v = v0 + d / 2 + .15; out.append([round(m * c - v * s, 1), round(m * s + v * c, 1), round(w, 1), round(d, 1), round(min(h, 13), 1), eave])
+    return out
+
+
 def main():
-    B, S, L = {}, {}, {}
+    B, S, L, Q = {}, {}, {}, {}
     marks = set(re.findall(r"'([wr]\d+(?:\.\d+)?)'", "\n".join(" ".join(re.findall(r"keys: \[[^\]]*\]", f.read_text(encoding="utf8"))) for f in (ROOT / "viewer/landmarks").glob("*.js"))))
     drop = set(json.loads((ROOT / "data/derived/overlaps.json").read_text()))
     for f in (ROOT / "data/tiles").glob("7*_*.json"):
@@ -56,21 +95,30 @@ def main():
             t = e.get("tags") or {}; p = [((q[1] + 90.191) * KX, (q[0] - 38.627) * KY) if isinstance(q, list) else ((q["lon"] + 90.191) * KX, (q["lat"] - 38.627) * KY) for q in e["geometry"]]
             if t.get("building") and t["building"] != "no" and len(p) > 3: B[f"w{e['id']}"] = (t, p[:-1])
             elif t.get("highway") in ("primary", "secondary", "tertiary", "residential", "unclassified", "trunk", "living_street"):
-                w = {"residential": 6, "unclassified": 4}.get(t["highway"], 0)      # a main street counts as nearer than a side street
+                big = t["highway"] in ("primary", "secondary", "trunk"); w = {"residential": 6, "unclassified": 4}.get(t["highway"], 0)      # a main street counts as nearer than a side street
                 for a, b in zip(p, p[1:]):
-                    for g in {(math.floor(x / 120), math.floor(y / 120)) for x, y in (a, b, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))}: S.setdefault(g, []).append((a, b, w))
+                    for g in {(math.floor(x / 120), math.floor(y / 120)) for x, y in (a, b, ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2))}: S.setdefault(g, []).append((a, b, w, big))
     for f in (ROOT / "data/derived/lidar").glob("7*_*.json"):
-        for k, b in json.loads(f.read_text()).get("buildings", {}).items(): L[k] = b.get("h")
+        for k, b in json.loads(f.read_text()).get("buildings", {}).items():
+            L[k] = b.get("h")
+            if b.get("t") != "absent": Q[k] = b
+    found = {}      # shapes the lidar found near Tower Grove, not mapped as buildings
+    for f in (ROOT / "data/derived/footprints").glob("7*_*.json"):
+        for e in json.loads(f.read_text(encoding="utf8")).get("elements", []):
+            p = [((q[1] + 90.191) * KX, (q[0] - 38.627) * KY) if isinstance(q, list) else ((q["lon"] + 90.191) * KX, (q["lat"] - 38.627) * KY) for q in e.get("geometry") or []]
+            if len(p) > 3 and GROVE[0] < p[0][0] < GROVE[1] and GROVE[2] < p[0][1] < GROVE[3]: found[f"w{e['id']}"] = (e.get("tags") or {}, p[:-1])
     area = lambda p: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1]))) / 2; mid = lambda p: (sum(q[0] for q in p) / len(p), sum(q[1] for q in p) / len(p))
+
+    gap = [0, 0]      # how far the street is, and whether it is a big one
 
     def front(p):
         best = (1e9, 0); cells = {(math.floor(x / 120) + i, math.floor(y / 120) + j) for x, y in p for i in (-1, 0, 1) for j in (-1, 0, 1)}
         segs = [s for c in cells for s in S.get(c, [])]
         for v in p:
-            for a, b, w in segs:
+            for a, b, w, big in segs:
                 dx, dy = b[0] - a[0], b[1] - a[1]; m = min(1, max(0, ((v[0] - a[0]) * dx + (v[1] - a[1]) * dy) / (dx * dx + dy * dy or 1))); q = (a[0] + dx * m, a[1] + dy * m); d = math.dist(v, q) + w
-                if d < best[0]: best = (d, math.degrees(math.atan2(q[1] - v[1], q[0] - v[0])) + 90)
-        w = best[1]; top = None
+                if d < best[0]: gap[1] = big; best = (d, math.degrees(math.atan2(q[1] - v[1], q[0] - v[0])) + 90)
+        gap[0] = best[0]; w = best[1]; top = None
         for a, b in zip(p, p[1:] + p[:1]):
             n, d = math.dist(a, b), math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
             for dd in (d, d + 90, d + 180, d + 270):
@@ -78,11 +126,44 @@ def main():
         deg = (top[1] if top else 0) % 360; c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); U = [q[0] * c + q[1] * s for q in p]; V = [q[1] * c - q[0] * s for q in p]; u, v = (min(U) + max(U)) / 2, (min(V) + max(V)) / 2
         return [round(u * c - v * s, 1), round(u * s + v * c, 1), round(deg, 1)]
     out = {}
+
+    def long(p):      # the same for a long row: the side whose whole length lies nearest a street
+        z = [0, 0]
+        for a, b in zip(p, p[1:] + p[:1]): n, d = math.dist(a, b), 4 * math.atan2(b[1] - a[1], b[0] - a[0]); z[0] += n * math.cos(d); z[1] += n * math.sin(d)
+        best = None
+        for q in range(4):
+            deg = (math.degrees(math.atan2(z[1], z[0])) / 4 + q * 90) % 360; c, s = math.cos(math.radians(deg)), math.sin(math.radians(deg)); U = [x * c + y * s for x, y in p]; V = [y * c - x * s for x, y in p]; w, d = max(U) - min(U), max(V) - min(V); near = []
+            for g in (.2, .5, .8):
+                u, v = min(U) + w * g, min(V); x, y = u * c - v * s, u * s + v * c; m = (999, 0)
+                for i in (-1, 0, 1):
+                    for j in (-1, 0, 1):
+                        for a, b, _, big in S.get((math.floor(x / 120) + i, math.floor(y / 120) + j), []):
+                            dx, dy = b[0] - a[0], b[1] - a[1]; e = min(1, max(0, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy or 1))); X, Y = a[0] + dx * e, a[1] + dy * e; l = math.dist((x, y), (X, Y))
+                            if l < m[0] and (X - x) * s - (Y - y) * c > .7 * l: m = (l, big)
+                near.append(m)
+            near.sort(); score = near[1][0] + (0 if w >= d * .8 else 25)
+            if best is None or score < best[0]: best = (score, near[1], [round((min(U) + max(U)) / 2 * c - (min(V) + max(V)) / 2 * s, 1), round((min(U) + max(U)) / 2 * s + (min(V) + max(V)) / 2 * c, 1), round(deg, 1)])
+        gap[0], gap[1] = best[1]; return best[2]
+
+    why = Counter()
+
+    def house(k, p, h):
+        v = long(p) if area(p) > 280 else front(p); c, s = math.cos(math.radians(v[2])), math.sin(math.radians(v[2])); U = [x * c + y * s for x, y in p]; V = [y * c - x * s for x, y in p]; w, d = max(U) - min(U), max(V) - min(V)
+        if gap[0] > (45 if area(p) > 280 else 34): why['far from a street'] += area(p) > 280; return      # further back stand the garages on the alley
+        if w < 13 and d < 26 and area(p) < 280: out[k] = ["grove", "", *v]
+        elif not gap[1] and area(p) / w < 30:
+            r = row(p, v[2], Q.get(k, {}))
+            if r: out[k] = ["row", "", *v, r]
+        else: why['big street' if gap[1] else 'too deep'] += 1
+    for k, (t, p) in found.items():
+        if k not in marks and k not in drop and k in Q and 62 < area(p) < 9000 and 4.9 < (L.get(k) or 0) < 13.5: house(k, p, L[k])
     for k, (t, p) in B.items():
         if k in marks or k in drop: continue
         q = kind(t)
+        h = L.get(k) or 0; m = mid(p)
+        if not q and t["building"] in HOUSE and not t.get("name") and not t.get("shop") and GROVE[0] < m[0] < GROVE[1] and GROVE[2] < m[1] < GROVE[3] and 62 < area(p) < 4500 and 4.9 < h < 13.5:
+            house(k, p, h); continue
         if not q or area(p) < 45: continue
-        h = L.get(k) or 0
         if q[0] in BIG:
             if h > 34 or area(p) < 70 or area(p) > BIG[q[0]]: continue
         elif q[0] not in ("church", "school") and (h > 13 or area(p) > (12000 if q[0] == "market" else 4500)) or q[0] == "church" and area(p) > 3500 or q[0] == "school" and h > 26: continue
@@ -105,7 +186,7 @@ def main():
         if n and n[1] not in out: out[n[1]] = ["gas", b, *front(B[n[1]][1])]
         out[k] = ["canopy", b, *front(B[k][1])]
     (ROOT / "data/derived/defaults.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf8")
-    print(len(out), "buildings", Counter(v[0] for v in out.values()).most_common()); print({k: Counter(v[1] for v in out.values() if v[0] == k).most_common() for k in ("gas", "canopy", "food", "bank", "market", "auto", "coffee", "pharmacy")})
+    print(sum(len(v[5]) for v in out.values() if v[0] == "row"), "houses in rows; left alone:", dict(why)); print(len(out), "buildings", Counter(v[0] for v in out.values()).most_common()); print({k: Counter(v[1] for v in out.values() if v[0] == k).most_common() for k in ("gas", "canopy", "food", "bank", "market", "auto", "coffee", "pharmacy")})
 
 
 if __name__ == "__main__": main()

@@ -675,7 +675,8 @@ export async function buildCell(parsed, box, lidar = null, landmarks = []) {
       shape: d.shape, shapeSrc: d.shapeSrc, style: d.style, styleSrc: d.styleSrc, roofSrc: d.roofSrc, quality: d.quality,
       address: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ') });
     let [stand, low] = standing(ring); if (rec?.low) stand = low; if (t.building !== 'roof' && !(parseFloat(t.min_height) > 2)) solid.push(Object.assign(f.outer.slice(), { top: d.wallTop + d.roofH, eaves: d.open ? 0 : rec?.layers?.length ? Math.min(...rec.layers.map(q => q.top)) : rec?.eave ?? d.wallTop, stand, open: d.open, yards: f.holes })); M.liftOf = d.minH > 0.5 && !rec ? () => stand : p => p[1] <= 0.02 ? low - 0.4 : stand;
-    const auto = lidar?.defaults?.[f.key]; if (auto) { contact(M, ring, id); autos.push({ q: auto, ring: f.outer, h: d.wallTop + d.roofH, eave: rec?.eave, stand, low, id }); meta[id].styleSrc = 'one default look for this kind of place; illustrative'; continue; }
+    const auto = lidar?.defaults?.[f.key]; if (auto?.[0] === 'row') { const a = auto[4] * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); for (const [x, y, w, e, h, eave] of auto[5]) { const box = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [x + i * w / 2 * c - j * e / 2 * s, y + i * w / 2 * s + j * e / 2 * c]), [st, lo] = standing(box); contact(M, box, id); autos.push({ q: ['grove', '', x, y, auto[4]], ring: box, h, eave, stand: st, low: lo, id }); } meta[id].styleSrc = 'a row of houses, cut into single ones where the measured roofs dip; their look is illustrative'; continue; }
+    if (auto) { contact(M, ring, id); autos.push({ q: auto, ring: f.outer, h: d.wallTop + d.roofH, eave: rec?.eave, stand, low, id }); meta[id].styleSrc = 'one default look for this kind of place; illustrative'; continue; }
     try { building(M, f, ring, holes, d, id, rec); } catch (err) { console.warn('skipped building', f.id, err); }
   }
   M.liftOf = onGround; await rest(0);
