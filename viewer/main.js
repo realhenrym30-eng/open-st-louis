@@ -20,6 +20,7 @@ import { buildProps, showSignals } from './props.js';
 import { Transit } from './transit.js';
 import { Weather, WEATHER } from './weather.js';
 import { Post } from './post.js';
+import { placeMenu } from './places.js';
 
 const $ = id => document.getElementById(id);
 const X = lon => toX(lon), Z = lat => -toY(lat);
@@ -450,9 +451,7 @@ let lastTick = 0;
 // Every place in places.json now has a hand-built model of its own. The WashU buildings share one model per part of campus, so they are listed from here.
 const more = cityOk ? (await get('derived/places.json', [])).filter(p => areaAt(p.lat, p.lon) && / WashU$/.test(p.name)) : [];
 const placeList = [...PLACES.map(([name, lat, lon, d]) => ({ name, lat, lon, d })), ...LANDMARKS.filter(l => !l.hidden).map(l => ({ name: l.name, mark: l })), ...more.map(p => ({ name: p.name, lat: p.lat, lon: p.lon, d: Math.max(110, p.size * 2.2), more: true }))];
-for (const [label, test] of [['Neighborhoods', p => !p.mark && !p.more && (!cityOk || areaAt(p.lat, p.lon))], ['Landmarks, built by hand', p => p.mark || p.more]]) {
-  const g = document.createElement('optgroup'); g.label = label; placeList.forEach((p, i) => { if (test(p)) g.append(new Option(p.name, i)); }); if (g.children.length) $('place').append(g);
-}
+const menu = placeMenu($('place'), placeList.map((p, i) => ({ i, name: p.name, x: p.mark ? p.mark.at[0] : X(p.lon), y: p.mark ? p.mark.at[1] : -Z(p.lat), height: p.mark?.height, hood: !p.mark && !p.more })).filter(p => !p.hood || !cityOk || areaAt(placeList[p.i].lat, placeList[p.i].lon)), i => goTo(i));
 function goTo(i) {
   const p = placeList[i], l = p.mark; if (walk) exitWalk();
   let x, y, d, h, dir;
@@ -460,7 +459,6 @@ function goTo(i) {
   else { x = X(p.lon); y = -Z(p.lat); d = p.d * .83; h = p.d * .56; dir = [-.924, -.382]; }
   const aim = (l ? Math.min(l.height * .45, 90) : 0) + hereAt(x, y); controls.target.set(x, aim, -y); cam.position.set(x + dir[0] * d, h + aim - (l ? Math.min(l.height * .45, 90) * .6 : 0), -y - dir[1] * d); controls.update(); lastTick = 0;
 }
-$('place').onchange = e => { goTo(+e.target.value); e.target.blur(); };
 
 // ---------- walking ----------
 let walk = false, aiming = false, eyeGround = 0, lastGroundCheck = 0;
@@ -641,7 +639,7 @@ function hideHud(on) { document.body.classList.toggle('clean', on); const b = $(
 $('hud').onclick = e => { hideHud(!document.body.classList.contains('clean')); e.currentTarget.blur(); };
 addEventListener('keydown', e => { if (e.code === 'KeyH' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) hideHud(!document.body.classList.contains('clean')); });
 window.openStl = {   // for debugging and automated checks
-  scene, cam, controls, cells, LANDMARKS, places: placeList, city, idle: () => idle && !baking() && !loading && !!city.far && LANDMARKS.every(l => l.group && !l.todo?.length || l.away > (walk ? 1500 : 5200) && l.height <= 90 || l.fp && !prints[l.fp]), goTo, setTime, renderer: R, frame,
+  scene, cam, controls, cells, LANDMARKS, places: placeList, menu, city, idle: () => idle && !baking() && !loading && !!city.far && LANDMARKS.every(l => l.group && !l.todo?.length || l.away > (walk ? 1500 : 5200) && l.height <= 90 || l.fp && !prints[l.fp]), goTo, setTime, renderer: R, frame,
   transit: () => transit, post, setWeather, weather, setLight, setTerrain, terrain, hereAt, traffic, driver, crash, ride, walker, walkTo(x, z, deg, pitch = 0) { enterWalk(x, z, deg * Math.PI / 180); walker.pitch = pitch; },
   look(tx, tz, x, y, z) { if (walk) exitWalk(); const g = hereAt(tx, -tz); controls.target.set(tx, g, tz); cam.position.set(x, g + y, z); controls.update(); },
 };

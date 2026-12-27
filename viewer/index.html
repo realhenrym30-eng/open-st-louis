@@ -22,6 +22,25 @@
   .sub { margin: 1px 0 12px; color: var(--mist); font-size: 12.5px; }
   select, button { font: inherit; color: var(--stone); background: var(--river-2); border: 1px solid var(--line); border-radius: 7px; }
   select { width: 100%; padding: 7px 9px; margin-bottom: 10px; }
+  #panel { z-index: 5; }
+  #place { position: relative; margin-bottom: 10px; }
+  .place-btn { display: flex; justify-content: space-between; align-items: center; gap: 8px; width: 100%; padding: 8px 11px; text-align: left; cursor: pointer; }
+  .place-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .place-btn i, .place-fold::after, .place-more::after { content: ""; flex: none; width: 7px; height: 7px; margin: -3px 3px 0 0; border: solid var(--mist); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .place-fold[aria-expanded="true"]::after, .place-more[aria-expanded="true"]::after { transform: rotate(225deg); margin-top: 4px; }
+  .place-drop { position: absolute; left: 0; right: 0; top: calc(100% + 5px); display: flex; flex-direction: column; background: var(--river); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 10px 30px rgba(10, 25, 35, .45); overflow: hidden; z-index: 6; }
+  .place-drop[hidden], .place-body[hidden] { display: none; }
+  .place-find { flex: none; margin: 10px; padding: 8px 11px; font: inherit; color: var(--stone); background: #0f2631; border: 1px solid var(--line); border-radius: 7px; } .place-find::placeholder { color: var(--mist); }
+  .place-list { overflow-y: auto; overscroll-behavior: contain; padding: 0 10px 10px; scrollbar-width: thin; scrollbar-color: var(--river-3) transparent; }
+  .place-list h2 { margin: 12px 2px 6px; font-size: 12.5px; font-weight: 600; color: var(--mist); } .place-list h2:first-child { margin-top: 0; }
+  .place-chips { display: flex; flex-wrap: wrap; gap: 6px; } .place-chips button { padding: 5px 10px; font-size: 13px; cursor: pointer; }
+  .place-fold, .place-more, .place-row { display: flex; align-items: center; gap: 8px; width: 100%; padding: 8px 8px; text-align: left; background: transparent; border: 0; border-radius: 6px; cursor: pointer; }
+  .place-fold span, .place-more span { flex: 1; } .place-fold small, .place-more small { color: var(--mist); font-size: 12px; }
+  .place-fold[aria-expanded="true"] { position: sticky; top: 0; background: var(--river-2); font-weight: 600; }
+  .place-body { padding-left: 10px; } .place-more { color: var(--gold); }
+  .place-row { flex-direction: column; align-items: flex-start; gap: 0; padding: 6px 8px; } .place-row small { color: var(--mist); font-size: 12px; }
+  .place-drop button:focus-visible, .place-find:focus-visible { outline-offset: -2px; }
+  .place-note { margin: 8px; color: var(--mist); font-size: 12.5px; }
   .row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
   .seg { display: flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
   .seg button { border: 0; border-radius: 0; padding: 6px 10px; background: transparent; cursor: pointer; }
@@ -73,7 +92,7 @@
   dialog menu button[value=save] { background: var(--gold); color: #1b2a31; font-weight: 600; border-color: var(--gold); }
   @media (max-width: 560px) {
     #panel { left: 8px; right: 8px; top: 8px; width: auto; padding: 10px 12px; }
-    .sub { display: none; }
+    .sub { display: none; } h1 { margin-bottom: 8px; }
     #info { left: 8px; right: 8px; width: auto; bottom: 30px; }
   }
   #hud { position: fixed; right: 14px; top: 14px; padding: 7px 12px; cursor: pointer; z-index: 4; background: color-mix(in srgb, var(--river) 85%, transparent); }
@@ -100,7 +119,7 @@
 <section id="panel" class="card" aria-label="Map controls">
   <h1>Open St. Louis</h1>
   <p class="sub">Version 8. An open 3D model of the region. Every building links to its source.</p>
-  <select id="place" aria-label="Go to a place"></select>
+  <div id="place"></div>
   <div class="row">
     <div class="seg" role="group" aria-label="View">
       <button id="mode-fly" aria-pressed="true" title="WASD to move, Q and E for down and up, Shift for faster">Fly</button><button id="mode-walk" aria-pressed="false">Walk</button><button id="mode-drive">Drive</button>
