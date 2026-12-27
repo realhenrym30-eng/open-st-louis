@@ -6738,5 +6738,141 @@
   "guess": {
    "w843410810": 5.6
   }
+ },
+ "tudor-lofts": {
+  "name": "Tudor Lofts",
+  "main": "w276254924",
+  "keys": [
+   "w276254924"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "broadway-700": {
+  "name": "Union Market building, 700 North Broadway",
+  "main": "w108706996",
+  "keys": [
+   "w108706996"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "ely-walker-lofts": {
+  "name": "Ely Walker Lofts",
+  "main": "w202258015",
+  "keys": [
+   "w202258015"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "marriott-ballrooms": {
+  "name": "Marriott Grand ballrooms",
+  "main": "w202319240",
+  "keys": [
+   "w202319240"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "post-building": {
+  "name": "The Post Building",
+  "main": "w241320627",
+  "keys": [
+   "w241320627"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "westin-cupples": {
+  "name": "The Westin St. Louis (Cupples Station)",
+  "main": "w108703860",
+  "keys": [
+   "w108703860"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "gallery-villas": {
+  "name": "Gallery Villas and Hotel Indigo",
+  "main": "w253482356",
+  "keys": [
+   "w253482356"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "check": "The map holds both houses in one outline."
+ },
+ "pine-601": {
+  "name": "Parking garage, 601 Pine Street",
+  "main": "w253573702",
+  "keys": [
+   "w253573702"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "hupp-lofts": {
+  "name": "Lofts at the HUPP",
+  "main": "w202148881",
+  "keys": [
+   "w202148881"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "blanke-building": {
+  "name": "Blanke Building",
+  "main": "w269625643",
+  "keys": [
+   "w269625643"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "va-regional": {
+  "name": "Veterans Administration Regional Headquarters",
+  "main": "w108707694",
+  "keys": [
+   "w108707694"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "convention-plaza-1005": {
+  "name": "1005 Convention Plaza",
+  "main": "w271623116",
+  "keys": [
+   "w271623116"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "kipp-high-school": {
+  "name": "KIPP St. Louis High School",
+  "main": "w276252028",
+  "keys": [
+   "w276252028"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "confluence-prep": {
+  "name": "Confluence Preparatory Academy",
+  "main": "w202255933",
+  "keys": [
+   "w202255933"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "grand-center-arts-academy": {
+  "name": "Grand Center Arts Academy",
+  "main": "w202535436",
+  "keys": [
+   "w202535436"
+  ],
+  "area": "cwe",
+  "on": "2026-12-27"
  }
 }
