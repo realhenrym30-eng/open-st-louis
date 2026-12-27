@@ -1,5 +1,5 @@
 {
-"note": "Lidar-found shapes taken out by scripts/clean_found.py, clear_roads.py and new_sites.py",
+"note": "Lidar-found shapes taken out by scripts/clean_found.py and scripts/clear_roads.py",
 "removed": {
 "w9468300015": "stands on mapped water",
 "w9468300017": "stands on mapped water",
@@ -453,6 +453,7 @@
 "w9357301309": "a mapped drive runs through it",
 "w9357301884": "a mapped drive runs through it",
 "w9357400220": "a mapped drive runs through it",
-"w9407100313": "a mapped drive runs through it"
+"w9407100313": "a mapped drive runs through it",
+"w9497200092": "stands on a road: a ramp, deck, truck or tree"
 }
 }

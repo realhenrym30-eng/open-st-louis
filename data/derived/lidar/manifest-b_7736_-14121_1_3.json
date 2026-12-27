@@ -1,0 +1,80 @@
+{
+ "dataset": "USGS_LPC_MO_StLouis_2017_LAS_2018",
+ "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/",
+ "flown": [
+  "2017-02-17",
+  "2017-02-27"
+ ],
+ "points_read": 5803340,
+ "license": "Public domain (US government)",
+ "made": "2026-12-27",
+ "made_by": "scripts/lidar.py",
+ "z_metres_per_unit": 1.0,
+ "arch_check": {
+  "arch_top_measured_m": 192.2,
+  "arch_top_published_m": 192.02,
+  "agrees": true,
+  "note": "checked Downtown, same dataset"
+ },
+ "shift_east_north_m": [
+  -1,
+  1
+ ],
+ "shift_quality": {
+  "contrast_before_m": 4.61,
+  "contrast_after_m": 4.77
+ },
+ "counts": {
+  "levels": 63,
+  "surface": 69,
+  "absent": 3
+ },
+ "cells": [
+  "7736_-14119",
+  "7736_-14120",
+  "7736_-14121"
+ ],
+ "disagrees_with_osm_height": [],
+ "named_buildings": [
+  {
+   "key": "w1178710624",
+   "name": "Sammy L. Davis Federal Building",
+   "result": "levels",
+   "lidar_m": 27.9,
+   "osm_m": null,
+   "area_m2": 30896
+  },
+  {
+   "key": "w1177429557",
+   "name": "Murphy",
+   "result": "levels",
+   "lidar_m": 6.1,
+   "osm_m": null,
+   "area_m2": 14059
+  },
+  {
+   "key": "w1177429554",
+   "name": "St. Louis Bridge Center",
+   "result": "levels",
+   "lidar_m": 5.2,
+   "osm_m": null,
+   "area_m2": 12197
+  },
+  {
+   "key": "w1177429550",
+   "name": "Bazan Painting Company",
+   "result": "levels",
+   "lidar_m": 4.6,
+   "osm_m": null,
+   "area_m2": 1373
+  },
+  {
+   "key": "w1178141301",
+   "name": "Clay Piping Systems",
+   "result": "levels",
+   "lidar_m": 3.5,
+   "osm_m": null,
+   "area_m2": 301
+  }
+ ]
+}

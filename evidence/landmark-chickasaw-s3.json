@@ -1,0 +1,13 @@
+{
+  "claim": "Chickasaw Drive, south side, house 3 from Hilltop Drive. Place, length and roof height: 2017 USGS lidar. Walls, windows, doors, carport and colours of the front drawn by eye from Street View (October 2026).",
+  "url": "https://www.openstreetmap.org/way/18701815",
+  "locator": "street way 18701815; roof from data/derived/lidar/7736_-14120.json and the same point cloud",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Sizes of windows and doors, planting, and the back and end walls, which the street does not show.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/chickasaw.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View (October 2026), looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}
