@@ -3,7 +3,8 @@ import { MapControls } from 'three/addons/controls/MapControls.js';
 import { makeMaterials, dusk, quality, drape, withDrape, DRAPE_GLSL, setEnvironment } from './textures.js';
 import { parse, buildCell, breath, LAT0, LON0, KX, KY, toX, toY } from './geometry.js';
 import { CellSource, cellOf, cellBox } from './data.js';
-import { treeGeometry, treeMaterial } from './trees.js';
+import { KINDS as TREES, kindGeometry, treeKind, treeColor, treeMaterial } from './trees.js';
+import { gardenTree } from './landmarks/garden-data.js';
 import { groundMaterial, waterMaterial, groundShapes, setNear, clock, skyLook } from './ground.js';
 import { terrain, liftAt, hereAt, standing, setLift, footing, level } from './terrain.js';
 import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGround, farBuildings, farView } from './city.js';
@@ -176,6 +177,7 @@ const footMat = new T.MeshStandardMaterial({ color: 0xa9a195, roughness: 1 });
 function setTerrain(on) { const y0 = hereAt(controls.target.x, -controls.target.z); terrain.on = on; liftAll(); const dy = hereAt(controls.target.x, -controls.target.z) - y0; if (!walk) { controls.target.y += dy; cam.position.y += dy; } $('land-real').setAttribute('aria-pressed', on); $('land-flat').setAttribute('aria-pressed', !on); }
 // The city shows at once: land, water and plain buildings to the horizon. Detailed cells replace them near the camera.
 if (cityOk) {
+  for (const l of LANDMARKS) city.water.push(...l.water || []);   // under hand-built footbridges
   slab.add(farGround(slabTop), ...groundShapes({ water: city.water }, { water: waterMat, lot: mats.lot })); for (const m of slab.children) setLift(m.geometry, terrain.on);
   farBuildings(ownerAt).then(g => { for (const m of g.children) liftOne(m); scene.add(g); city.far = g; });
 }
@@ -229,7 +231,7 @@ function tickDetail() {
   for (const g of world.children) for (const o of g.children) if (o.name === 'prop') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < o.userData.reach; } }
   for (const g of world.children) for (const o of g.children) if (o.userData.auto) o.traverse(trim);
   for (const g of world.children) for (const o of g.children) if (o.name === 'stall-lines') { const s = o.boundingSphere; if (s) { spot.copy(s.center).applyMatrix4(o.matrixWorld); o.visible = spot.distanceTo(at) - s.radius < 260; } }
-  for (const g of world.children) for (const o of g.children) if (o.userData.trees) { const s = o.boundingSphere; spot.copy(s.center).applyMatrix4(o.matrixWorld); o.geometry = spot.distanceTo(at) - s.radius < 90 ? treeGeo : treeFar; }
+  for (const g of world.children) for (const o of g.children) if (o.userData.trees) { const s = o.boundingSphere; spot.copy(s.center).applyMatrix4(o.matrixWorld); o.geometry = treeGeo[o.userData.trees][spot.distanceTo(at) - s.radius < 90 ? 0 : 1]; }
 }
 // Keeps the picture smooth: lowers the drawing resolution a step when frames come slowly, raises it again when there is room.
 const pace = { ms: 16, at: 0, q: 1, hold: 0, on: !navigator.webdriver };
@@ -242,7 +244,7 @@ function keepPace(t, raw) {
 }
 
 // ---------- buildings, roads and trees by cell ----------
-const treeGeo = treeGeometry(), treeFar = treeGeometry(8);
+const treeGeo = Object.fromEntries(TREES.map(k => [k, [kindGeometry(k), kindGeometry(k, true)]])), treeOwn = new Set(Object.values(treeGeo).flat());
 const treeMat = treeMaterial();
 const world = new T.Group(); scene.add(world);
 const source = new CellSource(), allCells = city.cells;
@@ -257,26 +259,28 @@ function makeGroup(built) {
     if (isBuilding) { m.userData.meta = built.meta; pickables.push(m); }
     g.add(m);
   }
+  for (const l of LANDMARKS) for (const p of l.plants || []) if (cellOf(LAT0 + p[1] / KY, LON0 + p[0] / KX).join('_') === built.key) built.trees.push(p);   // trees planted by hand
   if (built.trees.length) {
-    const lots = new Map(), o = new T.Object3D(), c = new T.Color(); for (const q of built.trees) { const k = Math.floor(q[0] / 150) + ',' + Math.floor(q[1] / 150); (lots.get(k) || lots.set(k, []).get(k)).push(q); }
+    const lots = new Map(), o = new T.Object3D(), c = new T.Color(); for (const q of built.trees) { const [x, y, s] = q, own = gardenTree(x, y, s); q[3] = own?.[0] || treeKind(x, y, s, { street: built.onRoad?.(x, y, 6), river: terrain.d && liftAt(x, y) < 14 }); q[4] = own?.[1]; const k = Math.floor(x / 240) + ',' + Math.floor(y / 240) + q[3]; (lots.get(k) || lots.set(k, []).get(k)).push(q); }
     for (const lot of lots.values()) {   // small patches, so only the trees in view are drawn, and only near ones in full
-      const im = new T.InstancedMesh(treeFar, treeMat, lot.length);
-      lot.forEach(([x, y, s], i) => {
+      const kind = lot[0][3], far = treeGeo[kind][1], im = new T.InstancedMesh(far, treeMat, lot.length);
+      lot.forEach(([x, y, s, , tint], i) => {
         const h = Math.abs(Math.sin(x * 12.99 + y * 78.23) * 43758.5) % 1;
         o.position.set(x, 0, -y); o.rotation.set(0, h * 6.28, 0); { const k = s * (0.8 + h * 0.4), w = 0.86 + ((h * 5.1) % 1) * 0.36; o.scale.set(k * w, k, k * (1.94 - w)); } o.updateMatrix();
         im.setMatrixAt(i, o.matrix);
-        im.setColorAt(i, c.setHSL(0.13 + h * 0.10, 0.16 + ((h * 3.7) % 1) * 0.22, 0.46 + ((h * 7.3) % 1) * 0.26));
+        im.setColorAt(i, treeColor(c, kind, h, tint));
       });
-      lot.forEach(([x, y, s], i) => woods.push({ x, y, a: 0, r: .22 + s * .16, h: 5, s, k: 'tree', i, hard: s > .82, parts: [[im, 1]], geo: treeFar, mat: treeMat }));
-      im.userData.lift = lot.map(([x, y]) => liftAt(x, y)); im.userData.trees = 1; im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); g.add(im);
+      lot.forEach(([x, y, s], i) => woods.push({ x, y, a: 0, r: .22 + s * .16, h: 5, s, k: 'tree', i, hard: s > .82, parts: [[im, 1]], geo: far, mat: treeMat }));
+      im.userData.lift = lot.map(([x, y]) => liftAt(x, y)); im.userData.trees = kind; im.castShadow = true; im.receiveShadow = true; im.computeBoundingSphere(); g.add(im);
     }
   }
   const stalls = city.stalls?.[built.key] || []; if (stalls.length) g.add(stallLines(stalls));   // no parked cars: the owner wants the streets clear
-  const street = buildProps(built.props, mats.pool); g.add(...street.meshes); g.userData.signals = street.signals; g.userData.street = { props: street.solids, trees: woods, pillars: built.pillars, rails: built.rails, walks: built.walks };
+  const street = buildProps(built.props, mats.pool); g.add(...street.meshes); g.userData.signals = street.signals; g.userData.street = { props: street.solids, trees: woods, pillars: built.pillars, rails: built.rails, walks: [...built.walks, ...LANDMARKS.flatMap(l => (l.walks || []).filter(w => cellOf(LAT0 + w[0][1] / KY, LON0 + w[0][0] / KX).join('_') === built.key))] };
   g.userData.pickables = pickables;
   return g;
 }
 
+const noWays = new Set(LANDMARKS.flatMap(l => l.ways || []));   // mapped paths that a hand-built bridge replaces
 async function loadCell(i, j) {
   const key = `${i}_${j}`;
   const prev = cells.get(key);
@@ -286,7 +290,7 @@ async function loadCell(i, j) {
     const data = await source.load(i, j);
     const box = cellBox(i, j);
     let lidar = null;
-    if (allCells.has(key)) { const r = await fetch(`../data/derived/lidar/${key}.json`), x = await get(`derived/footprints/${key}.json`, null); if (x) data.elements = data.elements.concat(x.elements); const [up, ids, tr] = await Promise.all([get(`derived/roads/${key}.json`, null), city.raised, get(`derived/trees/${key}.json`, null)]); if (r.ok) lidar = { ...(await r.json()), roads: { roads: (up?.roads || []).filter(q => !LANDMARKS.some(l => l.roads?.includes(q.id))), ids, near: up?.near }, trees: tr?.trees_x_y_height || [], flown: city.d.lidar.flown, overrides, round, passages, twice, defaults }; }
+    if (allCells.has(key)) { const r = await fetch(`../data/derived/lidar/${key}.json`), x = await get(`derived/footprints/${key}.json`, null); if (x) data.elements = data.elements.concat(x.elements); if (noWays.size) data.elements = data.elements.filter(e => !noWays.has(e.id)); const [up, ids, tr] = await Promise.all([get(`derived/roads/${key}.json`, null), city.raised, get(`derived/trees/${key}.json`, null)]); if (r.ok) lidar = { ...(await r.json()), roads: { roads: (up?.roads || []).filter(q => !LANDMARKS.some(l => l.roads?.includes(q.id))), ids, near: up?.near }, trees: tr?.trees_x_y_height || [], flown: city.d.lidar.flown, overrides, round, passages, twice, defaults }; }
     if (lidar && city.aerial.has(key)) lidar.sky = await cellSky(key);
     const built = await buildCell(parse(data.elements, box, cellOf, key), box, lidar, LANDMARKS); built.key = key;
     const c = cells.get(key);
@@ -315,7 +319,7 @@ function dropCell(key) {
   const c = cells.get(key);
   if (c.state === 'loading') { c.cancel = true; return; }
   if (pilotOn()) { mark(key, 1, 0); aerialOff(key); }
-  if (c.group) { world.remove(c.group); for (const o of c.group.children) if (o.userData.rise !== undefined) o.traverse(q => { if (q.isMesh) dropSign(q.material); }); c.group.traverse(o => { if (o.geometry && o.geometry !== treeGeo && o.geometry !== treeFar && o.name !== 'prop') o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
+  if (c.group) { world.remove(c.group); for (const o of c.group.children) if (o.userData.rise !== undefined) o.traverse(q => { if (q.isMesh) dropSign(q.material); }); c.group.traverse(o => { if (o.geometry && !treeOwn.has(o.geometry) && o.name !== 'prop') o.geometry.dispose(); if (o.isInstancedMesh) o.dispose(); }); }
   cells.delete(key);
 }
 

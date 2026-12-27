@@ -1,0 +1,13 @@
+{
+  "claim": "Jack C. Taylor Visitor Center. Outline and place: OpenStreetMap. Newer than the 2017 lidar and than Street View inside the garden. Published descriptions mention a solid north front and a clear glass south front.",
+  "url": "https://www.openstreetmap.org/way/149736779",
+  "locator": "outline and position; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Almost everything else: height, materials, the raised hall and both canopies are a guess (needs checking).",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/garden.js, viewer/landmarks/garden-data.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape, plants and colour only; nothing copied, traced or measured from it"
+  ]
+}

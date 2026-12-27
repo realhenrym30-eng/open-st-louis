@@ -1,0 +1,13 @@
+{
+  "claim": "Japanese Garden (Seiwa-en). Lake, islands, paths and the five bridges: OpenStreetMap. Ground and tree heights: 2017 USGS lidar.",
+  "url": "https://www.openstreetmap.org/way/126752335",
+  "locator": "outline and position; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Which tree is a willow, maple or pine, the shrubs, reeds, rocks, lanterns and raked gravel are placed by eye from Street View (October colours, 2015), and are a guess between the spots seen (needs checking). The arch and rails of the bridges are drawn; the teahouse, the plum arbor and the two stone bridges were not seen up close (needs checking).",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/garden.js, viewer/landmarks/garden-data.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape, plants and colour only; nothing copied, traced or measured from it"
+  ]
+}

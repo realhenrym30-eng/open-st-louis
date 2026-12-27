@@ -1,0 +1,13 @@
+{
+  "claim": "Stephen and Peter Sachs Museum. Outline and place: OpenStreetMap. Height: 2017 USGS lidar. Walls and colours drawn while looking at Street View (October 2015).",
+  "url": "https://www.openstreetmap.org/way/769905063",
+  "locator": "outline and position; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Side window counts, the rooflight and the north end.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/garden.js, viewer/landmarks/garden-data.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape, plants and colour only; nothing copied, traced or measured from it"
+  ]
+}
