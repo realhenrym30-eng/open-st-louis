@@ -1,6 +1,6 @@
 """Measured shapes of the tall buildings: outline (OpenStreetMap) and the tiers of the 2017 USGS lidar, for viewer/landmarks/towers.js.
 
-`python scripts/towers.py bigs.json big-shapes.js` does the same for the large low buildings (viewer/landmarks/big-looks.js).
+`python scripts/towers.py bigs.json big-shapes.js` does the same for the large low buildings (viewer/landmarks/big-looks.js). A third argument `new` or a comma list of ids only does those.
 Reads scripts/towers.json { id: {name, addr, main, keys, guess} }, writes viewer/landmarks/tower-shapes.js: at (map metres), deg, h, and tiers from the ground up as
 [top, [ring, ...]] in building axes. Every tier's ring holds the ones above it. Needs shapely."""
 import glob, json, math, sys
@@ -28,8 +28,13 @@ def tidy(g, base, least=30):
     return out
 
 
-def main(src="towers.json", dst="tower-shapes.js"):
-    want = json.loads((ROOT / "scripts" / src).read_text(encoding="utf8")); keys = {v["main"] for v in want.values()} | {k for v in want.values() for k in v["keys"]}; P, L = {}, {}
+def main(src="towers.json", dst="tower-shapes.js", only=""):
+    want = json.loads((ROOT / "scripts" / src).read_text(encoding="utf8")); names, old = list(want), {}
+    if only:      # just these ids (comma list, or "new"); the others stay as they are in the file
+        for l in (ROOT / "viewer/landmarks" / dst).read_text(encoding="utf8").splitlines():
+            if l.startswith('  "'): old.update(json.loads("{" + l.strip().rstrip(",") + "}"))
+        want = {i: v for i, v in want.items() if i not in old or i in only.split(",")}
+    keys = {v["main"] for v in want.values()} | {k for v in want.values() for k in v["keys"]}; P, L = {}, {}
     for f in glob.glob(str(ROOT / "data/tiles/7*.json")) + glob.glob(str(ROOT / "data/derived/footprints/7*.json")):
         for e in json.loads(Path(f).read_text(encoding="utf8")).get("elements", []):
             k = f"w{e['id']}" if e.get("type", "way") == "way" else f"r{e['id']}.0"
@@ -71,8 +76,9 @@ def main(src="towers.json", dst="tower-shapes.js"):
             if R: tiers.append([t, [[[round(x, 1), round(y, 1)] for x, y in (p if p.exterior.is_ccw else p.reverse()).exterior.coords[:-1]] for p in R]])
         if not tiers: tiers = [[v.get("h", 40), [[[round(x, 1), round(y, 1)] for x, y in (B if B.exterior.is_ccw else B.reverse()).exterior.coords[:-1]]]]]
         out[i] = dict(at=[round(o[0], 1), round(o[1], 1)], deg=round(deg, 2), h=round(tiers[-1][0], 1), tiers=tiers)
+    done = out; out = {i: done.get(i) or old[i] for i in names}
     (ROOT / "viewer/landmarks" / dst).write_bytes(("// Written by scripts/towers.py from OpenStreetMap outlines and 2017 USGS lidar. Do not edit.\nexport const SHAPE = {\n" + "".join(f"  {json.dumps(i)}: {json.dumps(v, separators=(',', ':'))},\n" for i, v in out.items()) + "};\n").encode())
-    for i, v in out.items(): print(i, v["h"], [(t, [round(Polygon(r).area) for r in R], [len(r) for r in R]) for t, R in v["tiers"]])
+    for i, v in done.items(): print(i, v["h"], [(t, [round(Polygon(r).area) for r in R], [len(r) for r in R]) for t, R in v["tiers"]])
 
 
 if __name__ == "__main__": main(*sys.argv[1:])

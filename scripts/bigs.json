@@ -547,5 +547,738 @@
   "keys": [
    "w1237555597"
   ]
+ },
+ "galleria": {
+  "name": "Saint Louis Galleria",
+  "main": "w149383820",
+  "keys": [
+   "w149383820"
+  ]
+ },
+ "galleria-garage": {
+  "name": "Galleria parking garage",
+  "main": "w272645637",
+  "keys": [
+   "w272645637"
+  ]
+ },
+ "broadway-7066": {
+  "name": "White factory, 7066 North Broadway",
+  "main": "w637463975",
+  "keys": [
+   "w637463975"
+  ]
+ },
+ "prescott-warehouse": {
+  "name": "White warehouse on Prescott Avenue",
+  "main": "w637463943",
+  "keys": [
+   "w637463943"
+  ]
+ },
+ "union-lincoln-works": {
+  "name": "Red brick factory on Lincoln Way",
+  "main": "w619920664",
+  "keys": [
+   "w619920664"
+  ]
+ },
+ "pg-st-louis": {
+  "name": "P&G St. Louis plant",
+  "main": "w1550255666",
+  "keys": [
+   "w1550255666"
+  ]
+ },
+ "mckissock-white": {
+  "name": "White factory on McKissock Avenue",
+  "main": "w637463940",
+  "keys": [
+   "w637463940"
+  ]
+ },
+ "north-gate-plant": {
+  "name": "Plant behind the North Gate, McKissock Avenue",
+  "main": "w637463942",
+  "keys": [
+   "w637463942"
+  ]
+ },
+ "manchester-6741": {
+  "name": "Grey warehouses, 6741 Manchester Avenue",
+  "main": "w552691458",
+  "keys": [
+   "w552691458"
+  ]
+ },
+ "shreve-5334": {
+  "name": "White plant, 5334 Shreve Avenue",
+  "main": "w1470898163",
+  "keys": [
+   "w1470898163"
+  ]
+ },
+ "shreve-north": {
+  "name": "Long warehouse west of Shreve Avenue",
+  "main": "w1427548985",
+  "keys": [
+   "w1427548985"
+  ]
+ },
+ "mlk-warehouse": {
+  "name": "Warehouse on Dr. Martin Luther King Drive",
+  "main": "w28656214",
+  "keys": [
+   "w28656214"
+  ]
+ },
+ "metrobus-debaliviere": {
+  "name": "MetroBus DeBaliviere Garage",
+  "main": "w255611821",
+  "keys": [
+   "w255611821"
+  ]
+ },
+ "metrobus-central": {
+  "name": "MetroBus Central Facility",
+  "main": "r20028903.0",
+  "keys": [
+   "r20028903.0"
+  ]
+ },
+ "grand-104": {
+  "name": "Beige plant, 104 East Grand Avenue",
+  "main": "w843310295",
+  "keys": [
+   "w843310295"
+  ]
+ },
+ "farlin-works": {
+  "name": "Brick works on Farlin Avenue",
+  "main": "w619917161",
+  "keys": [
+   "w619917161"
+  ]
+ },
+ "river-des-peres-shed": {
+  "name": "Long green shed by the River Des Peres",
+  "main": "w635439372",
+  "keys": [
+   "w635439372"
+  ],
+  "guess": {
+   "w635439372": 9.0
+  }
+ },
+ "kosciusko-3738": {
+  "name": "Brick office building, 3738 Kosciusko Street",
+  "main": "w390627589",
+  "keys": [
+   "w390627589"
+  ]
+ },
+ "wells-fargo-advisors": {
+  "name": "Wells Fargo Advisors",
+  "main": "r19553658.0",
+  "keys": [
+   "r19553658.0"
+  ]
+ },
+ "broadway-river-shed": {
+  "name": "Riverside warehouse off Ohio Avenue",
+  "main": "w639449699",
+  "keys": [
+   "w639449699"
+  ]
+ },
+ "southwest-ave-plant": {
+  "name": "Plant off Southwest Avenue",
+  "main": "w617894597",
+  "keys": [
+   "w617894597"
+  ]
+ },
+ "ulena-warehouse": {
+  "name": "White warehouse behind Morganford Road",
+  "main": "w776734241",
+  "keys": [
+   "w776734241"
+  ]
+ },
+ "winland-foods": {
+  "name": "Winland Foods",
+  "main": "w388902848",
+  "keys": [
+   "w388902848"
+  ]
+ },
+ "hall-street-north": {
+  "name": "Warehouse north of Riverview Drive",
+  "main": "w919373580",
+  "keys": [
+   "w919373580"
+  ]
+ },
+ "weil-warehouse": {
+  "name": "White warehouse behind Hazel Avenue",
+  "main": "w507379199",
+  "keys": [
+   "w507379199"
+  ]
+ },
+ "river-city-casino": {
+  "name": "River City Casino",
+  "main": "w328849076",
+  "keys": [
+   "w328849076"
+  ]
+ },
+ "goodfellow-a": {
+  "name": "Brick army building, Goodfellow Boulevard",
+  "main": "w1471054321",
+  "keys": [
+   "w1471054321"
+  ]
+ },
+ "goodfellow-b": {
+  "name": "Goodfellow federal center, north building",
+  "main": "w1471054319",
+  "keys": [
+   "w1471054319"
+  ]
+ },
+ "goodfellow-c": {
+  "name": "Goodfellow federal center, building south",
+  "main": "w1471054328",
+  "keys": [
+   "w1471054328"
+  ]
+ },
+ "goodfellow-d": {
+  "name": "Goodfellow federal center, middle building",
+  "main": "w1471054330",
+  "keys": [
+   "w1471054330"
+  ]
+ },
+ "goodfellow-e": {
+  "name": "Goodfellow federal center, west building",
+  "main": "w1471054331",
+  "keys": [
+   "w1471054331"
+  ]
+ },
+ "goodfellow-f": {
+  "name": "Goodfellow federal center, south-west building",
+  "main": "w1471054327",
+  "keys": [
+   "w1471054327"
+  ]
+ },
+ "goodfellow-g": {
+  "name": "Goodfellow federal center, east building",
+  "main": "w909628808",
+  "keys": [
+   "w909628808"
+  ]
+ },
+ "stratford-works": {
+  "name": "Old brick works on Stratford Avenue",
+  "main": "w1471054323",
+  "keys": [
+   "w1471054323"
+  ]
+ },
+ "gustine-school": {
+  "name": "Long brick building on Gustine Avenue",
+  "main": "w623047382",
+  "keys": [
+   "w623047382"
+  ]
+ },
+ "ops-building": {
+  "name": "Main Operations Building",
+  "main": "r17401880.0",
+  "keys": [
+   "r17401880.0"
+  ],
+  "guess": {
+   "r17401880.0": 12.0
+  }
+ },
+ "southwest-industrial": {
+  "name": "Brick industrial building near Manchester",
+  "main": "w397574149",
+  "keys": [
+   "w397574149"
+  ]
+ },
+ "vandeventer-beige": {
+  "name": "Beige plant near Vandeventer and Chouteau",
+  "main": "w623282052",
+  "keys": [
+   "w623282052"
+  ]
+ },
+ "north-20th-plant": {
+  "name": "Grey plant near Parnell Street",
+  "main": "r20085790.0",
+  "keys": [
+   "r20085790.0"
+  ]
+ },
+ "riverview-industrial": {
+  "name": "Riverview Industrial Center",
+  "main": "w569791236",
+  "keys": [
+   "w569791236"
+  ]
+ },
+ "tri-rinse": {
+  "name": "Tri-Rinse",
+  "main": "w511791767",
+  "keys": [
+   "w511791767"
+  ]
+ },
+ "villa-lighting": {
+  "name": "Villa Lighting",
+  "main": "w511792061",
+  "keys": [
+   "w511792061"
+  ],
+  "guess": {
+   "w511792061": 9.0
+  }
+ },
+ "washu-north-campus": {
+  "name": "Washington University North Campus",
+  "main": "w254429919",
+  "keys": [
+   "w254429919"
+  ]
+ },
+ "elmbank-frames": {
+  "name": "Crane hall on Elmbank Avenue",
+  "main": "w619920670",
+  "keys": [
+   "w619920670"
+  ]
+ },
+ "marceau-north": {
+  "name": "New warehouse on Marceau Street, north",
+  "main": "w1442835807",
+  "keys": [
+   "w1442835807"
+  ],
+  "guess": {
+   "w1442835807": 11.0
+  }
+ },
+ "marceau-south": {
+  "name": "New warehouse on Marceau Street, south",
+  "main": "w1442835806",
+  "keys": [
+   "w1442835806"
+  ],
+  "guess": {
+   "w1442835806": 11.0
+  }
+ },
+ "ameren": {
+  "name": "Ameren headquarters",
+  "main": "w152503837",
+  "keys": [
+   "w152503837"
+  ]
+ },
+ "kingshighway-storage": {
+  "name": "White self storage, Kingshighway",
+  "main": "w267432256",
+  "keys": [
+   "w267432256"
+  ]
+ },
+ "soulard-long-plant": {
+  "name": "Brick and tan plant on South 9th Street",
+  "main": "w618723515",
+  "keys": [
+   "w618723515"
+  ]
+ },
+ "st-marys-hospital": {
+  "name": "SSM Health St. Mary's Hospital",
+  "main": "w619001713",
+  "keys": [
+   "w619001713"
+  ]
+ },
+ "dielman-warehouse": {
+  "name": "Warehouse near Dielman and Arrowhead",
+  "main": "w899338790",
+  "keys": [
+   "w899338790"
+  ],
+  "guess": {
+   "w899338790": 9.0
+  }
+ },
+ "hall-8900": {
+  "name": "White and brown warehouse off Hall Street",
+  "main": "w919388174",
+  "keys": [
+   "w919388174"
+  ]
+ },
+ "juniata-works": {
+  "name": "Saw-tooth factory on Juniata Street",
+  "main": "w628158968",
+  "keys": [
+   "w628158968"
+  ]
+ },
+ "olive-compton-garage": {
+  "name": "Olive Compton Parking Garage",
+  "main": "w42434643",
+  "keys": [
+   "w42434643"
+  ]
+ },
+ "barnes-south": {
+  "name": "Barnes-Jewish Hospital South",
+  "main": "w483560664",
+  "keys": [
+   "w483560664"
+  ]
+ },
+ "lowes-loughborough": {
+  "name": "Lowe's, Loughborough Avenue",
+  "main": "w559181965",
+  "keys": [
+   "w559181965"
+  ]
+ },
+ "hall-tiltup": {
+  "name": "Grey warehouse off Hall Street",
+  "main": "w919373561",
+  "keys": [
+   "w919373561",
+   "w151632224"
+  ]
+ },
+ "natural-bridge-brown": {
+  "name": "Brown metal warehouse by Union Boulevard",
+  "main": "w619920665",
+  "keys": [
+   "w619920665"
+  ]
+ },
+ "kingshighway-center": {
+  "name": "Kingshighway Shopping Center",
+  "main": "w151543937",
+  "keys": [
+   "w151543937"
+  ]
+ },
+ "millipore-dekalb": {
+  "name": "MilliporeSigma plant on DeKalb Street",
+  "main": "w621412668",
+  "keys": [
+   "w621412668"
+  ]
+ },
+ "natural-bridge-office": {
+  "name": "Brick factory front on Natural Bridge Avenue",
+  "main": "w619920663",
+  "keys": [
+   "w619920663"
+  ]
+ },
+ "usps-center": {
+  "name": "St. Louis Processing and Distribution Center",
+  "main": "w108705197",
+  "keys": [
+   "w108705197"
+  ]
+ },
+ "usps-garage": {
+  "name": "USPS Parking Garage",
+  "main": "w108705198",
+  "keys": [
+   "w108705198"
+  ]
+ },
+ "vashon-high": {
+  "name": "Vashon High School",
+  "main": "r8515651.0",
+  "keys": [
+   "r8515651.0"
+  ]
+ },
+ "costco-olive": {
+  "name": "Costco Wholesale, Olive Boulevard",
+  "main": "w1153601570",
+  "keys": [
+   "w1153601570"
+  ],
+  "guess": {
+   "w1153601570": 9.6
+  }
+ },
+ "market-22nd-school": {
+  "name": "Brick school with the yellow canopy",
+  "main": "w240559441",
+  "keys": [
+   "w240559441"
+  ]
+ },
+ "dielman-commercial": {
+  "name": "Brick office warehouse, Dielman Industrial Drive",
+  "main": "w1167406328",
+  "keys": [
+   "w1167406328"
+  ]
+ },
+ "kingshighway-2700": {
+  "name": "Plant west of South Kingshighway",
+  "main": "r8741514.0",
+  "keys": [
+   "r8741514.0"
+  ]
+ },
+ "us-paint": {
+  "name": "U.S. Paint",
+  "main": "w640446489",
+  "keys": [
+   "w640446489"
+  ]
+ },
+ "olive-link-commercial": {
+  "name": "Commercial building by Groby Road",
+  "main": "r14770149.0",
+  "keys": [
+   "r14770149.0"
+  ]
+ },
+ "central-industrial-1200": {
+  "name": "Warehouse, 1200 Central Industrial Drive",
+  "main": "w623282053",
+  "keys": [
+   "w623282053"
+  ]
+ },
+ "soulard-commerce": {
+  "name": "Soulard Commerce Center",
+  "main": "w1481203124",
+  "keys": [
+   "w1481203124"
+  ],
+  "guess": {
+   "w1481203124": 12.0
+  }
+ },
+ "clinton-sheds": {
+  "name": "Cream gabled sheds on Clinton Street",
+  "main": "w627744007",
+  "keys": [
+   "w627744007"
+  ]
+ },
+ "maple-plant": {
+  "name": "Brick and metal plant on Maple Avenue",
+  "main": "w635820186",
+  "keys": [
+   "w635820186"
+  ]
+ },
+ "forensic-center": {
+  "name": "Forensic Treatment Center South",
+  "main": "r20212009.0",
+  "keys": [
+   "r20212009.0"
+  ]
+ },
+ "warson-labs": {
+  "name": "Office and laboratory on North Warson Road",
+  "main": "w686405284",
+  "keys": [
+   "w686405284"
+  ]
+ },
+ "weil-plant": {
+  "name": "Pink warehouse on Weil Avenue",
+  "main": "w507379198",
+  "keys": [
+   "w507379198"
+  ]
+ },
+ "brown-ave-warehouse": {
+  "name": "White warehouse on Natural Bridge at Brown",
+  "main": "w619920658",
+  "keys": [
+   "w619920658"
+  ]
+ },
+ "cardinal-glennon": {
+  "name": "Cardinal Glennon Children's Hospital",
+  "main": "w151147582",
+  "keys": [
+   "w151147582"
+  ]
+ },
+ "carr-warehouse": {
+  "name": "Warehouse on Carr Street",
+  "main": "w28656216",
+  "keys": [
+   "w28656216"
+  ]
+ },
+ "target-olive": {
+  "name": "Target, Olive Boulevard",
+  "main": "w1544074200",
+  "keys": [
+   "w1544074200"
+  ],
+  "guess": {
+   "w1544074200": 9.0
+  }
+ },
+ "target-hampton": {
+  "name": "Target, Hampton Village",
+  "main": "w254431342",
+  "keys": [
+   "w254431342"
+  ]
+ },
+ "produce-row-west": {
+  "name": "Produce Row, west hall",
+  "main": "w271474331",
+  "keys": [
+   "w271474331"
+  ]
+ },
+ "produce-row-east": {
+  "name": "Produce Row, east hall",
+  "main": "w271474314",
+  "keys": [
+   "w271474314"
+  ],
+  "guess": {
+   "w271474314": 7.5
+  }
+ },
+ "bingham-plant": {
+  "name": "Plant on Bingham Avenue",
+  "main": "w1085835438",
+  "keys": [
+   "w1085835438"
+  ]
+ },
+ "potomac-white": {
+  "name": "White warehouse at Potomac Street",
+  "main": "w628168438",
+  "keys": [
+   "w628168438"
+  ]
+ },
+ "mcknight-place": {
+  "name": "McKnight Place senior living",
+  "main": "w1471926267",
+  "keys": [
+   "w1471926267"
+  ]
+ },
+ "gateway-stem": {
+  "name": "Gateway STEM High School",
+  "main": "w1201524442",
+  "keys": [
+   "w1201524442"
+  ]
+ },
+ "vista-apartments": {
+  "name": "Apartments on Vista Avenue",
+  "main": "r15987334.0",
+  "keys": [
+   "r15987334.0"
+  ],
+  "guess": {
+   "r15987334.0": 17.0
+  }
+ },
+ "oleatha-plant": {
+  "name": "Brick plant on Oleatha Avenue",
+  "main": "w628168443",
+  "keys": [
+   "w628168443"
+  ],
+  "guess": {
+   "w628168443": 8.0
+  }
+ },
+ "union-4001": {
+  "name": "Brick factory, 4001 Union Boulevard",
+  "main": "w619917160",
+  "keys": [
+   "w619917160"
+  ]
+ },
+ "union-4108": {
+  "name": "Long concrete building, 4108 Union Boulevard",
+  "main": "w619917159",
+  "keys": [
+   "w619917159"
+  ]
+ },
+ "delmar-divine": {
+  "name": "Delmar DivINe",
+  "main": "w449447371",
+  "keys": [
+   "w449447371"
+  ]
+ },
+ "millipore-spruce": {
+  "name": "MilliporeSigma on Spruce Street",
+  "main": "w238357458",
+  "keys": [
+   "w238357458"
+  ]
+ },
+ "vandeventer-2202": {
+  "name": "Brick building, 2202 South Vandeventer",
+  "main": "w1469311719",
+  "keys": [
+   "w1469311719"
+  ]
+ },
+ "geyer-works": {
+  "name": "Old brick works on Geyer Avenue",
+  "main": "w561046357",
+  "keys": [
+   "w561046357"
+  ]
+ },
+ "market-street-garage": {
+  "name": "Market Street Parking Garage",
+  "main": "w237842765",
+  "keys": [
+   "w237842765"
+  ]
+ },
+ "weber-road-sheds": {
+  "name": "Metal sheds near Weber Road",
+  "main": "w635439371",
+  "keys": [
+   "w635439371"
+  ],
+  "guess": {
+   "w635439371": 9.0
+  }
+ },
+ "chaifetz-arena": {
+  "name": "Chaifetz Arena",
+  "main": "w238384942",
+  "keys": [
+   "w238384942"
+  ]
  }
 }
