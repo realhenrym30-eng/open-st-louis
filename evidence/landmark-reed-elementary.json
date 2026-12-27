@@ -1,0 +1,13 @@
+{
+  "claim": "Reed Elementary School, 9060 Ladue Road. Outline, wall heights and roof ridges: 2017 USGS lidar (the building is missing from OpenStreetMap). Materials and window style drawn while looking at Street View.",
+  "url": "https://www.usgs.gov/3d-elevation-program",
+  "locator": "building shape w9110100282 in data/derived/footprints; heights from data/derived/lidar",
+  "credit": "USGS 3DEP",
+  "drawn_by_hand": "Window and door counts, the entrance on the north side (needs checking), rooftop units, and the courtyard sides.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/reed.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at in December 2026 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

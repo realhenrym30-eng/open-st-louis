@@ -902,5 +902,358 @@
   "guess": {
    "w1271235858": 48
   }
+ },
+ "plaza-in-clayton-residences": {
+  "name": "The Plaza in Clayton Residences",
+  "addr": "150 Carondelet Plaza",
+  "main": "w700899466",
+  "keys": [
+   "w1470167744",
+   "w700899466"
+  ]
+ },
+ "university-club-tower": {
+  "name": "University Club Tower",
+  "addr": "1034 South Brentwood Boulevard",
+  "main": "w272663536",
+  "keys": [
+   "w272663536"
+  ]
+ },
+ "the-sevens-building": {
+  "name": "The Sevens Building",
+  "addr": "7777 Bonhomme Avenue",
+  "main": "w244043172",
+  "keys": [
+   "w244043172"
+  ]
+ },
+ "pierre-laclede-center-2": {
+  "name": "Pierre Laclede Center Tower 2",
+  "addr": "7733 Forsyth Boulevard",
+  "main": "w587766024",
+  "keys": [
+   "w587766024"
+  ]
+ },
+ "8000-bonhomme": {
+  "name": "8000 Bonhomme Avenue tower",
+  "addr": "",
+  "main": "w623678440",
+  "keys": [
+   "w623678440"
+  ]
+ },
+ "hanley-corporate-tower": {
+  "name": "Hanley Corporate Tower",
+  "addr": "101 South Hanley Road",
+  "main": "w605711817",
+  "keys": [
+   "w605711817"
+  ]
+ },
+ "maryland-avenue-brick-tower": {
+  "name": "Brick tower on Maryland Avenue",
+  "addr": "",
+  "main": "w912970922",
+  "keys": [
+   "w912970922"
+  ]
+ },
+ "8025-bonhomme": {
+  "name": "8025 Bonhomme Ave",
+  "addr": "8025 Bonhomme Ave",
+  "main": "w623678437",
+  "keys": [
+   "w623678437"
+  ]
+ },
+ "centene-corporation": {
+  "name": "Centene Corporation",
+  "addr": "",
+  "main": "w620753152",
+  "keys": [
+   "w620753152"
+  ]
+ },
+ "pnc-center": {
+  "name": "PNC Center",
+  "addr": "",
+  "main": "w664032035",
+  "keys": [
+   "w664032035"
+  ]
+ },
+ "172-carondelet-plaza": {
+  "name": "172 Carondelet Plaza",
+  "addr": "172 Carondelet Plaza",
+  "main": "w247338356",
+  "keys": [
+   "w247338356"
+  ]
+ },
+ "pierre-laclede-center-1": {
+  "name": "Pierre Laclede Center Tower 1",
+  "addr": "7701 Forsyth Boulevard",
+  "main": "w587766025",
+  "keys": [
+   "w587766025"
+  ]
+ },
+ "energizer-center": {
+  "name": "Energizer Center",
+  "addr": "8235 Forsyth Boulevard",
+  "main": "w620750712",
+  "keys": [
+   "w620750712"
+  ]
+ },
+ "shaw-park-plaza": {
+  "name": "Shaw Park Plaza",
+  "addr": "1 North Brentwood Boulevard",
+  "main": "w620750714",
+  "keys": [
+   "w620750714"
+  ]
+ },
+ "8000-forsyth": {
+  "name": "8000 Forsyth Boulevard",
+  "addr": "8000 Forsyth Boulevard",
+  "main": "w664032018",
+  "keys": [
+   "w664032018"
+  ]
+ },
+ "caleres-center": {
+  "name": "Caleres Center",
+  "addr": "8182 Maryland Avenue",
+  "main": "w620750711",
+  "keys": [
+   "w620750711",
+   "w9185900995"
+  ]
+ },
+ "231-south-bemiston": {
+  "name": "231 South Bemiston Avenue",
+  "addr": "231 South Bemiston Avenue",
+  "main": "w247339191",
+  "keys": [
+   "w247339191"
+  ]
+ },
+ "8000-maryland": {
+  "name": "8000 Maryland Avenue",
+  "addr": "8000 Maryland Avenue",
+  "main": "w664037356",
+  "keys": [
+   "w664037356"
+  ]
+ },
+ "whitehall-condominiums": {
+  "name": "Whitehall Condominiums",
+  "addr": "710 South Hanley Road",
+  "main": "w703230927",
+  "keys": [
+   "w703230927"
+  ]
+ },
+ "county-jail": {
+  "name": "Saint Louis County Jail",
+  "addr": "",
+  "main": "w247339224",
+  "keys": [
+   "w247339224"
+  ]
+ },
+ "816-south-hanley": {
+  "name": "816 South Hanley Road Condominium",
+  "addr": "816 South Hanley Road",
+  "main": "w703228372",
+  "keys": [
+   "w703228372"
+  ]
+ },
+ "ritz-carlton": {
+  "name": "Ritz-Carlton Hotel St. Louis",
+  "addr": "100 Carondelet Plaza",
+  "main": "w247338655",
+  "keys": [
+   "w247338655"
+  ]
+ },
+ "county-administration-building": {
+  "name": "Lawrence K. Roos County Administration Building",
+  "addr": "41 South Central Avenue",
+  "main": "w312982571",
+  "keys": [
+   "w312982571"
+  ]
+ },
+ "230-south-brentwood": {
+  "name": "230 South Brentwood Boulevard",
+  "addr": "230 South Brentwood Boulevard",
+  "main": "w664032005",
+  "keys": [
+   "w664032005"
+  ]
+ },
+ "8007-bonhomme": {
+  "name": "8007 Bonhomme Avenue",
+  "addr": "8007",
+  "main": "w623678439",
+  "keys": [
+   "w623678439"
+  ]
+ },
+ "230-south-bemiston": {
+  "name": "230 South Bemiston Avenue",
+  "addr": "230 South Bemiston Avenue",
+  "main": "w247339165",
+  "keys": [
+   "w247339165"
+  ]
+ },
+ "le-meridien-clayton": {
+  "name": "Le Meridien St. Louis Clayton",
+  "addr": "7730 Bonhomme Avenue",
+  "main": "w778242501",
+  "keys": [
+   "w778242501"
+  ]
+ },
+ "222-south-central": {
+  "name": "222 South Central Avenue",
+  "addr": "222 South Central Avenue",
+  "main": "w912968528",
+  "keys": [
+   "w912968528"
+  ]
+ },
+ "34-north-meramec": {
+  "name": "34 North Meramec Avenue",
+  "addr": "34 North Meramec Avenue",
+  "main": "w664037355",
+  "keys": [
+   "w664037355"
+  ]
+ },
+ "hanley-towers": {
+  "name": "Hanley Towers Condominiums",
+  "addr": "900 South Hanley Road",
+  "main": "w703228367",
+  "keys": [
+   "w703228367"
+  ]
+ },
+ "200-south-hanley": {
+  "name": "200 South Hanley Road",
+  "addr": "200 South Hanley Road",
+  "main": "w247339017",
+  "keys": [
+   "w247339017"
+  ]
+ },
+ "7711-bonhomme": {
+  "name": "7711 Bonhomme Avenue",
+  "addr": "7711 Bonhomme Avenue",
+  "main": "w699866737",
+  "keys": [
+   "w699866737"
+  ]
+ },
+ "235-south-meramec": {
+  "name": "235 South Meramec Avenue",
+  "addr": "235 South Meramec Avenue",
+  "main": "w664032013",
+  "keys": [
+   "w664032013"
+  ]
+ },
+ "7711-carondelet": {
+  "name": "7711 Carondelet",
+  "addr": "",
+  "main": "w655093480",
+  "keys": [
+   "w655093480"
+  ]
+ },
+ "bemiston-forsyth-office": {
+  "name": "Office building at Forsyth and Bemiston",
+  "addr": "7800 Forsyth Boulevard",
+  "main": "w380267094",
+  "keys": [
+   "w380267094"
+  ]
+ },
+ "maryland-brentwood-garage": {
+  "name": "Garage at Maryland and Brentwood",
+  "addr": "",
+  "main": "w620750713",
+  "keys": [
+   "w620750713"
+  ]
+ },
+ "residence-of-clayton": {
+  "name": "The Residence of Clayton",
+  "addr": "800 South Hanley Road",
+  "main": "w703230918",
+  "keys": [
+   "w703230918"
+  ]
+ },
+ "crescent-condominiums": {
+  "name": "Crescent Condominiums",
+  "addr": "155 Carondelet Plaza",
+  "main": "w247338117",
+  "keys": [
+   "w247338117"
+  ]
+ },
+ "forsyth-garage-with-screen": {
+  "name": "Garage on Forsyth Boulevard",
+  "addr": "",
+  "main": "w312984131",
+  "keys": [
+   "w312984131"
+  ],
+  "see": "Outline and place: OpenStreetMap. Height and setbacks: 2017 USGS lidar. The walls could not be seen clearly from the street and are a guess."
+ },
+ "maryland-avenue-block": {
+  "name": "Building on Maryland Avenue",
+  "addr": "",
+  "main": "w912968533",
+  "keys": [
+   "w912968533"
+  ],
+  "see": "Outline and place: OpenStreetMap. Height and setbacks: 2017 USGS lidar. The walls could not be seen clearly from the street and are a guess."
+ },
+ "county-credit-union": {
+  "name": "County Credit Union",
+  "addr": "130 South Bemiston Avenue",
+  "main": "w664032036",
+  "keys": [
+   "w664032036"
+  ],
+  "see": "Outline and place: OpenStreetMap. Height and setbacks: 2017 USGS lidar. The walls could not be seen clearly from the street and are a guess."
+ },
+ "7700-bonhomme": {
+  "name": "7700 Bonhomme Avenue",
+  "addr": "7700 Bonhomme Avenue",
+  "main": "w247339089",
+  "keys": [
+   "w247339089"
+  ]
+ },
+ "centene-plaza-tower": {
+  "name": "Centene Plaza tower",
+  "addr": "",
+  "main": "w912968534",
+  "keys": [
+   "w912968534"
+  ],
+  "guess": {
+   "w912968534": 115
+  },
+  "see": "Outline, place and floors: OpenStreetMap. Only the lower floors were seen; the rest is a guess."
  }
 }
