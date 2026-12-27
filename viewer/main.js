@@ -6,12 +6,14 @@ import { CellSource, cellOf, cellBox } from './data.js';
 import { treeGeometry, treeMaterial } from './trees.js';
 import { groundMaterial, waterMaterial, groundShapes, setNear, clock, skyLook } from './ground.js';
 import { terrain, liftAt, hereAt, standing, setLift, footing } from './terrain.js';
-import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGround, farBuildings } from './city.js';
+import { city, cellSky, loadCity, mark, aerialOn, aerialOff, cellGround, farGround, farBuildings, farView } from './city.js';
 import { Walker } from './walk.js';
 import { LANDMARKS } from './landmarks/index.js';
 import { setSurfaces, baking } from './surfaces.js';
 import { Traffic, stallLines, trafficLight } from './traffic.js';
 import { Crash, Driver, solidsOf } from './drive.js';
+import { Horizon } from './horizon.js';
+import { Grass } from './grass.js';
 import { buildProps, showSignals } from './props.js';
 import { Transit } from './transit.js';
 import { Weather, WEATHER } from './weather.js';
@@ -149,13 +151,14 @@ const slab = new T.Group(); scene.add(slab);
 const slabTop = groundMaterial(), waterMat = waterMaterial();
 // Put everything on the real ground, or flat.
 function liftAll() {
+  if (city.trees) city.trees.x = 1e9; grass.clear();
   transit?.lift(terrain.on);
   for (const m of [...slab.children, ...city.far?.children || []]) liftOne(m);
   for (const c of cells.values()) if (c.group) liftCell(c.group);
   for (const l of LANDMARKS) if (l.group) liftMark(l);
 }
 function liftCell(g) { for (const m of g.children) liftOne(m); }
-function liftOne(m) { if (m.isInstancedMesh) { const l = m.userData.lift, up = m.userData.up || 0, want = terrain.on ? 1 : 0; if (up !== want) { const a = m.instanceMatrix.array; for (let i = 0; i < l.length; i++) a[i * 16 + 13] += l[i] * (want - up); m.instanceMatrix.needsUpdate = true; m.userData.up = want; m.computeBoundingSphere(); } } else setLift(m.geometry, terrain.on); }
+function liftOne(m) { if (m.isInstancedMesh) { const l = m.userData.lift || [], up = m.userData.up || 0, want = terrain.on ? 1 : 0; if (up !== want) { const a = m.instanceMatrix.array; for (let i = 0; i < l.length; i++) a[i * 16 + 13] += l[i] * (want - up); m.instanceMatrix.needsUpdate = true; m.userData.up = want; m.computeBoundingSphere(); } } else setLift(m.geometry, terrain.on); }
 function liftMark(l) {
   if (l.ground) {   // parks and seating bowls: every piece rises on its own
     const c = Math.cos(l.deg * Math.PI / 180), s = Math.sin(l.deg * Math.PI / 180), up = (u, v) => liftAt(l.at[0] + u * c - v * s, l.at[1] + u * s + v * c);
@@ -184,6 +187,18 @@ for (const l of LANDMARKS) l.outlines = (l.keys || []).map(k => prints[k]?.world
 const areaAt = (lat, lon) => { const g = city.g; return !!g && lat > g.rows[0] * .005 && lat < g.rows[1] * .005 && lon > g.cols[0] * .0064 && lon < g.cols[1] * .0064; };
 
 // ---------- landmarks ----------
+// ---------- the view from the street: what is hidden or far is left out, what is close gets grass ----------
+const horizon = new Horizon(), grass = new Grass(), boxAt = new T.Box3(), eyeWas = new T.Vector3(), eyeNext = new T.Vector3(); scene.add(grass.mesh); let eyeT = 0;
+const cellBoxOf = g => g.userData.box ||= (() => { const b = new T.Box3(); for (const m of g.children) if (m.geometry && !m.isInstancedMesh && m.name !== 'ground') { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); b.union(m.geometry.boundingBox); } return b; })();
+const boxHidden = b => horizon.hides((b.min.x + b.max.x) / 2, -(b.min.z + b.max.z) / 2, Math.hypot(b.max.x - b.min.x, b.max.z - b.min.z) / 2, b.max.y);
+function tickStreet(now) {
+  const p = cam.position, dt = Math.max(.05, (now - eyeT) / 1000); eyeNext.copy(p).sub(eyeWas).multiplyScalar(eyeT && eyeWas.distanceTo(p) < 60 ? .6 / dt : 0).add(p); eyeWas.copy(p); eyeT = now;
+  if (walk && !photo && terrain.on) { const rings = []; for (const c of cells.values()) if (c.walls) for (const r of c.walls) rings.push(r); horizon.look([[p.x, -p.z, p.y], [eyeNext.x, -eyeNext.z, Math.max(p.y, eyeNext.y)]], rings); } else horizon.eyes = [];
+  if (cityOk && !photo) farView(walk, p.x, p.z, boxHidden);
+  for (const c of cells.values()) if (c.group) c.group.visible = !(walk && c.group.children.length && boxHidden(cellBoxOf(c.group)));
+  if (walk) for (const l of LANDMARKS) if (l.group?.visible && !l.todo?.length) { if (!l.box) { l.group.updateMatrixWorld(true); l.box = new T.Box3().setFromObject(l.group); } if (boxHidden(l.box)) l.group.visible = false; }
+}
+const lawnAt = (x, y) => { const c = cells.get(cellOf(LAT0 + y / KY, LON0 + x / KX).join('_')); return c?.state === 'ready' ? !!c.lawn?.(x, y) : null; };
 // Hand-built models (viewer/landmarks/), made the first time their area is shown.
 const marks = new T.Group(), spinners = [], movers = []; scene.add(marks);
 function tickMarks(cx, cz) {
@@ -215,8 +230,10 @@ function tickDetail() {
 // Keeps the picture smooth: lowers the drawing resolution a step when frames come slowly, raises it again when there is room.
 const pace = { ms: 16, at: 0, q: 1, hold: 0, on: !navigator.webdriver };
 function keepPace(t, raw) {
-  if (!pace.on || document.hidden || raw > 400) return; pace.ms += (raw - pace.ms) * .06; if (t - pace.at < 1200) return; pace.at = t; let q = pace.q;
-  if (pace.ms > 24 && q > .55) { q = Math.max(.55, q * .86); pace.hold = t + 25000; } else if (pace.ms < 17.5 && q < 1 && t > pace.hold) { q = Math.min(1, q * 1.12); pace.hold = t + 6000; }
+  if (!pace.on || document.hidden || raw > 400) return; (pace.last ||= []).push(raw); if (t - pace.at < 1200 || pace.last.length < 30) return; pace.at = t; pace.ms = pace.last.sort((a, b) => a - b)[pace.last.length >> 1]; pace.last = []; let q = pace.q;
+  // A blurrier picture that isn't faster is no use: go back, and leave it alone for a while.
+  if (pace.was) { const [q0, ms] = pace.was; pace.was = null; if (pace.ms > ms * .93) { pace.q = q0; pace.hold = pace.stay = t + 40000; R.setPixelRatio(sharp * q0); return; } }
+  if (pace.ms > 24 && q > .6 && t > (pace.stay || 0)) { pace.was = [q, pace.ms]; q = Math.max(.6, q * .84); pace.hold = t + 9000; } else if (pace.ms < 17.5 && q < 1 && t > pace.hold) { q = Math.min(1, q * 1.12); pace.hold = t + 6000; }
   if (q !== pace.q) { pace.q = q; R.setPixelRatio(sharp * q); }
 }
 
@@ -273,7 +290,7 @@ async function loadCell(i, j) {
     const group = makeGroup(built);
     if (pilotOn()) { group.add(cellGround(key, slabTop)); if (city.lots.has(key)) { const lots = await get(`city/lots/${key}.json`, null); if (lots) group.add(...groundShapes({ parking: lots }, { lot: mats.lot })); if (c.cancel) { cells.delete(key); return; } } mark(key, 1, 255); }
     liftCell(group); world.add(group);
-    traffic.add(key, built.lanes); cells.set(key, { state: 'ready', solid: solidsOf(group.userData.street), signals: group.userData.signals, walls: built.walls, streets: built.streets, group, snapshot: data.snapshot, from: data.from });
+    traffic.add(key, built.lanes); cells.set(key, { state: 'ready', solid: solidsOf(group.userData.street), signals: group.userData.signals, walls: built.walls, streets: built.streets, lawn: built.lawn, group, snapshot: data.snapshot, from: data.from });
     lastError = '';
   } catch (err) {
     const tries = (cells.get(key)?.tries || 0) + 1;
@@ -577,6 +594,7 @@ function frame(t) {
   cam.far = walk ? 12000 : Math.max(30000, cam.position.y * 40);
   cam.updateProjectionMatrix();
 
+  grass.update(walk && pilotOn() && !photo && over < 40, cam.position.x, -cam.position.z, lawnAt);
   // Shadows follow the view, redrawn every third frame.
   R.shadowMap.needsUpdate = navigator.webdriver || shadowTurn++ % 3 === 0;
   const ext = walk ? 110 : T.MathUtils.clamp(cam.position.distanceTo(controls.target) * 1.1, 220, 3200);
@@ -586,10 +604,10 @@ function frame(t) {
   if (sc.right !== ext) { sc.left = sc.bottom = -ext; sc.right = sc.top = ext; sc.near = 500; sc.far = 8000; sc.updateProjectionMatrix(); sun.shadow.bias = -0.0003; sun.shadow.normalBias = ext / 1024 * 0.8; }
   shadowCatcher.position.set(cx, 0.03, cz);
 
-  if (t - lastTick > 350) {
+  if (t - lastTick > (walk ? 200 : 350)) {
     lastTick = t;
     ground.update(focus.x, focus.z, Math.max(height, walk ? 60 : 0));
-    tickCells(focus.x, focus.z, height); tickMarks(focus.x, focus.z); tickDetail();
+    tickCells(focus.x, focus.z, height); tickMarks(focus.x, focus.z); tickDetail(); tickStreet(t);
     if (photo) updateCredits();
   }
   for (const r of trains) { const u = (t / 1000 * 12 / r.len) % 1; r.m.position.copy(r.path.getPointAt(u)); r.m.lookAt(r.m.position.clone().add(r.path.getTangentAt(u))); }

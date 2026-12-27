@@ -7,7 +7,10 @@ export function aerialSampler(data, frame) {
   const { data: px, width: W, height: H } = data, sx = W / frame.w, sy = H / frame.h, at = (x, y) => [Math.floor((x - frame.x0) * sx), Math.floor((frame.y0 + frame.h - y) * sy)];
   const inR = (x, y, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const a = r[i], b = r[j]; if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
   const mpx = 1 / sx, mpy = 1 / sy;
+  const lin = v => (v / 255) ** 2.2;
   return {
+    // Where the photo shows lawn, on a 256 x 256 grid (about 2 m); the same rule as groundAt in ground.js.
+    lawn() { const n = 256, out = new Uint8Array(n * n); for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { let r = 0, g = 0, b = 0; for (const [u, v] of [[.2, .2], [.8, .3], [.3, .8], [.7, .7]]) { const k = (Math.min(H - 1, Math.floor((j + v) / n * H)) * W + Math.min(W - 1, Math.floor((i + u) / n * W))) * 4; r += px[k]; g += px[k + 1]; b += px[k + 2]; } r = lin(r / 4); g = lin(g / 4); b = lin(b / 4); out[j * n + i] = g - Math.max(r * .93, b * 1.02) > .008 ? 1 : 0; } return (x, y) => { const i = Math.floor((x - frame.x0) / frame.w * n), j = Math.floor((frame.y0 + frame.h - y) / frame.h * n); return i >= 0 && j >= 0 && i < n && j < n && out[j * n + i] > 0; }; },
     // Usual colour of a roof, 0..255. Edges, tree tops and deep shade are left out. null when too little of the roof shows.
     roof(ring) {
       const X = ring.map(p => p[0]), Y = ring.map(p => p[1]), [i0, j0] = at(Math.min(...X), Math.max(...Y)), [i1, j1] = at(Math.max(...X), Math.min(...Y)), seen = []; let all = 0;

@@ -50,6 +50,22 @@ function modelLook(s) {
       diffuseColor.rgb *= 1.0 - 0.34 * exp(-vAo / 2.2) - 0.16 * exp(-vAo / 14.0);`);
 }
 
+// Asphalt that has been lived with: lighter and darker stretches, mended patches, cracks sealed with tar, a few oil spots. All made up.
+function worn(s) {
+  s.vertexShader = 'varying vec3 vRoad;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvRoad = position;');
+  s.fragmentShader = `varying vec3 vRoad;
+    float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+    float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y); }
+    ` + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>
+      { vec2 w = vRoad.xz, q = vMapUv * 4.0; float d = distance(cameraPosition, vRoad), near1 = 1.0 - smoothstep(25.0, 110.0, d), near2 = 1.0 - smoothstep(12.0, 55.0, d);
+        float big = vn(w / 23.0) * 0.6 + vn(w / 7.3) * 0.4; diffuseColor.rgb *= 0.86 + 0.30 * big;
+        vec2 cell = vec2(floor(q.x / 2.1), floor(q.y / 6.3 + 0.37 * floor(q.x / 2.1))), in1 = vec2(fract(q.x / 2.1), fract(q.y / 6.3 + 0.37 * floor(q.x / 2.1))) * vec2(2.1, 6.3); float pick = h21(cell + 3.7);
+        if (pick < 0.09) { vec2 size = vec2(1.0 + pick * 11.0, 1.6 + fract(pick * 97.0) * 4.0), e = min(in1, size - in1); float on = step(0.0, min(e.x, e.y)); diffuseColor.rgb *= mix(1.0, 0.80 + fract(pick * 531.0) * 0.12, on * near1); diffuseColor.rgb *= 1.0 - 0.16 * on * near2 * (1.0 - smoothstep(0.015, 0.04, min(e.x, e.y))); }
+        float seg = floor(q.y / 13.0), bend = (vn(vec2(q.x * 1.3, seg * 7.7)) - 0.5) * 1.5 + (vn(q * vec2(5.0, 0.3)) - 0.5) * 0.16, crack = abs(fract(q.y / 13.0) * 13.0 - 6.5 - bend); diffuseColor.rgb *= 1.0 - 0.45 * near2 * step(h21(vec2(seg, 9.1)), 0.55) * (1.0 - smoothstep(0.012, 0.035, crack));
+        float spot = vn(w * 1.7 + 31.0) * vn(w / 3.1); diffuseColor.rgb *= 1.0 - 0.30 * near1 * smoothstep(0.62, 0.80, spot);
+        diffuseColor.rgb *= 0.90 + 0.20 * vn(w * 9.0) * near2 + 0.10 * (1.0 - near2); }`);
+}
+
 let seed = 7;
 const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 
@@ -223,7 +239,7 @@ export function makeMaterials() {
   // Street surfaces at real size. scale is set by the UVs in roads.js (metres / 4, sidewalks metres / 3).
   const flat = (tex, o = {}) => new T.MeshStandardMaterial({ ...tex, roughness: 1, polygonOffset: true, polygonOffsetFactor: -(o.z || 1), polygonOffsetUnits: -(o.z || 1) * 4, side: o.two ? T.DoubleSide : T.FrontSide });
   const asphalt = tone => bake((g, h, s, W, H) => { fill(g, tone, 0, 0, W, H); speckle(g, 0, 0, W, H, 26000, 45, 185, .22, 2); speckle(h, 0, 0, W, H, 16000, 70, 200, .5, 2); g.globalAlpha = .10; for (const x of [.22, .72]) { const q = g.createLinearGradient((x - .13) * W, 0, (x + .13) * W, 0); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.5, '#000'); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect((x - .13) * W, 0, .26 * W, H); } g.globalAlpha = .22; g.strokeStyle = '#3c3d40'; g.lineWidth = 1.3; for (let i = 0; i < 2; i++) { let x = rand() * W, y = 0; g.beginPath(); g.moveTo(x, y); while (y < H) { x += (rand() - .5) * 44; y += 22; g.lineTo(x, y); } g.stroke(); } g.globalAlpha = 1; }, 512, 512, 128, { relief: .5, grain: 4 });
-  mats.road = flat(asphalt('#717274'), { z: 2 }); mats.lot = flat(asphalt('#7d7c79'), { z: 1 });
+  mats.road = flat(asphalt('#737270'), { z: 2 }); mats.lot = flat(asphalt('#7d7c79'), { z: 1 }); for (const m of [mats.road, mats.lot]) m.onBeforeCompile = worn;
   mats.sidewalk = flat(bake((g, h, s, W, H) => { for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const v = 186 + rand() * 14 | 0; fill(g, `rgb(${v},${v - 3},${v - 10})`, i * W / 2, j * H / 2, W / 2, H / 2); } speckle(g, 0, 0, W, H, 16000, 120, 235, .16, 2); fill(h, grey(150), 0, 0, W, H); for (const k of [0, .5]) { fill(h, grey(40), 0, k * H, W, 5); fill(h, grey(40), k * W, 0, 5, H); fill(g, '#8d8a82', 0, k * H, W, 4); fill(g, '#8d8a82', k * W, 0, 4, H); } }, 512, 512, 170, { relief: 1, grain: 4 }), { z: 2 });
   mats.curb = flat(bake((g, h, s, W, H) => { fill(g, '#a8a49b', 0, 0, W, H); speckle(g, 0, 0, W, H, 5000, 90, 225, .2, 2); }, 128, 128, 32, { grain: 5 }), { z: 2, two: true });
   mats.deck = flat(bake((g, h, s, W, H) => { fill(g, '#a19d94', 0, 0, W, H); speckle(g, 0, 0, W, H, 9000, 90, 210, .16, 3); g.globalAlpha = .12; for (let i = 0; i < 26; i++) fill(g, '#3a3833', rand() * W, 0, 3 + rand() * 12, H * (.3 + rand() * .7)); g.globalAlpha = 1; }, 256, 256, 64, { grain: 5 }), { z: 0.01, two: true });

@@ -674,7 +674,7 @@ export async function buildCell(parsed, box, lidar = null, landmarks = []) {
     meta.push({ found: t.found ? [(LAT0 + ring[0][1] / KY).toFixed(5), (LON0 + ring[0][0] / KX).toFixed(5)] : null, osm: f.osm, osmId: f.osmId || f.id, name: t.name, type: d.type, height: d.wallTop + d.roofH, heightSrc: d.heightSrc,
       shape: d.shape, shapeSrc: d.shapeSrc, style: d.style, styleSrc: d.styleSrc, roofSrc: d.roofSrc, quality: d.quality,
       address: [t['addr:housenumber'], t['addr:street']].filter(Boolean).join(' ') });
-    let [stand, low] = standing(ring); if (rec?.low) stand = low; if (t.building !== 'roof' && !(parseFloat(t.min_height) > 2)) solid.push(Object.assign(f.outer.slice(), { top: d.wallTop + d.roofH, stand, open: d.open, yards: f.holes })); M.liftOf = d.minH > 0.5 && !rec ? () => stand : p => p[1] <= 0.02 ? low - 0.4 : stand;
+    let [stand, low] = standing(ring); if (rec?.low) stand = low; if (t.building !== 'roof' && !(parseFloat(t.min_height) > 2)) solid.push(Object.assign(f.outer.slice(), { top: d.wallTop + d.roofH, eaves: d.open ? 0 : rec?.layers?.length ? Math.min(...rec.layers.map(q => q.top)) : rec?.eave ?? d.wallTop, stand, open: d.open, yards: f.holes })); M.liftOf = d.minH > 0.5 && !rec ? () => stand : p => p[1] <= 0.02 ? low - 0.4 : stand;
     try { building(M, f, ring, holes, d, id, rec); } catch (err) { console.warn('skipped building', f.id, err); }
   }
   M.liftOf = onGround; await rest(0);
@@ -682,12 +682,12 @@ export async function buildCell(parsed, box, lidar = null, landmarks = []) {
   // Which buildings stand near a point: nothing grows or is set up inside one.
   const plots = new Map(); for (const r of solid) { const xs = r.map(p => p[0]), ys = r.map(p => p[1]); for (let i = Math.floor((Math.min(...xs) - 1) / 24); i <= (Math.max(...xs) + 1) / 24; i++) for (let j = Math.floor((Math.min(...ys) - 1) / 24); j <= (Math.max(...ys) + 1) / 24; j++) { const k = i + '_' + j; (plots.get(k) || plots.set(k, []).get(k)).push(r); } }
   const blocked = (x, y, m) => (plots.get(Math.floor(x / 24) + '_' + Math.floor(y / 24)) || []).some(r => { const p = [x, y]; if (inside(p, r)) return !r.yards.some(h => inside(p, h)); return r.some((a, i) => { const b = r[(i + 1) % r.length], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return (x - a[0] - dx * t) ** 2 + (y - a[1] - dy * t) ** 2 < m * m; }); });
-  await rest(0); const { streets, lanes, parked, props, pillars, onRoad } = buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600, lines, blocked);
+  await rest(0); const { streets, lanes, parked, props, pillars, onRoad, onPath } = buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600, lines, blocked);
   await rest(0); const treePts = trees.slice();
   // Trees seen by lidar, unless one is mapped at the same spot.
   const taken = new Set(treePts.flatMap(([x, y]) => [0, 1].flatMap(i => [0, 1].map(j => Math.floor(x / 6 + i / 2) + '_' + Math.floor(y / 6 + j / 2)))));
   for (const [x, y, h] of lidar?.trees || []) if (!taken.has(Math.floor(x / 6) + '_' + Math.floor(y / 6)) && !covered([x, y]) && !landmarks.some(l => l.clear < 50 && near([x, y], l))) treePts.push([x, y, Math.min(2.6, h / 7.6)]);
   scatterWoods(woods, box, treePts);
   // Nothing grows or stands in a lane.
-  await rest(0); return { geometries: await M.geometries(rest), meta, trees: treePts.filter(([x, y]) => !onRoad(x, y, .5) && !blocked(x, y, 1)), streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, onRoad, walls: solid };
+  await rest(0); return { geometries: await M.geometries(rest), meta, trees: treePts.filter(([x, y]) => !onRoad(x, y, .5) && !blocked(x, y, 1)), streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, onRoad, walls: solid, lawn: sky && (lawnAt => (x, y) => lawnAt(x, y) && !onRoad(x, y, .3) && !onPath(x, y) && !blocked(x, y, .5) && !covered([x, y]))(sky.lawn()) };
 }

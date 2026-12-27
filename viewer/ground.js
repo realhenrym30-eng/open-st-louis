@@ -19,12 +19,10 @@ const near = { value: 0 };   // 1 = standing on the ground, 0 = high above
 export const clock = { value: 0 };
 export function setNear(v) { near.value = v; }
 
-export function groundMaterial() {
-  const m = new T.MeshStandardMaterial({ color: 0xe6e2d9, roughness: 1 }), tex = { g: { value: grass() }, p: { value: pave() } };
-  m.onBeforeCompile = s => {
-    withDrape(s); Object.assign(s.uniforms, { tGrass: tex.g, tPave: tex.p, uNear: near });
-    s.vertexShader = 'varying vec3 vWorld;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWorld = (modelMatrix * vec4(position, 1.0)).xyz;');
-    s.fragmentShader = 'varying vec3 vWorld;\nuniform sampler2D tGrass, tPave;\nuniform float uNear;\n' + s.fragmentShader.replace('void main() {', DRAPE_GLSL + `
+let tex; export function groundUniforms(s) { tex ||= { g: { value: grass() }, p: { value: pave() } }; Object.assign(s.uniforms, { tGrass: tex.g, tPave: tex.p, uNear: near }); }
+// Colour of the ground at a point; needs DRAPE_GLSL before it and vWorld. gGreen: how much of it is lawn.
+export const GROUND_GLSL = `
+      uniform sampler2D tGrass, tPave; uniform float uNear; float gGreen = 0.0;
       vec3 groundAt(vec2 xz, vec3 plain) {
         if (uDrapeOn < 0.5) return plain;
         float d = distance(cameraPosition, vWorld), close = 1.0 - smoothstep(60.0, 520.0, d);
@@ -36,7 +34,7 @@ export function groundMaterial() {
         a = mix(a, lum * vec3(1.05, 1.0, 0.93), smoothstep(-0.004, 0.016, a.b - a.g * 0.97)); a = mix(a, vec3(0.115, 0.115, 0.100), 0.8 * (1.0 - smoothstep(0.015, 0.10, lum))); lum = dot(a, vec3(0.2126, 0.7152, 0.0722));
         // Deep shade inside a green neighbourhood is lawn under trees, not paving.
         vec3 wide = aerialAt(xz, 6.0); green = max(green, smoothstep(0.004, 0.022, wide.g - max(wide.r * 0.95, wide.b * 1.03)) * (1.0 - smoothstep(0.10, 0.17, lum)));
-        a = mix(vec3(lum), a, 1.12); a = pow(max(a, vec3(0.0)), vec3(0.80)) * 1.02;
+        gGreen = green; a = mix(vec3(lum), a, 1.12); a = pow(max(a, vec3(0.0)), vec3(0.80)) * 1.02;
         mat2 r = mat2(0.80, 0.60, -0.60, 0.80);
         vec3 g1 = texture2D(tGrass, xz / 2.6).rgb, g2 = texture2D(tGrass, r * xz / 11.0).rgb, p1 = texture2D(tPave, xz / 2.6).rgb, p2 = texture2D(tPave, r * xz / 13.0).rgb;
         float macro = 0.74 + 0.9 * dot(texture2D(tGrass, r * xz / 71.0).rgb, vec3(0.333)) * 1.6;
@@ -47,7 +45,13 @@ export function groundMaterial() {
         vec3 far = mix(a, mix(a, vec3(0.17, 0.22, 0.09) * (0.55 + lum * 4.5), 0.42), green);
         return mix(far, fine, close);
       }
-      void main() {`)
+`;
+export function groundMaterial() {
+  const m = new T.MeshStandardMaterial({ color: 0xe6e2d9, roughness: 1 });
+  m.onBeforeCompile = s => {
+    withDrape(s); groundUniforms(s);
+    s.vertexShader = 'varying vec3 vWorld;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvWorld = (modelMatrix * vec4(position, 1.0)).xyz;');
+    s.fragmentShader = 'varying vec3 vWorld;\n' + s.fragmentShader.replace('void main() {', DRAPE_GLSL + GROUND_GLSL + 'void main() {')
       .replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = groundAt(vWorld.xz, diffuseColor.rgb);');
   };
   return m;
