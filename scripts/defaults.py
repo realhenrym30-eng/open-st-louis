@@ -1,4 +1,4 @@
-"""Which mapped buildings get a default model (viewer/landmarks/defaults.js): the ten most common kinds of places, found by name and tags.
+"""Which mapped buildings get a default model (viewer/landmarks/defaults.js): the most common kinds of places, found by name and tags.
 
 Writes data/derived/defaults.json: { key: [kind, brand, x, y, deg] }, x/y the middle in map metres, deg the direction of the wall that looks at
 the nearest street. Hand-built landmarks are left out, so are towers and names that only sound like one (a bank's garage, "Shell Building").
@@ -21,6 +21,16 @@ CHURCH = re.compile(r"church|chapel|tabernacle|temple|cathedral|baptist|assembly
 SCHOOL = re.compile(r"\bschool|academy|elementary"); NOTSCHOOL = re.compile(r"retirement|apartments|lofts|stadium|field|gym|garage|museum")
 SHOP = {"convenience": ("gas", "shop"), "supermarket": ("market", "other"), "car_repair": ("auto", "other"), "car_parts": ("auto", "other"), "tyres": ("auto", "other"), "chemist": ("pharmacy", "other")}
 
+# The next most common kinds, tried after the ones above: kind, building tags, shop tags, names, names to leave alone.
+MORE = [("library", "", "", r"\blibrary\b", "museum|marketplace|annex"), ("police", "", "", r"\bpolice\b", "memorial|garage"), ("post", "", "", r"\bpost office\b|^usps", "old |lofts"),
+        ("dollar", "", "variety_store", r"dollar (general|tree)|family dollar", "^$"), ("storage", "", "storage_rental", r"\bstorage\b", "cold|salt"), ("funeral", "", "funeral_directors", r"funeral|mortuary", "^$"), ("laundry", "", "laundry dry_cleaning", r"laundromat|laundry|coin wash|cleaners", "lofts|old "),
+        ("dealer", "", "car motorcycle truck", r"^$", "^$"), ("parking", "parking", "", r"parking garage|\bgarage$|parking structure", "transit|bus|fire|metro"), ("hotel", "hotel", "", r"\b(hotel|motel|inn|suites)\b", "lofts|apartments|old "),
+        ("medical", "hospital", "", r"hospital|medical (center|building|office)|clinic|health (center|care)|urgent care", "animal school|garage"), ("dine", "restaurant", "deli bakery alcohol", r"restaurant|\bcafe\b|\bgrill\b|\bpizza|\bbar\b|\bpub\b|tavern|\bbbq\b|diner|chicken|chop suey|bistro|steakhouse", "building|supply|museum"),
+        ("loft", "", "", r"\blofts?\b", "church|school"), ("flats", "apartments dormitory yes;apartments", "", r"apartments?\b|condominiums?\b|\bmanor\b", "garage|club"), ("office", "office government", "", r"office building|professional building|\bcorporate\b", "post"),
+        ("works", "warehouse industrial manufacture", "wholesale", r"warehouse|\bsupply\b|manufacturing|industries", "museum|lofts"), ("salon", "", "hairdresser beauty tattoo", r"barber|beauty|\bsalon\b|nails", "supply")]
+
+BIG = dict(flats=9000, loft=9000, hotel=9000, medical=16000, parking=16000, office=12000, works=30000, storage=12000, library=6000, dealer=9000)      # may be taller than a shop; largest outline in m2
+
 
 def kind(t):
     n = (t.get("name") or "").lower().replace("\u2019", "'")
@@ -32,6 +42,8 @@ def kind(t):
     if n and SCHOOL.search(n) and not NOTSCHOOL.search(n) or t["building"] == "school" and not (n and NOTSCHOOL.search(n)): return "school", ""
     if t["building"] == "fire_station" or "engine house" in n: return "fire", ""
     if t.get("shop") in SHOP and not NOT.search(n): return SHOP[t["shop"]]
+    for k, b, s, r, no in MORE:
+        if (t["building"] in b.split() or t.get("shop") in s.split() or n and re.search(r, n)) and not (n and re.search(no, n)): return k, ""
 
 
 def main():
@@ -71,7 +83,9 @@ def main():
         q = kind(t)
         if not q or area(p) < 45: continue
         h = L.get(k) or 0
-        if q[0] not in ("church", "school") and (h > 13 or area(p) > (12000 if q[0] == "market" else 4500)) or q[0] == "church" and area(p) > 3500 or q[0] == "school" and h > 26: continue
+        if q[0] in BIG:
+            if h > 34 or area(p) < 70 or area(p) > BIG[q[0]]: continue
+        elif q[0] not in ("church", "school") and (h > 13 or area(p) > (12000 if q[0] == "market" else 4500)) or q[0] == "church" and area(p) > 3500 or q[0] == "school" and h > 26: continue
         out[k] = [*q, *front(p)]
     # Fuel canopies: named ones, and nameless ones next to a station. The shop and its canopy share one brand; a nameless building right beside a named canopy is taken for its shop.
     named = {k: next((b for g, b, r in BRANDS if g == "gas" and re.search(r, (t.get("name") or "").lower())), "") for k, (t, p) in B.items() if t["building"] == "roof" and k not in marks and k not in drop and 60 < area(p) < 900}
