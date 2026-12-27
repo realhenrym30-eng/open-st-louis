@@ -1141,7 +1141,8 @@
   ],
   "guess": {
    "w1544074200": 9.0
-  }
+  },
+  "check": "The front toward the parking lot was not seen and is our guess (needs checking)."
  },
  "target-hampton": {
   "name": "Target, Hampton Village",
@@ -1280,5 +1281,903 @@
   "keys": [
    "w238384942"
   ]
+ },
+ "gustine-4444": {
+  "name": "Brick building, 4444 Gustine Avenue",
+  "main": "w776734240",
+  "keys": [
+   "w776734240"
+  ],
+  "on": "2026-12-27"
+ },
+ "extra-space-gravois": {
+  "name": "Extra Space Storage, Gravois Avenue",
+  "main": "w1057742093",
+  "keys": [
+   "w1057742093"
+  ],
+  "on": "2026-12-27"
+ },
+ "elliott-2701": {
+  "name": "Warehouse, 2701 Elliott Avenue",
+  "main": "w554745284",
+  "keys": [
+   "w554745284"
+  ],
+  "on": "2026-12-27"
+ },
+ "south-2nd-1589": {
+  "name": "Office warehouse, 1589 South 2nd Street",
+  "main": "w442339233",
+  "keys": [
+   "w442339233"
+  ],
+  "on": "2026-12-27"
+ },
+ "delmar-8241": {
+  "name": "Apartment building, 8241 Delmar Boulevard",
+  "main": "r20146163.0",
+  "keys": [
+   "r20146163.0"
+  ],
+  "on": "2026-12-27"
+ },
+ "riverview-north": {
+  "name": "Warehouse on the north river road",
+  "main": "w1471548939",
+  "keys": [
+   "w1471548939"
+  ],
+  "guess": {
+   "w1471548939": 9.0
+  },
+  "on": "2026-12-27",
+  "see": "Wall look is a guess: no picture of it was found (needs checking)."
+ },
+ "broadway-8655": {
+  "name": "Grey painted warehouse, 8655 South Broadway",
+  "main": "w1442835809",
+  "keys": [
+   "w1442835809"
+  ],
+  "on": "2026-12-27"
+ },
+ "berthold-5279": {
+  "name": "Low brick workshops on Berthold Avenue",
+  "main": "w382463816",
+  "keys": [
+   "w382463816"
+  ],
+  "on": "2026-12-27"
+ },
+ "fillmore-plant": {
+  "name": "Green metal plant on Fillmore Street",
+  "main": "w1204677005",
+  "keys": [
+   "w1204677005"
+  ],
+  "on": "2026-12-27"
+ },
+ "nga-west-garage": {
+  "name": "NGA campus, west parking garage",
+  "main": "w1267274150",
+  "keys": [
+   "w1267274150"
+  ],
+  "on": "2026-12-27"
+ },
+ "nga-east-garage": {
+  "name": "NGA campus, east parking garage",
+  "main": "w997620004",
+  "keys": [
+   "w997620004"
+  ],
+  "on": "2026-12-27"
+ },
+ "bremen-70": {
+  "name": "Plant with conveyors on Bremen Avenue",
+  "main": "w843310274",
+  "keys": [
+   "w843310274"
+  ],
+  "on": "2026-12-27"
+ },
+ "slu-high-school": {
+  "name": "Saint Louis University High School",
+  "main": "w163224624",
+  "keys": [
+   "w163224624"
+  ],
+  "on": "2026-12-27"
+ },
+ "kingshighway-1234": {
+  "name": "Brick and metal warehouse, 1234 South Kingshighway",
+  "main": "w623282078",
+  "keys": [
+   "w623282078"
+  ],
+  "on": "2026-12-27"
+ },
+ "stadium-east-garage": {
+  "name": "Stadium East Garage",
+  "main": "w102759632",
+  "keys": [
+   "w102759632"
+  ],
+  "on": "2026-12-27"
+ },
+ "broadway-3812": {
+  "name": "White warehouse, 3812 North Broadway",
+  "main": "w622613728",
+  "keys": [
+   "w622613728"
+  ],
+  "on": "2026-12-27"
+ },
+ "tesson-warehouse": {
+  "name": "White brick warehouse on Tesson Street",
+  "main": "w622825619",
+  "keys": [
+   "w622825619"
+  ],
+  "on": "2026-12-27"
+ },
+ "slu-hospital-west": {
+  "name": "SSM Health building on South Spring Avenue",
+  "main": "w905233929",
+  "keys": [
+   "w905233929"
+  ],
+  "on": "2026-12-27"
+ },
+ "us-durum": {
+  "name": "US Durum Milling",
+  "main": "w1528538636",
+  "keys": [
+   "w1528538636"
+  ],
+  "on": "2026-12-27",
+  "see": "Wall look is a guess: no picture of it was found (needs checking)."
+ },
+ "home-depot-kingshighway": {
+  "name": "The Home Depot, South Kingshighway",
+  "main": "w280903724",
+  "keys": [
+   "w280903724"
+  ],
+  "on": "2026-12-27"
+ },
+ "south-3rd-2330": {
+  "name": "Blue-grey warehouse, 2330 South 3rd Street",
+  "main": "w511791480",
+  "keys": [
+   "w511791480"
+  ],
+  "on": "2026-12-27"
+ },
+ "enterprise-olive": {
+  "name": "Enterprise office on Walters Way Lane",
+  "main": "w1174640917",
+  "keys": [
+   "w1174640917"
+  ],
+  "on": "2026-12-27"
+ },
+ "extra-space-vandeventer": {
+  "name": "Extra Space Storage, South Vandeventer Avenue",
+  "main": "w267431611",
+  "keys": [
+   "w267431611"
+  ],
+  "on": "2026-12-27"
+ },
+ "union-4222": {
+  "name": "White metal hall, 4222 Union Boulevard",
+  "main": "w619917192",
+  "keys": [
+   "w619917192"
+  ],
+  "on": "2026-12-27"
+ },
+ "koken": {
+  "name": "Koken Manufacturing",
+  "main": "w271633715",
+  "keys": [
+   "w271633715"
+  ],
+  "on": "2026-12-27"
+ },
+ "manchester-6647": {
+  "name": "Old shopping center, 6647 Manchester Avenue",
+  "main": "w552691461",
+  "keys": [
+   "w552691461"
+  ],
+  "on": "2026-12-27"
+ },
+ "delor-plant": {
+  "name": "Plant on Delor Street",
+  "main": "w627294658",
+  "keys": [
+   "w627294658"
+  ],
+  "on": "2026-12-27"
+ },
+ "san-francisco-5011": {
+  "name": "White factory, 5011 San Francisco Avenue",
+  "main": "r8596478.0",
+  "keys": [
+   "r8596478.0"
+  ],
+  "on": "2026-12-27"
+ },
+ "gravois-4415": {
+  "name": "Brick and metal warehouse, 4415 Gravois Avenue",
+  "main": "w435240011",
+  "keys": [
+   "w435240011"
+  ],
+  "on": "2026-12-27"
+ },
+ "natural-bridge-5667": {
+  "name": "Grey metal hall, 5667 Natural Bridge Avenue",
+  "main": "w619920666",
+  "keys": [
+   "w619920666"
+  ],
+  "on": "2026-12-27"
+ },
+ "price-1232": {
+  "name": "Dark grey warehouse, 1232 North Price Road",
+  "main": "w1177429560",
+  "keys": [
+   "w1177429560"
+  ],
+  "on": "2026-12-27"
+ },
+ "county-courthouse": {
+  "name": "St. Louis County Courts building",
+  "main": "w120127038",
+  "keys": [
+   "w120127038"
+  ],
+  "on": "2026-12-27"
+ },
+ "morganford-3365": {
+  "name": "Warehouse behind Morganford Road",
+  "main": "w628168457",
+  "keys": [
+   "w628168457"
+  ],
+  "on": "2026-12-27"
+ },
+ "mackenzie-pointe": {
+  "name": "Mackenzie Pointe shopping center",
+  "main": "w507379203",
+  "keys": [
+   "w507379203"
+  ],
+  "guess": {
+   "w507379203": 7.5
+  },
+  "on": "2026-12-27"
+ },
+ "duncan-central-garage": {
+  "name": "Duncan Central Garage",
+  "main": "w702895006",
+  "keys": [
+   "w702895006"
+  ],
+  "on": "2026-12-27"
+ },
+ "enterprise-brentwood-garage": {
+  "name": "Enterprise garage, South Brentwood Boulevard",
+  "main": "w272611931",
+  "keys": [
+   "w272611931"
+  ],
+  "on": "2026-12-27"
+ },
+ "lasco-gustine": {
+  "name": "Buff brick warehouse, 4550 Gustine Avenue",
+  "main": "w776734243",
+  "keys": [
+   "w776734243"
+  ],
+  "on": "2026-12-27"
+ },
+ "continental-fabricators": {
+  "name": "Continental Fabricators, Wise Avenue",
+  "main": "w1336507434",
+  "keys": [
+   "w1336507434"
+  ],
+  "on": "2026-12-27"
+ },
+ "siemers-shed": {
+  "name": "Metal hall on Siemers Lane",
+  "main": "w997532018",
+  "keys": [
+   "w997532018"
+  ],
+  "on": "2026-12-27"
+ },
+ "woodward-lofts": {
+  "name": "Woodward Lofts, Tower Grove Avenue",
+  "main": "w623282065",
+  "keys": [
+   "w623282065"
+  ],
+  "on": "2026-12-27"
+ },
+ "mcguire-moving": {
+  "name": "McGuire Moving and Storage",
+  "main": "w622828984",
+  "keys": [
+   "w622828984"
+  ],
+  "on": "2026-12-27"
+ },
+ "macklind-wise": {
+  "name": "Low concrete building, Macklind and Wise Avenues",
+  "main": "w1100736151",
+  "keys": [
+   "w1100736151"
+  ],
+  "on": "2026-12-27"
+ },
+ "microfinish": {
+  "name": "Microfinish, Gratiot Street",
+  "main": "w625192046",
+  "keys": [
+   "w625192046"
+  ],
+  "on": "2026-12-27"
+ },
+ "south-39th-1233": {
+  "name": "Red brick works, 1233 South 39th Street",
+  "main": "w1558622983",
+  "keys": [
+   "w1558622983"
+  ],
+  "on": "2026-12-27"
+ },
+ "gustine-4441": {
+  "name": "Buff brick warehouse, 4441 Gustine Avenue",
+  "main": "w776734242",
+  "keys": [
+   "w776734242"
+  ],
+  "on": "2026-12-27"
+ },
+ "grand-hall-red": {
+  "name": "Red university hall with a green spire, South Grand Boulevard",
+  "main": "w238755896",
+  "keys": [
+   "w238755896"
+  ],
+  "on": "2026-12-27"
+ },
+ "childrens-hospital": {
+  "name": "St. Louis Children's Hospital",
+  "main": "r8493363.0",
+  "keys": [
+   "r8493363.0"
+  ],
+  "on": "2026-12-27"
+ },
+ "dielman-1200": {
+  "name": "Brick and panel warehouse, 1200 Dielman Industrial Court",
+  "main": "w1174928392",
+  "keys": [
+   "w1174928392"
+  ],
+  "guess": {
+   "w1174928392": 8.0
+  },
+  "on": "2026-12-27"
+ },
+ "ouida-6301": {
+  "name": "Brick freight house, 6301 Ouida Avenue",
+  "main": "w385726046",
+  "keys": [
+   "w385726046"
+  ],
+  "on": "2026-12-27"
+ },
+ "market-low-works": {
+  "name": "Grey works with sawtooth roof behind Market Street",
+  "main": "w388299025",
+  "keys": [
+   "w388299025"
+  ],
+  "on": "2026-12-27"
+ },
+ "market-3728": {
+  "name": "Grey warehouse, 3728 Market Street",
+  "main": "w388299024",
+  "keys": [
+   "w388299024"
+  ],
+  "on": "2026-12-27"
+ },
+ "etzel-6309": {
+  "name": "Brick and glass works, 6309 Etzel Avenue",
+  "main": "w635820210",
+  "keys": [
+   "w635820210"
+  ],
+  "on": "2026-12-27"
+ },
+ "young-federal": {
+  "name": "Robert A. Young Federal Building",
+  "main": "w28750045",
+  "keys": [
+   "w28750045"
+  ],
+  "on": "2026-12-27"
+ },
+ "north-river-plant": {
+  "name": "Plant near the north riverfront",
+  "main": "w1000025898",
+  "keys": [
+   "w1000025898"
+  ],
+  "on": "2026-12-27",
+  "see": "Wall look is a guess: no picture of it was found (needs checking)."
+ },
+ "clayton-garage-wumc": {
+  "name": "Clayton Garage, medical campus",
+  "main": "w266156863",
+  "keys": [
+   "w266156863"
+  ],
+  "on": "2026-12-27"
+ },
+ "euclid-garage": {
+  "name": "Euclid Garage, medical campus",
+  "main": "w312637387",
+  "keys": [
+   "w312637387"
+  ],
+  "on": "2026-12-27"
+ },
+ "stadium-west-garage": {
+  "name": "Stadium West Garage",
+  "main": "w28656411",
+  "keys": [
+   "w28656411"
+  ],
+  "on": "2026-12-27"
+ },
+ "jefferson-freight": {
+  "name": "Freight terminal on Scott Avenue",
+  "main": "w238322927",
+  "keys": [
+   "w238322927"
+  ],
+  "on": "2026-12-27"
+ },
+ "volpi-foods": {
+  "name": "Volpi Foods, Northrup Avenue",
+  "main": "w1583376585",
+  "keys": [
+   "w1583376585"
+  ],
+  "on": "2026-12-27"
+ },
+ "clayton-high": {
+  "name": "Clayton High School",
+  "main": "w120127036",
+  "keys": [
+   "w120127036"
+  ],
+  "on": "2026-12-27"
+ },
+ "frontenac-hilton": {
+  "name": "Hilton St. Louis Frontenac",
+  "main": "w317875086",
+  "keys": [
+   "w317875086"
+  ],
+  "guess": {
+   "w317875086": 12.5
+  },
+  "on": "2026-12-27"
+ },
+ "gustine-delor-south": {
+  "name": "Brick works, Delor Street and Gustine Avenue",
+  "main": "w627294657",
+  "keys": [
+   "w627294657"
+  ],
+  "on": "2026-12-27"
+ },
+ "flood-wall-warehouse": {
+  "name": "Riverfront warehouse, north of downtown",
+  "main": "w1017245293",
+  "keys": [
+   "w1017245293"
+  ],
+  "on": "2026-12-27"
+ },
+ "river-city-park": {
+  "name": "River City Business Park warehouse",
+  "main": "w1442835808",
+  "keys": [
+   "w1442835808"
+  ],
+  "guess": {
+   "w1442835808": 10.0
+  },
+  "on": "2026-12-27"
+ },
+ "cic-4240": {
+  "name": "CIC, 4240 Duncan Avenue",
+  "main": "w435834137",
+  "keys": [
+   "w435834137"
+  ],
+  "on": "2026-12-27"
+ },
+ "cochran-va": {
+  "name": "John J. Cochran Veterans Hospital",
+  "main": "w482939049",
+  "keys": [
+   "w482939049"
+  ],
+  "on": "2026-12-27"
+ },
+ "dale-5907": {
+  "name": "Tan warehouse, 5907 Dale Avenue",
+  "main": "w564435545",
+  "keys": [
+   "w564435545"
+  ],
+  "on": "2026-12-27"
+ },
+ "center-of-clayton": {
+  "name": "The Center of Clayton",
+  "main": "w120127044",
+  "keys": [
+   "w120127044"
+  ],
+  "on": "2026-12-27"
+ },
+ "beaumont-high": {
+  "name": "Beaumont High School",
+  "main": "w518843820",
+  "keys": [
+   "w518843820"
+  ],
+  "on": "2026-12-27"
+ },
+ "natural-bridge-5433": {
+  "name": "White warehouse, 5433 Natural Bridge Avenue",
+  "main": "w619920659",
+  "keys": [
+   "w619920659"
+  ],
+  "on": "2026-12-27"
+ },
+ "chouteau-3648": {
+  "name": "New building on Chouteau Avenue",
+  "main": "w1539182117",
+  "keys": [
+   "w1539182117"
+  ],
+  "guess": {
+   "w1539182117": 20.0
+  },
+  "on": "2026-12-27"
+ },
+ "sublette-hall": {
+  "name": "Industrial hall near Sublette Avenue",
+  "main": "w1488718199",
+  "keys": [
+   "w1488718199"
+  ],
+  "on": "2026-12-27"
+ },
+ "grand-1642": {
+  "name": "Former hospital, 1642 South Grand Boulevard",
+  "main": "w283534821",
+  "keys": [
+   "w283534821"
+  ],
+  "on": "2026-12-27"
+ },
+ "maple-6323": {
+  "name": "Silver metal works, 6323 Maple Avenue",
+  "main": "w635820185",
+  "keys": [
+   "w635820185"
+  ],
+  "on": "2026-12-27"
+ },
+ "chain-of-rocks-basins": {
+  "name": "Chain of Rocks waterworks building",
+  "main": "w1341663300",
+  "keys": [
+   "w1341663300"
+  ],
+  "on": "2026-12-27",
+  "see": "Wall look is a guess: no picture of it was found (needs checking)."
+ },
+ "kreys-packing": {
+  "name": "Old Krey packing plant, North Florissant Avenue",
+  "main": "w627095711",
+  "keys": [
+   "w627095711"
+  ],
+  "on": "2026-12-27"
+ },
+ "gustine-south-4444": {
+  "name": "Buff warehouse near Gustine and Bingham Avenues",
+  "main": "w776734244",
+  "keys": [
+   "w776734244"
+  ],
+  "on": "2026-12-27"
+ },
+ "roosevelt-high": {
+  "name": "Roosevelt High School",
+  "main": "w149732059",
+  "keys": [
+   "w149732059"
+  ],
+  "on": "2026-12-27"
+ },
+ "riverview-plant": {
+  "name": "Industrial building near the north riverfront",
+  "main": "w919373572",
+  "keys": [
+   "w919373572"
+  ],
+  "on": "2026-12-27",
+  "see": "Wall look is a guess: no picture of it was found (needs checking)."
+ },
+ "center-advanced-medicine": {
+  "name": "Center for Advanced Medicine",
+  "main": "w335875246",
+  "keys": [
+   "w335875246"
+  ],
+  "on": "2026-12-27"
+ },
+ "san-francisco-5040": {
+  "name": "Yellow brick works, 5040 San Francisco Avenue",
+  "main": "w619917182",
+  "keys": [
+   "w619917182"
+  ],
+  "on": "2026-12-27"
+ },
+ "vandeventer-1930": {
+  "name": "Works off South Vandeventer Avenue",
+  "main": "r20124813.0",
+  "keys": [
+   "r20124813.0"
+  ],
+  "on": "2026-12-27"
+ },
+ "marconi-works": {
+  "name": "Industrial building on Marconi Avenue",
+  "main": "w628179788",
+  "keys": [
+   "w628179788"
+  ],
+  "on": "2026-12-27"
+ },
+ "brittany-woods": {
+  "name": "Brittany Woods school, University City",
+  "main": "r8823601.0",
+  "keys": [
+   "r8823601.0"
+  ],
+  "on": "2026-12-27"
+ },
+ "desloge-tower": {
+  "name": "Firmin Desloge Hospital tower",
+  "main": "w238775679",
+  "keys": [
+   "w238775679"
+  ],
+  "on": "2026-12-27"
+ },
+ "lambdin-3119": {
+  "name": "Tan and brick works, 3119 Lambdin Avenue",
+  "main": "w659545262",
+  "keys": [
+   "w659545262"
+  ],
+  "on": "2026-12-27"
+ },
+ "europa-market": {
+  "name": "Europa Market Import Foods warehouse",
+  "main": "w1528538649",
+  "keys": [
+   "w1528538649"
+  ],
+  "on": "2026-12-27"
+ },
+ "seventh-street-garage": {
+  "name": "7th Street Garage",
+  "main": "w319760644",
+  "keys": [
+   "w319760644"
+  ],
+  "guess": {
+   "w319760644": 30.0
+  },
+  "on": "2026-12-27"
+ },
+ "the-victor": {
+  "name": "The Victor",
+  "main": "r18676418.0",
+  "keys": [
+   "r18676418.0"
+  ],
+  "on": "2026-12-27"
+ },
+ "north-7th-1731": {
+  "name": "Brick freight station, 1731 North 7th Street",
+  "main": "w239569268",
+  "keys": [
+   "w239569268"
+  ],
+  "on": "2026-12-27"
+ },
+ "cottage-school": {
+  "name": "School on Cottage Avenue",
+  "main": "r11086264.0",
+  "keys": [
+   "r11086264.0"
+  ],
+  "on": "2026-12-27"
+ },
+ "forensic-north": {
+  "name": "Forensic Treatment Center North",
+  "main": "r6669806.0",
+  "keys": [
+   "r6669806.0"
+  ],
+  "on": "2026-12-27"
+ },
+ "moda-hill": {
+  "name": "Moda at The Hill",
+  "main": "r20212139.0",
+  "keys": [
+   "r20212139.0"
+  ],
+  "guess": {
+   "r20212139.0": 15.5
+  },
+  "on": "2026-12-27"
+ },
+ "kienlen-hall": {
+  "name": "Works on Kienlen Avenue",
+  "main": "w638018337",
+  "keys": [
+   "w638018337"
+  ],
+  "on": "2026-12-27"
+ },
+ "emerson-forsyth": {
+  "name": "Emerson building, 8050 Forsyth Boulevard",
+  "main": "w1354922821",
+  "keys": [
+   "w1354922821"
+  ],
+  "on": "2026-12-27"
+ },
+ "imos-hq": {
+  "name": "Imo's Pizza headquarters",
+  "main": "w271634272",
+  "keys": [
+   "w271634272"
+  ],
+  "on": "2026-12-27"
+ },
+ "rodenheiser": {
+  "name": "Moog/Rodenheiser Automotive Building, Ranken",
+  "main": "w212109437",
+  "keys": [
+   "w212109437"
+  ],
+  "on": "2026-12-27"
+ },
+ "hereford-2708": {
+  "name": "White warehouse, 2708 Hereford Street",
+  "main": "w628179808",
+  "keys": [
+   "w628179808"
+  ],
+  "on": "2026-12-27"
+ },
+ "chroma": {
+  "name": "Chroma Apartments",
+  "main": "w675464369",
+  "keys": [
+   "w675464369",
+   "r15956851.0"
+  ],
+  "guess": {
+   "w675464369": 18.0,
+   "r15956851.0": 18.0
+  },
+  "on": "2026-12-27"
+ },
+ "dubourg-high": {
+  "name": "Bishop DuBourg High School",
+  "main": "w616728846",
+  "keys": [
+   "w616728846"
+  ],
+  "on": "2026-12-27"
+ },
+ "broadway-6326": {
+  "name": "Pink brick works, 6326 South Broadway",
+  "main": "w622951109",
+  "keys": [
+   "w622951109"
+  ],
+  "on": "2026-12-27"
+ },
+ "walsh-associates": {
+  "name": "Walsh & Associates, 5401 Manchester Avenue",
+  "main": "w1360928248",
+  "keys": [
+   "w1360928248"
+  ],
+  "on": "2026-12-27"
+ },
+ "taylor-954": {
+  "name": "Elite Commercial Service, East Taylor Avenue",
+  "main": "w637463959",
+  "keys": [
+   "w637463959"
+  ],
+  "on": "2026-12-27"
+ },
+ "healthworks": {
+  "name": "HealthWorks! Kids' Museum St. Louis",
+  "main": "w620203434",
+  "keys": [
+   "w620203434"
+  ],
+  "on": "2026-12-27"
+ },
+ "avient-papin": {
+  "name": "Avient, Papin Street",
+  "main": "w1468939110",
+  "keys": [
+   "w1468939110"
+  ],
+  "on": "2026-12-27"
+ },
+ "euclid-5414": {
+  "name": "Low warehouse, 5414 North Euclid Avenue",
+  "main": "w1470898160",
+  "keys": [
+   "w1470898160"
+  ],
+  "on": "2026-12-27"
+ },
+ "danforth-center": {
+  "name": "Donald Danforth Plant Science Center",
+  "main": "w878939650",
+  "keys": [
+   "w878939650"
+  ],
+  "on": "2026-12-27"
+ },
+ "the-icon": {
+  "name": "The Icon, South Grand Boulevard",
+  "main": "w238384577",
+  "keys": [
+   "w238384577"
+  ],
+  "on": "2026-12-27"
  }
 }

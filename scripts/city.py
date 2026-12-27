@@ -57,7 +57,7 @@ KIND = {"house": 0, "detached": 0, "residential": 0, "apartments": 1, "garage": 
 
 
 def far():
-    marks = set(re.findall(r"['\"]([wr]\d+(?:\.\d+)?)['\"]", "\n".join(p.read_text() for p in (ROOT / "viewer/landmarks").glob("*.js")))); buf, trees, total = bytearray(), bytearray(), 0
+    marks = set(re.findall(r"['\"]([wr]\d+(?:\.\d+)?)['\"]", "\n".join(p.read_text() for p in (ROOT / "viewer/landmarks").glob("*.js")))) | set(load(D / "derived/overlaps.json")); buf, trees, total = bytearray(), bytearray(), 0
     xy = lambda g: [((p[1] if isinstance(p, list) else p["lon"]), (p[0] if isinstance(p, list) else p["lat"])) for p in g]
     for c in CELLS:
         i, j = map(int, c.split("_")); els = load(D / "tiles" / f"{c}.json")["elements"] + (load(D / "derived/footprints" / f"{c}.json", {}) or {}).get("elements", []); L = load(D / "derived/lidar" / f"{c}.json")["buildings"]

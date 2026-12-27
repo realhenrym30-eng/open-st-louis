@@ -1,0 +1,7 @@
+{
+ "note": "Blocks rebuilt after the 2017 height survey. Ring: the block in local metres (east, north), drawn by hand around the mapped new drives and the cleared ground in the 2022 USDA aerial. Paving and stalls are laid out by rule beside the mapped drives; the grass is illustrative.",
+ "sites": [
+  {"name": "Market at Olive, north side (Costco and Target)", "ring": [[-14676,5575],[-14550,5579],[-14451,5579],[-14451,5525],[-14425,5475],[-14417,5440],[-14417,5245],[-14700,5241],[-14785,5250],[-14787,5322],[-14778,5370],[-14750,5470]]},
+  {"name": "Market at Olive, south side", "ring": [[-14795,5212],[-14415,5209],[-14415,5083],[-14560,5083],[-14655,5105],[-14655,5040],[-14795,5040]]}
+ ]
+}

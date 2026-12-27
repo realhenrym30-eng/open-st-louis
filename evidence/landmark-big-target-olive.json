@@ -3,7 +3,7 @@
   "url": "https://www.openstreetmap.org/way/1544074200",
   "locator": "building w1544074200",
   "credit": "OpenStreetMap contributors",
-  "drawn_by_hand": "Window and door counts, wall details and the sides not seen. Height worked out from the number of floors or by eye (needs checking).",
+  "drawn_by_hand": "Window and door counts, wall details and the sides not seen. Height worked out from the number of floors or by eye (needs checking). The front toward the parking lot was not seen and is our guess (needs checking).",
   "date_checked": null,
   "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/big-looks.js, viewer/landmarks/big-shapes.js",
   "status": "illustrative",
