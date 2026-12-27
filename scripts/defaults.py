@@ -5,6 +5,7 @@ the nearest street; "row" entries end with a list of single houses. Hand-built l
 Run again after the map or viewer/landmarks/ changes."""
 import json, math, re
 from collections import Counter
+from itertools import accumulate
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]; KX, KY = 111320 * math.cos(math.radians(38.627)), 110950
@@ -157,6 +158,37 @@ def downtown(q, t, a, h, m):
     return pick("glazedblock", "deco", "concreteblock", "oldhotel", "glassbox", "ribbon", "romanesque")
 
 
+# A second round of looks (viewer/landmarks/more-types.js), so the same few don't repeat. Which building gets which is a guess from size, height, place and chance; needs checking.
+def vary(q, t, a, h, m, tall=False):
+    c = chance(m[0] + 31.7, m[1] - 12.9, 60); n = (t.get("name") or "").lower(); b = t.get("building", "yes"); city = CITY(m[0])
+    if b == "greenhouse" and a > 8: return "greenhouse"
+    if b == "grandstand" and a < 3000: return "bleachers"
+    if b in ("guardhouse", "guard_booth", "gatehouse") and a < 60: return "booth"
+    pick = lambda *z: next((k for k, w in zip(z[::2], accumulate(z[1::2])) if c < w), q)      # kind, share out of 60, ...
+    if q == "church":
+        if a < 330 and h < 12: return pick("whitechapel", 22, "tentchurch", 7)
+        if a > 700 and h > 14: return pick("twinchurch", 24)
+        return pick("tentchurch", 14 if city else 26)
+    if q == "school": return pick("lowschool", 34) if h < 9 else q
+    if q == "garage": return "carriage" if h > 4.8 and a > 38 and c < 40 else q
+    if q == "foursquare": return pick("twoflat", 24, "queenanne", 10, "craftsman", 8 if h < 8.5 else 0) if city else pick("queenanne", 8, "craftsman", 14)
+    if q == "bungalow": return pick("craftsman", 12) if h < 8 else pick("twoflat", 14)
+    if q == "northside": return pick("twoflat", 18) if h > 6.4 else q
+    if q == "soulard": return pick("flounder", 5) if a < 130 else pick("tavern", 2)
+    if q == "ranch": return pick("midcentury", 9, "raisedranch", 10)
+    if q == "split": return pick("raisedranch", 24, "midcentury", 6)
+    if q == "colonial": return pick("raisedranch", 5) if h < 8.5 else q
+    if q == "cape": return pick("craftsman", 9)
+    if q in ("garden", "flats"): return pick("townhomes", 16 if q == "garden" else 5, "gallery", 16 if q == "garden" else 8, "castleflats", 4 if q == "garden" else 14) if 5.4 < h < 17 and a < 4000 else q
+    if q == "walkup": return pick("castleflats", 18, "gallery", 7, "twoflat", 8 if a < 260 and h < 10 else 0) if h > 6 else q
+    if q in ("storefront", "smallshop"): return pick("tavern", 13 if a < 420 else 0, "glazedshops", 14 if h < 7.6 and a > 110 else 0, "mansardoffice", 5 if h < 8 else 0, "workshop", 8 if h < 7 else 0)
+    if q == "strip": return pick("glazedshops", 16 if city else 4, "workshop", 8)
+    if q == "lowoffice": return pick("mansardoffice", 16 if h < 8 and a < 1500 else 0, "workshop", 8 if h < 6 and a < 900 else 0, "barrel", 6 if 250 < a < 2500 and city else 0)
+    if q in ("brickworks", "works"): return pick("sawtooth", 13 if a > 700 and h > 5.8 else 0, "barrel", 13 if 250 < a < 2600 else 0, "truckdock", 6 if a > 1500 else 0)
+    if q == "metalshed": return pick("truckdock", 22 if a > 1300 and h > 5.4 else 0, "workshop", 20 if a < 900 and h < 8 else 0, "barrel", 7 if 250 < a < 2200 else 0, "carwash", 1 if 120 < a < 420 and h < 6 else 0)
+    return q
+
+
 def main():
     B, S, L, Q = {}, {}, {}, {}
     marks = set(re.findall(r"'([wr]\d+(?:\.\d+)?)'", "\n".join(" ".join(re.findall(r"keys: \[[^\]]*\]", f.read_text(encoding="utf8"))) for f in (ROOT / "viewer/landmarks").glob("*.js"))))
@@ -258,10 +290,14 @@ def main():
     for k, (t, p) in [*found.items(), *B.items()]:
         if k in out or k in marks or k in drop or len(p) < 3: continue
         a, m, h = area(p), mid(p), L.get(k) or 0; lot = Q.get(k)
-        if not lot or a < 9: continue
+        if a < 9 or not lot and k not in B: continue
+        if not lot:      # newer than the height survey: guess the height from the mapped floors, else from the size
+            try: h = float(t['building:levels']) * 3.3 + .6
+            except (KeyError, ValueError): h = 2.8 if a < 60 else 7 if a < 420 and t.get('building') in HOUSE else 3.2 if t.get('building') in ('roof', 'garage', 'shed', 'service', 'carport') else 6
+            L[k] = h
         v = front(p); near, big = gap; q = nameless(t, a, h, m, big, near, use(m))
-        z = q; q = downtown(q, t, a, h, m); fresh["downtown"] += q != z
-        if not q or a > 1800 and lot.get("t") == "levels" and len(lot.get("layers") or []) > 2: continue      # a big building in several steps keeps its measured shape
+        z = q; q = downtown(q, t, a, h, m); fresh["downtown"] += q != z; q = q or (vary(None, t, a, h, m) if t.get('building') in ('greenhouse', 'grandstand', 'guardhouse') else None)
+        if not q or a > 1800 and lot and lot.get("t") == "levels" and len(lot.get("layers") or []) > 2: continue      # a big building in several steps keeps its measured shape
         if q == "house":
             z = hood(*m); c = chance(m[0], m[1], 12); street = chance(math.floor(m[0] / 260), math.floor(m[1] / 260), 60); w = (OLD[street % 4] if CITY(m[0]) else SUBURB[street % 5])
             q = z[0] if z else "duplex" if c == 0 and a > 170 else "modern" if c == 1 and h > 7 else w[c % len(w)]
@@ -273,6 +309,10 @@ def main():
                 if y: out[k] = ["row", z[0] if z else OLD[chance(math.floor(m[0] / 260), math.floor(m[1] / 260), 60) % 4][0], *w, y]; fresh["row"] += len(y); continue
         if q in ("garage", "shed") and near > 20: v[2] = round((v[2] + 180) % 360, 1)      # garages open to the alley behind
         out[k] = [q, "", *v]; fresh[q] += 1
+    was = Counter(v[0] for v in out.values())
+    for k, v in out.items():
+        t, p = B.get(k) or found[k]
+        if v[0] != "row" and v[1] == "" or v[0] in ("church", "school", "flats", "works"): v[0] = vary(v[0], t, area(p), L.get(k) or 0, mid(p))
     print("types without a name:", dict(fresh.most_common()))
     # Fuel canopies: named ones, and nameless ones next to a station. The shop and its canopy share one brand; a nameless building right beside a named canopy is taken for its shop.
     named = {k: next((b for g, b, r in BRANDS if g == "gas" and re.search(r, (t.get("name") or "").lower())), "") for k, (t, p) in B.items() if t["building"] == "roof" and k not in marks and k not in drop and 60 < area(p) < 900}

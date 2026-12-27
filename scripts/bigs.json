@@ -6540,5 +6540,203 @@
   "on": "2026-12-27",
   "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
   "check": "The whole wall look needs checking."
+ },
+ "city-justice-center": {
+  "name": "St. Louis City Justice Center",
+  "main": "w108706564",
+  "keys": [
+   "w108706564"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "police-headquarters": {
+  "name": "St. Louis Metropolitan Police Headquarters",
+  "main": "w332927955",
+  "keys": [
+   "w332927955"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "old-police-headquarters": {
+  "name": "Old Police Headquarters, 1200 Clark Avenue",
+  "main": "w482142934",
+  "keys": [
+   "w482142934"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "live-by-loews": {
+  "name": "Live! by Loews",
+  "main": "w743116498",
+  "keys": [
+   "w743116498"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w743116498": 34
+  }
+ },
+ "united-way": {
+  "name": "United Way of Greater St. Louis",
+  "main": "w241322362",
+  "keys": [
+   "w241322362"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w241322362": 13.6
+  }
+ },
+ "museum-hotel-21c": {
+  "name": "21c Museum Hotel (old Downtown YMCA)",
+  "main": "w201981607",
+  "keys": [
+   "w201981607"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "singleton-building": {
+  "name": "Singleton Building",
+  "main": "w269634097",
+  "keys": [
+   "w269634097"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w269634097": 8.4
+  }
+ },
+ "washington-2600": {
+  "name": "2600 Washington Avenue lofts",
+  "main": "w240569056",
+  "keys": [
+   "w240569056"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "crowne-plaza-tower": {
+  "name": "Crowne Plaza tower, Mansion House",
+  "main": "w1349287640",
+  "keys": [
+   "w1349287640"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "chouteau-offices": {
+  "name": "Offices, Chouteau Avenue at 9th",
+  "main": "w269582359",
+  "keys": [
+   "w269582359"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27"
+ },
+ "doorways": {
+  "name": "DOORWAYS Client Service Center",
+  "main": "w1193907665",
+  "keys": [
+   "w1193907665"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w1193907665": 5.6
+  },
+  "check": "The taller parts behind the front are placed by eye (needs checking)."
+ },
+ "washu-orthopedics-park": {
+  "name": "WashU Orthopedics High Performance Center",
+  "main": "w1112409178",
+  "keys": [
+   "w1112409178"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w1112409178": 7.4
+  }
+ },
+ "delmar-2730": {
+  "name": "2730 Delmar Boulevard",
+  "main": "w616033308",
+  "keys": [
+   "w616033308"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w616033308": 5.8
+  }
+ },
+ "lasalle-2300": {
+  "name": "2300 LaSalle flats",
+  "main": "w1415657593",
+  "keys": [
+   "w1415657593"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w1415657593": 18
+  }
+ },
+ "gamble-center": {
+  "name": "Gamble Community Center",
+  "main": "w842861316",
+  "keys": [
+   "w842861316"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w842861316": 6.4
+  },
+  "check": "The higher hall behind the front is placed by eye (needs checking)."
+ },
+ "city-pavilion": {
+  "name": "CITY Pavilion",
+  "main": "w1112409179",
+  "keys": [
+   "w1112409179"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w1112409179": 11.2
+  }
+ },
+ "sheridan-2700": {
+  "name": "New building, Sheridan Avenue near Jefferson",
+  "main": "w1576158500",
+  "keys": [
+   "w1576158500"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w1576158500": 10
+  },
+  "check": "It was still being built in August 2026."
+ },
+ "thirteenth-shop": {
+  "name": "Shop, 1400 North 13th Street",
+  "main": "w843410810",
+  "keys": [
+   "w843410810"
+  ],
+  "area": "downtown",
+  "on": "2026-12-27",
+  "guess": {
+   "w843410810": 5.6
+  }
  }
 }
