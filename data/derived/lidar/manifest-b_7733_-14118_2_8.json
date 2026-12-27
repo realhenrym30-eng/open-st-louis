@@ -1,0 +1,245 @@
+{
+ "dataset": "USGS_LPC_MO_StLouis_2017_LAS_2018",
+ "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/",
+ "flown": [
+  "2017-02-17",
+  "2017-02-27"
+ ],
+ "points_read": 24511273,
+ "license": "Public domain (US government)",
+ "made": "2026-12-26",
+ "made_by": "scripts/lidar.py",
+ "z_metres_per_unit": 1.0,
+ "arch_check": {
+  "arch_top_measured_m": 192.2,
+  "arch_top_published_m": 192.02,
+  "agrees": true,
+  "note": "checked Downtown, same dataset"
+ },
+ "shift_east_north_m": [
+  -1,
+  1
+ ],
+ "shift_quality": {
+  "contrast_before_m": 4.18,
+  "contrast_after_m": 4.46
+ },
+ "counts": {
+  "surface": 1965,
+  "levels": 249,
+  "absent": 7
+ },
+ "cells": [
+  "7733_-14111",
+  "7733_-14112",
+  "7733_-14113",
+  "7733_-14114",
+  "7733_-14115",
+  "7733_-14116",
+  "7733_-14117",
+  "7733_-14118",
+  "7734_-14111",
+  "7734_-14112",
+  "7734_-14113",
+  "7734_-14114",
+  "7734_-14115",
+  "7734_-14116",
+  "7734_-14117",
+  "7734_-14118"
+ ],
+ "disagrees_with_osm_height": [],
+ "named_buildings": [
+  {
+   "key": "w635157295",
+   "name": "New Beginnngs Apostolic Church",
+   "result": "surface",
+   "lidar_m": 14.1,
+   "osm_m": null,
+   "area_m2": 726
+  },
+  {
+   "key": "w1565014703",
+   "name": "Centennial Commons",
+   "result": "surface",
+   "lidar_m": 13.3,
+   "osm_m": null,
+   "area_m2": 6535
+  },
+  {
+   "key": "w635157290",
+   "name": "Pershing Elementary School",
+   "result": "levels",
+   "lidar_m": 12.3,
+   "osm_m": null,
+   "area_m2": 3782
+  },
+  {
+   "key": "w636646253",
+   "name": "Baptist Church of the Holy Communion",
+   "result": "surface",
+   "lidar_m": 12.0,
+   "osm_m": null,
+   "area_m2": 469
+  },
+  {
+   "key": "w638035818",
+   "name": "Saint Louis Bible Way Church",
+   "result": "surface",
+   "lidar_m": 10.4,
+   "osm_m": null,
+   "area_m2": 1273
+  },
+  {
+   "key": "w352888930",
+   "name": "Royal Banks of Missouri",
+   "result": "surface",
+   "lidar_m": 7.1,
+   "osm_m": null,
+   "area_m2": 1204
+  },
+  {
+   "key": "w740554697",
+   "name": "24:1 Cinema",
+   "result": "levels",
+   "lidar_m": 7.1,
+   "osm_m": null,
+   "area_m2": 973
+  },
+  {
+   "key": "w352888928",
+   "name": "Westover Center",
+   "result": "levels",
+   "lidar_m": 6.5,
+   "osm_m": null,
+   "area_m2": 3027
+  },
+  {
+   "key": "w1192534954",
+   "name": "David's Hair Salon",
+   "result": "levels",
+   "lidar_m": 6.4,
+   "osm_m": null,
+   "area_m2": 91
+  },
+  {
+   "key": "w638035799",
+   "name": "Saint Louis Holy Temple Church of God in Christ",
+   "result": "surface",
+   "lidar_m": 5.8,
+   "osm_m": null,
+   "area_m2": 214
+  },
+  {
+   "key": "w352888929",
+   "name": "Olive Supermarket",
+   "result": "levels",
+   "lidar_m": 5.6,
+   "osm_m": null,
+   "area_m2": 2194
+  },
+  {
+   "key": "w636646244",
+   "name": "Aldi",
+   "result": "levels",
+   "lidar_m": 5.4,
+   "osm_m": null,
+   "area_m2": 1555
+  },
+  {
+   "key": "w636646250",
+   "name": "Goodwill",
+   "result": "levels",
+   "lidar_m": 5.4,
+   "osm_m": null,
+   "area_m2": 1586
+  },
+  {
+   "key": "w352888931",
+   "name": "McDonald's",
+   "result": "surface",
+   "lidar_m": 5.2,
+   "osm_m": null,
+   "area_m2": 270
+  },
+  {
+   "key": "w1167406336",
+   "name": "Skif",
+   "result": "levels",
+   "lidar_m": 4.9,
+   "osm_m": null,
+   "area_m2": 326
+  },
+  {
+   "key": "w1167406334",
+   "name": "Papa John's",
+   "result": "surface",
+   "lidar_m": 4.6,
+   "osm_m": null,
+   "area_m2": 156
+  },
+  {
+   "key": "w1167406332",
+   "name": "ChiliSpot",
+   "result": "levels",
+   "lidar_m": 4.6,
+   "osm_m": null,
+   "area_m2": 288
+  },
+  {
+   "key": "w1167859466",
+   "name": "7-Eleven",
+   "result": "levels",
+   "lidar_m": 4.2,
+   "osm_m": null,
+   "area_m2": 257
+  },
+  {
+   "key": "w1178451750",
+   "name": "Lu Lu's Seafood and Dimsum",
+   "result": "levels",
+   "lidar_m": 4.1,
+   "osm_m": null,
+   "area_m2": 570
+  },
+  {
+   "key": "w1178451747",
+   "name": "Lam's Garden",
+   "result": "levels",
+   "lidar_m": 4.0,
+   "osm_m": null,
+   "area_m2": 207
+  },
+  {
+   "key": "w1167406335",
+   "name": "Double Sword Ramen&Udon",
+   "result": "levels",
+   "lidar_m": 3.8,
+   "osm_m": null,
+   "area_m2": 276
+  },
+  {
+   "key": "w1178451749",
+   "name": "Chong Wah",
+   "result": "levels",
+   "lidar_m": 3.4,
+   "osm_m": null,
+   "area_m2": 272
+  },
+  {
+   "key": "w635097337",
+   "name": "Natatorium",
+   "result": "absent",
+   "lidar_m": null,
+   "osm_m": null,
+   "area_m2": 907
+  },
+  {
+   "key": "w636646249",
+   "name": "Walgreens",
+   "result": "absent",
+   "lidar_m": null,
+   "osm_m": null,
+   "area_m2": 1533
+  }
+ ]
+}

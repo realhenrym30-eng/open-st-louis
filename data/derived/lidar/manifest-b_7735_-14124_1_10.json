@@ -1,0 +1,151 @@
+{
+ "dataset": "USGS_LPC_MO_StLouis_2017_LAS_2018",
+ "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/",
+ "flown": [
+  "2017-02-17",
+  "2017-02-27"
+ ],
+ "points_read": 23047568,
+ "license": "Public domain (US government)",
+ "made": "2026-12-26",
+ "made_by": "scripts/lidar.py",
+ "z_metres_per_unit": 1.0,
+ "arch_check": {
+  "arch_top_measured_m": 192.2,
+  "arch_top_published_m": 192.02,
+  "agrees": true,
+  "note": "checked Downtown, same dataset"
+ },
+ "shift_east_north_m": [
+  -1,
+  1
+ ],
+ "shift_quality": {
+  "contrast_before_m": 3.07,
+  "contrast_after_m": 3.2
+ },
+ "counts": {
+  "surface": 1079,
+  "levels": 319,
+  "absent": 2
+ },
+ "cells": [
+  "7735_-14115",
+  "7735_-14116",
+  "7735_-14117",
+  "7735_-14118",
+  "7735_-14119",
+  "7735_-14120",
+  "7735_-14121",
+  "7735_-14122",
+  "7735_-14123",
+  "7735_-14124"
+ ],
+ "disagrees_with_osm_height": [],
+ "named_buildings": [
+  {
+   "key": "w1544074181",
+   "name": "Irvington Place Apartments",
+   "result": "surface",
+   "lidar_m": 24.3,
+   "osm_m": null,
+   "area_m2": 4244
+  },
+  {
+   "key": "w1544074200",
+   "name": "Target",
+   "result": "surface",
+   "lidar_m": 23.7,
+   "osm_m": null,
+   "area_m2": 13944
+  },
+  {
+   "key": "w1175120174",
+   "name": "Stone Fabricators",
+   "result": "surface",
+   "lidar_m": 12.9,
+   "osm_m": null,
+   "area_m2": 7081
+  },
+  {
+   "key": "w1167406327",
+   "name": "Olivette City Hall",
+   "result": "levels",
+   "lidar_m": 12.8,
+   "osm_m": null,
+   "area_m2": 2526
+  },
+  {
+   "key": "w641078121",
+   "name": "Saint James Lutheran Church",
+   "result": "surface",
+   "lidar_m": 10.7,
+   "osm_m": null,
+   "area_m2": 656
+  },
+  {
+   "key": "w1174640917",
+   "name": "Enterprise",
+   "result": "levels",
+   "lidar_m": 10.1,
+   "osm_m": null,
+   "area_m2": 11089
+  },
+  {
+   "key": "w1177429562",
+   "name": "Arch Design",
+   "result": "levels",
+   "lidar_m": 7.6,
+   "osm_m": null,
+   "area_m2": 3153
+  },
+  {
+   "key": "w1174640914",
+   "name": "Medical West",
+   "result": "levels",
+   "lidar_m": 7.3,
+   "osm_m": null,
+   "area_m2": 3016
+  },
+  {
+   "key": "w1174928386",
+   "name": "Cres Continental",
+   "result": "levels",
+   "lidar_m": 6.3,
+   "osm_m": null,
+   "area_m2": 1344
+  },
+  {
+   "key": "w1174928391",
+   "name": "Crown Lift Trucks",
+   "result": "levels",
+   "lidar_m": 6.1,
+   "osm_m": null,
+   "area_m2": 3627
+  },
+  {
+   "key": "w1177429559",
+   "name": "Auto Beauty Specialists",
+   "result": "surface",
+   "lidar_m": 5.9,
+   "osm_m": null,
+   "area_m2": 2770
+  },
+  {
+   "key": "w1174928378",
+   "name": "The Gund Company",
+   "result": "levels",
+   "lidar_m": 5.7,
+   "osm_m": null,
+   "area_m2": 2670
+  },
+  {
+   "key": "w1153601570",
+   "name": "Costco",
+   "result": "absent",
+   "lidar_m": null,
+   "osm_m": null,
+   "area_m2": 14754
+  }
+ ]
+}

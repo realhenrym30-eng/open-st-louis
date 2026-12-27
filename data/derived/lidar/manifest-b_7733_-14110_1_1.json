@@ -1,0 +1,54 @@
+{
+ "dataset": "USGS_LPC_MO_StLouis_2017_LAS_2018",
+ "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/",
+ "flown": [
+  "2017-02-17",
+  "2017-02-27"
+ ],
+ "points_read": 2333909,
+ "license": "Public domain (US government)",
+ "made": "2026-12-26",
+ "made_by": "scripts/lidar.py",
+ "z_metres_per_unit": 1.0,
+ "arch_check": {
+  "arch_top_measured_m": 192.2,
+  "arch_top_published_m": 192.02,
+  "agrees": true,
+  "note": "checked Downtown, same dataset"
+ },
+ "shift_east_north_m": [
+  -1,
+  1
+ ],
+ "shift_quality": {
+  "contrast_before_m": 4.05,
+  "contrast_after_m": 4.3
+ },
+ "counts": {
+  "surface": 55,
+  "levels": 12,
+  "absent": 1
+ },
+ "cells": [
+  "7733_-14110"
+ ],
+ "disagrees_with_osm_height": [],
+ "named_buildings": [
+  {
+   "key": "w635211157",
+   "name": "Mount Gideon Missionary Baptist Church",
+   "result": "surface",
+   "lidar_m": 9.0,
+   "osm_m": null,
+   "area_m2": 1571
+  },
+  {
+   "key": "w1003034767",
+   "name": "STL Partnership",
+   "result": "levels",
+   "lidar_m": 4.9,
+   "osm_m": null,
+   "area_m2": 1811
+  }
+ ]
+}

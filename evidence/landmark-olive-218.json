@@ -1,0 +1,13 @@
+{
+  "claim": "Olive Boulevard, south side, Olivette. Outline: OpenStreetMap. Main heights: 2017 USGS lidar. Kind of building, front, roof and colours drawn while looking at Street View.",
+  "url": "https://www.openstreetmap.org/way/526253447",
+  "locator": "building way w526253447; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Window and door counts, roof slopes, sign lettering, and the sides and backs not seen.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/olive.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

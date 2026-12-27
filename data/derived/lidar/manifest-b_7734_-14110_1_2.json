@@ -1,0 +1,38 @@
+{
+ "dataset": "USGS_LPC_MO_StLouis_2017_LAS_2018",
+ "url": "https://usgs-lidar-public.s3.amazonaws.com/USGS_LPC_MO_StLouis_2017_LAS_2018/",
+ "flown": [
+  "2017-02-17",
+  "2017-02-27"
+ ],
+ "points_read": 5169655,
+ "license": "Public domain (US government)",
+ "made": "2026-12-26",
+ "made_by": "scripts/lidar.py",
+ "z_metres_per_unit": 1.0,
+ "arch_check": {
+  "arch_top_measured_m": 192.2,
+  "arch_top_published_m": 192.02,
+  "agrees": true,
+  "note": "checked Downtown, same dataset"
+ },
+ "shift_east_north_m": [
+  0,
+  1
+ ],
+ "shift_quality": {
+  "contrast_before_m": 5.34,
+  "contrast_after_m": 5.4
+ },
+ "counts": {
+  "levels": 29,
+  "surface": 112,
+  "absent": 3
+ },
+ "cells": [
+  "7734_-14109",
+  "7734_-14110"
+ ],
+ "disagrees_with_osm_height": [],
+ "named_buildings": []
+}
