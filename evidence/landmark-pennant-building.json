@@ -1,0 +1,13 @@
+{
+  "claim": "PwC Pennant Building. Outline and place: OpenStreetMap. Main heights: 2017 USGS lidar. Nine levels: OpenStreetMap. Materials follow Street View, looked at for appearance only.",
+  "url": "https://www.openstreetmap.org/way/743116497",
+  "locator": "outline and position; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Its height (nine levels at a usual floor height; needs checking), how far the brick corner reaches, window counts.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/arena.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

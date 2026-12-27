@@ -1,0 +1,13 @@
+{
+  "claim": "Ballpark Village. Outline and place: OpenStreetMap. Main heights: 2017 USGS lidar. Main heights: 2017 USGS lidar. Brick, balconies, tower and signs follow Street View, looked at for appearance only.",
+  "url": "https://www.openstreetmap.org/way/255486247",
+  "locator": "outline and position; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Window counts, the sides away from Clark Avenue, sign frames and all lettering.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/arena.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

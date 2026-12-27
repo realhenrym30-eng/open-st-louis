@@ -1,0 +1,13 @@
+{
+  "claim": "Enterprise Center. Outline and place: OpenStreetMap. Main heights: 2017 USGS lidar. Heights and the curve of the roof: 2017 USGS lidar. The glass front, stone and roof edge follow Street View, looked at for appearance only.",
+  "url": "https://www.openstreetmap.org/way/42369176",
+  "locator": "outline and position; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Window counts, columns, the wall towards 15th Street and all lettering.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/arena.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}
