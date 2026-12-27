@@ -100,13 +100,56 @@ def row(p, deg, rec, lot=9.4, least=4.4):
     return out
 
 
+# Everything still without a type: guessed from size, height, land use and the street. Looks: viewer/landmarks/types.js.
+CITY = lambda x: x > -10300                     # about the city limit; west of it lie the suburbs
+SUBURB = [("ranch", "ranch", "cape", "split"), ("colonial", "colonial", "tudor", "cape"), ("cape", "ranch", "bungalow", "cape"), ("split", "ranch", "colonial", "ranch"), ("colonial", "tudor", "foursquare", "colonial")]
+OLD = [("bungalow", "foursquare", "grove"), ("foursquare", "northside", "bungalow"), ("bungalow", "cape", "bungalow"), ("northside", "grove", "foursquare")]
+
+
+def chance(x, y, n): return (int(abs(x * 7.3) + abs(y * 13.7)) * 2654435761 >> 7) % n
+
+
+def nameless(t, a, h, m, big, dist, use):
+    x, y = m; b = t.get("building", "yes"); c = chance(x, y, 12); near = dist < (34 if big else 45)
+    if b in ("roof", "carport"): return "shelter" if 14 < a < 700 and 2.2 < h < 8 else None
+    if h < 2 or b in ("bridge", "silo", "storage_tank", "tower", "greenhouse", "stadium", "ruins", "construction", "grandstand", "bunker"): return None
+    if b in ("garage", "garages") and a < 700: return "garage"
+    if a < 24: return "shed" if h < 4.5 else None
+    if a < (82 if h < 5.2 else 58): return "garage" if use not in ("industrial", "railway") else "shed"
+    if b == "shed": return "shed" if a < 90 else "metalshed"
+    if b in ("university", "college", "school", "public", "civic"): return "hall" if a < 9000 and h < 30 else None
+    if b == "industrial" or use in ("industrial", "railway"):
+        if a > 14000 or h > 30: return None
+        return ("storefront" if h > 6.4 else "smallshop") if big and dist < 16 and a < 420 and CITY(x) else "lowoffice" if c == 11 or a < 420 and c > 8 else "brickworks" if h > 7 and c < 8 or c < 3 else "metalshed"
+    if b in ("commercial", "retail") or use in ("commercial", "retail"):
+        if a > 14000 or h > 30: return None
+        if h > 13: return "lowoffice" if c < 7 else "walkup"
+        if a < 700: return ("storefront" if CITY(x) and c < 10 else "lowoffice") if h > 6.4 else "smallshop"
+        if a > 5500: return "bigbox"
+        return ("lowoffice" if c < 6 or not CITY(x) else "storefront") if h > 7.4 else "strip" if c < 9 else "smallshop"
+    if a > 9000 or h > 30: return None
+    if big and near and dist < 16 and CITY(x) and b == "yes" and a < 900: return "storefront" if h > 6.2 else "smallshop"
+    if a < 460 and h < 14: return "house" if h > 3.2 else "garage"
+    if b in ("apartments", "residential", "dormitory", "terrace"): return "garden" if not CITY(x) or c < 4 else "walkup"
+    if big and near: return "storefront" if h > 7 and a < 1600 and CITY(x) else "strip" if h < 7 else "lowoffice"
+    return ("walkup" if CITY(x) else "garden") if h > 7.4 else "metalshed" if c < 4 else "lowoffice"
+
+
 def main():
     B, S, L, Q = {}, {}, {}, {}
     marks = set(re.findall(r"'([wr]\d+(?:\.\d+)?)'", "\n".join(" ".join(re.findall(r"keys: \[[^\]]*\]", f.read_text(encoding="utf8"))) for f in (ROOT / "viewer/landmarks").glob("*.js"))))
     drop = set(json.loads((ROOT / "data/derived/overlaps.json").read_text()))
+    G = {}      # land use around a place, 60 m squares
     for f in (ROOT / "data/tiles").glob("7*_*.json"):
         for e in json.loads(f.read_text(encoding="utf8")).get("elements", []):
             if e["type"] != "way" or not e.get("geometry"): continue
+            u = (e.get("tags") or {}).get("landuse")
+            if u in ("industrial", "commercial", "retail", "railway"):
+                z = [((q[1] + 90.191) * KX, (q[0] - 38.627) * KY) if isinstance(q, list) else ((q["lon"] + 90.191) * KX, (q["lat"] - 38.627) * KY) for q in e["geometry"]]
+                for j in range(math.floor(min(q[1] for q in z) / 60), math.floor(max(q[1] for q in z) / 60) + 1):
+                    y = j * 60 + 30; xs = sorted(a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) for a, b in zip(z, z[1:] + z[:1]) if (a[1] > y) != (b[1] > y))
+                    for x0, x1 in zip(xs[::2], xs[1::2]):
+                        for i in range(math.ceil((x0 - 30) / 60), math.floor((x1 - 30) / 60) + 1): G[i, j] = u
             t = e.get("tags") or {}; p = [((q[1] + 90.191) * KX, (q[0] - 38.627) * KY) if isinstance(q, list) else ((q["lon"] + 90.191) * KX, (q["lat"] - 38.627) * KY) for q in e["geometry"]]
             if t.get("building") and t["building"] != "no" and len(p) > 3: B[f"w{e['id']}"] = (t, p[:-1])
             elif t.get("highway") in ("primary", "secondary", "tertiary", "residential", "unclassified", "trunk", "living_street"):
@@ -121,7 +164,7 @@ def main():
     for f in (ROOT / "data/derived/footprints").glob("7*_*.json"):
         for e in json.loads(f.read_text(encoding="utf8")).get("elements", []):
             p = [((q[1] + 90.191) * KX, (q[0] - 38.627) * KY) if isinstance(q, list) else ((q["lon"] + 90.191) * KX, (q["lat"] - 38.627) * KY) for q in e.get("geometry") or []]
-            if len(p) > 3 and hood(*p[0]): found[f"w{e['id']}"] = (e.get("tags") or {}, p[:-1])
+            if len(p) > 3: found[f"w{e['id']}"] = (e.get("tags") or {}, p[:-1])
     area = lambda p: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(p, p[1:] + p[:1]))) / 2; mid = lambda p: (sum(q[0] for q in p) / len(p), sum(q[1] for q in p) / len(p))
 
     gap = [0, 0]      # how far the street is, and whether it is a big one
@@ -160,7 +203,10 @@ def main():
             if best is None or score < best[0]: best = (score, near[1], [round((min(U) + max(U)) / 2 * c - (min(V) + max(V)) / 2 * s, 1), round((min(U) + max(U)) / 2 * s + (min(V) + max(V)) / 2 * c, 1), round(deg, 1)])
         gap[0], gap[1] = best[1]; return best[2]
 
-    why = Counter()
+    why = Counter(); homes = Counter((math.floor(mid(p)[0] / 160), math.floor(mid(p)[1] / 160)) for _, p in [*B.values(), *found.values()] if 75 < area(p) < 420)
+
+    def use(m):      # the land use on the map, or "industrial" where hardly any house stands around
+        i, j = math.floor(m[0] / 160), math.floor(m[1] / 160); return G.get((math.floor(m[0] / 60), math.floor(m[1] / 60))) or ("industrial" if sum(homes[i + x, j + y] for x in (-1, 0, 1) for y in (-1, 0, 1)) < 34 else None)
 
     def house(k, p, h):
         v = long(p) if area(p) > 280 else front(p); c, s = math.cos(math.radians(v[2])), math.sin(math.radians(v[2])); U = [x * c + y * s for x, y in p]; V = [y * c - x * s for x, y in p]; w, d = max(U) - min(U), max(V) - min(V)
@@ -172,7 +218,7 @@ def main():
             if r: out[k] = ["row", q[0], *v, r]
         else: why['big street' if gap[1] else 'too deep'] += 1
     for k, (t, p) in found.items():
-        if k not in marks and k not in drop and k in Q and 58 < area(p) < 9000 and hood(*mid(p)) and (3.9 if hood(*mid(p))[0] in LOW else 4.9) < (L.get(k) or 0) < 16.5: house(k, p, L[k])
+        if k not in marks and k not in drop and k in Q and 58 < area(p) < 9000 and hood(*mid(p)) and use(mid(p)) != "industrial" and (3.9 if hood(*mid(p))[0] in LOW else 4.9) < (L.get(k) or 0) < 16.5: house(k, p, L[k])
     for k, (t, p) in B.items():
         if k in marks or k in drop: continue
         q = kind(t)
@@ -184,6 +230,25 @@ def main():
             if h > 34 or area(p) < 70 or area(p) > BIG[q[0]]: continue
         elif q[0] not in ("church", "school") and (h > 13 or area(p) > (12000 if q[0] == "market" else 4500)) or q[0] == "church" and area(p) > 3500 or q[0] == "school" and h > 26: continue
         out[k] = [*q, *front(p)]
+    fresh = Counter()      # all the rest
+    for k, (t, p) in [*found.items(), *B.items()]:
+        if k in out or k in marks or k in drop or len(p) < 3: continue
+        a, m, h = area(p), mid(p), L.get(k) or 0; lot = Q.get(k)
+        if not lot or a < 9: continue
+        v = front(p); near, big = gap; q = nameless(t, a, h, m, big, near, use(m))
+        if not q or a > 1800 and lot.get("t") == "levels" and len(lot.get("layers") or []) > 2: continue      # a big building in several steps keeps its measured shape
+        if q == "house":
+            z = hood(*m); c = chance(m[0], m[1], 12); street = chance(math.floor(m[0] / 260), math.floor(m[1] / 260), 60); w = (OLD[street % 4] if CITY(m[0]) else SUBURB[street % 5])
+            q = z[0] if z else "duplex" if c == 0 and a > 170 else "modern" if c == 1 and h > 7 else w[c % len(w)]
+            if near > 55 and a < 110: q = "garage"
+        elif q in ("walkup", "garden", "lowoffice") and k in found and not big and near < 45 and a < 5000 and 4.4 < h < 13 and CITY(m[0]) and not use(m):      # houses a metre apart that the lidar sees as one
+            z = hood(*m); w = long(p); U = [x * math.cos(math.radians(w[2])) + y * math.sin(math.radians(w[2])) for x, y in p]
+            if a / (max(U) - min(U)) < 30:
+                y = row(p, w[2], lot, z[5] if z else 10.6, 3.7)
+                if y: out[k] = ["row", z[0] if z else OLD[chance(math.floor(m[0] / 260), math.floor(m[1] / 260), 60) % 4][0], *w, y]; fresh["row"] += len(y); continue
+        if q in ("garage", "shed") and near > 20: v[2] = round((v[2] + 180) % 360, 1)      # garages open to the alley behind
+        out[k] = [q, "", *v]; fresh[q] += 1
+    print("types without a name:", dict(fresh.most_common()))
     # Fuel canopies: named ones, and nameless ones next to a station. The shop and its canopy share one brand; a nameless building right beside a named canopy is taken for its shop.
     named = {k: next((b for g, b, r in BRANDS if g == "gas" and re.search(r, (t.get("name") or "").lower())), "") for k, (t, p) in B.items() if t["building"] == "roof" and k not in marks and k not in drop and 60 < area(p) < 900}
     canopy = {k: b for k, b in named.items() if b}; spots = [(mid(B[k][1]), v[1]) for k, v in out.items() if v[0] == "gas"] + [(mid(B[k][1]), b) for k, b in canopy.items()]

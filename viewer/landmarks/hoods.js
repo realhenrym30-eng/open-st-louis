@@ -138,3 +138,4 @@ export function gate(r, h, b, seed, eave) {
   return k;
 }
 export const northside = (r, h, b, seed, eave) => (rng(seed ^ 33)([0, 0, 1]) ? bungalow : frame)(r, h, b, seed, eave);
+export { start, rng, pane, door, stairs, chimney, sides, dormer, hipped, base, flat };

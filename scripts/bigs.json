@@ -400,5 +400,19 @@
    "w997986739",
    "w997986740"
   ]
+ },
+ "ikea": {
+  "name": "IKEA St. Louis",
+  "main": "w445986383",
+  "keys": [
+   "w445986383"
+  ]
+ },
+ "grain-elevator": {
+  "name": "Ray-Carroll grain elevator",
+  "main": "w388299029",
+  "keys": [
+   "w388299029"
+  ]
  }
 }

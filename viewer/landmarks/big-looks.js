@@ -1,6 +1,6 @@
 // Large buildings that are not towers: warehouses, plants, garages, hospitals, big shops, the City Foundry blocks and the brewery. Outline and roof levels are measured
 // (big-shapes.js, written by `scripts/towers.py bigs.json big-shapes.js`); every wall is described by hand here after looking at Street View. Builder: towers.js.
-import { P, face, sign, poster, ccw } from './parts.js';
+import { Kit, P, face, sign, poster, ccw } from './parts.js';
 import { tower, walls } from './towers.js';
 const LS = 'limestone', RB = 'redbrick', CC = 'concrete', BF = 'buffbrick', BB = 'brownbrick', WH = 'white', DM = 'darkmetal', AL = 'aluminium', p = c => 'paint_' + c, D = Math.PI / 180;
 
@@ -29,7 +29,7 @@ export const ribs = (m, gap, w, d, y0 = 0, y1 = 0) => on((s, L, h) => { const n 
 export const canopy = (m, x, y, w, d, post = 0) => on((s, L) => { const c = X(L, x); s.box(m, c, -d / 2, y, y + .35, w, d); if (post) for (let i = 0; i <= Math.round(w / post); i++) s.box(DM, c - w / 2 + .3 + (w - .6) * i / Math.round(w / post), -d + .3, 0, y, .22, .22); });
 export const panes = (x, y, w, h, n = 1, gap = 1.5, { mull = 5, bars = 4, frame = DM, arch = false } = {}) => on((s, L) => { for (let i = 0; i < n; i++) s.window(X(L, x) + (i - (n - 1) / 2) * (w + gap), 0, y, w, h, -90, { frame, t: .14, mull, bars, arch }); });
 const EVERY = ['E', 'N', 'W', 'S'], all = (...i) => Object.fromEntries(EVERY.map(s => [s, i]));
-const big = (id, { sides = {}, more, ...o }) => tower(id, { parapet: .6, ...o, more: (k, S, H) => { for (const s in sides) side(k, S, s, sides[s]); if (more) more(k, S, H); } });
+const big = (id, { sides = {}, more, custom, ...o }) => custom ? () => { const k = new Kit(); custom(k); return k; } : tower(id, { parapet: .6, ...o, more: (k, S, H) => { for (const s in sides) side(k, S, s, sides[s]); if (more) more(k, S, H); } });
 
 // Battlements and stepped brick piers of the brewery.
 const castle = (m = RB, step = 3.2) => (k, S) => { for (const [t, rings] of S.tiers) for (const r of rings) walls(k, ccw(r), W => { if (W.L < 2.5) return; W.band(m, t - 1.1, t - .5, .3, -.1, .3); W.band(LS, t + .55, t + .75, .12, -.4, .12); const n = Math.max(1, Math.round(W.L / step)); for (let i = 0; i <= n; i++) W.pier(m, W.L * i / n, 1.3, t - .5, t + (i % 4 ? 1.5 : 2.2), .3, -.4); }); };
@@ -57,6 +57,13 @@ export const LOOK = {
   'forest-park-3690': { z: [[3.6, hole(RB, { f: 3.6 })], [null, hole('creamstucco', { f: 3 })]], roof: 'brownshake', sides: { N: [canopy(p('2f5a41'), 0, 2.6, 3, 1.6)] } },
   'prospect-warehouse': { z: [[null, blank(p('b8b09c'))]], sides: { N: [band('shrubleaf', .2, 5.6, .5)], E: [docks(0, 3)] } },
   'laclede-garage': { z: [[null, deck(p('97422f'), { f: 3, bay: 10 })]], sides: { N: [box(RB, -.25, 0, 9, 3, 1.6), box(RB, .02, 0, 9, 3, 1.6), lettering('ENTRANCE', -.115, 3.4, 8, 1, { bg: '#1f4b87', off: .6 })] } },
+  'ikea': { z: [[.7, blank(CC)], [null, blank(p('1f4fa0'))]], mech: p('1f4fa0'), sides: { N: [box(p('e8bb2a'), -28, 0, 17.6, 20, 1.6), box('shopglass', -28, .3, 5, 13, 1.8), box('darkglass', 6, 9, 11, 34, .2), box('shopglass', 6, .3, 4, 30, .2), canopy(p('e8bb2a'), -28, 5.2, 16, 4.5, 8), lettering('IKEA', -56, 9.4, 17, 5.4, { fg: '#f3c32c', font: '900 110px "Arial Black", Arial, sans-serif' }), lettering('IKEA', 20, 11.4, 10, 3.2, { fg: '#f3c32c', font: '900 110px "Arial Black", Arial, sans-serif' })],
+      E: [box('black', -.45, .4, 4.2, 26, .2), box('black', .45, .4, 4.2, 26, .2), box(AL, -.5, 4.2, 9.6, 9, 2.4), box(AL, .4, 4.2, 9.6, 9, 2.4), lettering('IKEA', .74, 9.6, 15, 4.8, { fg: '#f3c32c', font: '900 110px "Arial Black", Arial, sans-serif' })], S: [docks(-32, 16, { w: 3.5, m: 'aluminium' })], W: [lettering('IKEA', .5, 9.6, 15, 4.8, { fg: '#f3c32c', font: '900 110px "Arial Black", Arial, sans-serif' })] },
+    more: k => { const [u, v] = [124, -55]; k.cyl(WH, u, v, 0, 24, .7, .6, 14); for (let i = 0; i < 3; i++) { const a = -90 + i * 120, c = Math.cos(a * D), s = Math.sin(a * D); k.box(p('1f4fa0'), u + c * 2.7, v + s * 2.7, 24, 28.6, 9.4, .4, { deg: a + 90 }); sign(k, 'IKEA', u + c * 2.96, v + s * 2.96, 24.8, 8.4, 3, a, { fg: '#f3c32c', font: '900 110px "Arial Black", Arial, sans-serif' }); } } },
+  'grain-elevator': { custom: k => { const m = p('b3a68f'), n = 18, g = 6.42; for (let i = 0; i < n; i++) { const v = -54.6 + i * g; if (Math.abs(v) < 6.2) continue; for (const u of [-5.4, 3, 11.4]) k.cyl(m, u, v, 0, 45.4, 3.24, 3.24, 18); } for (const z of [-1, 1]) k.box(p('9d917c'), 3, z * 32, 0, 44.6, 13, 50);      // three rows of bins, the walls between them
+      k.box(CC, 3, 0, 45.4, 46, 23.4, 115); k.box(m, 3, 0, 46, 48.8, 15, 112); for (let i = 0; i < 24; i++) for (const z of [-1, 1]) k.box('darkglass', 3 + z * 7.52, -53 + i * 4.6, 46.8, 48, .06, 1.4);
+      k.box(m, 4.4, .5, 0, 79.7, 14.6, 11.4); k.box(CC, 4.4, .5, 79.7, 80.3, 15.2, 12); for (let y = 52; y < 78; y += 5) for (const z of [-1, 1]) { k.box('darkglass', 4.4, .5 + z * 5.72, y, y + 1.9, 1.5, .06); k.box('darkglass', 4.4 + z * 7.32, .5, y, y + 1.9, .06, 1.5); }
+      k.box('aluminium', -17.4, -1.9, 0, 9, 19, 21); k.gable('tinroof', 'aluminium', -26.9, -7.9, -12.4, 8.6, 9, 12, 'v', .4); k.box('black', -26.95, -2, .1, 5.4, .1, 6); k.bar(AL, [4.4, 30, 50.5], [4.4, 4, 72], .5); } },
   // ---- Anheuser-Busch brewery
   'bevo-building': { z: [[1.2, blank(LS)], [9.6, hole(LS, { f: 4.2, s: 1.7, bay: 5.6, w: 1.8, c: 2.4, fin: 1, finm: LS })], [30.5, pier(RB, RB, { f: 4.15, s: 1.4, bay: 5.6, w: 1.5, out: .5, c: 3, fin: 3, finm: p('5f8f3e') })], [null, blank(RB)]], cornice: [1.6, .9, LS], belt: [.7, .5, LS], parapet: 1.4, sides: { N: [lettering('BUDWEISER', 0, 36.8, 40, 4.6, { fg: '#c9252b', off: -1.5 }), box(LS, 0, 0, 9.4, 17, 1.2), panes(0, 1.2, 3.6, 6.4, 3, 1.6, { arch: true, frame: p('4f7a3a') })], S: [doors(0, 3, 3.6, 4, p('4f7a3a'), 2)] } },
   'ab-arsenal-hall': brew(5.5, { step: 14 }),
