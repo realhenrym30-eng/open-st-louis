@@ -4,6 +4,7 @@
 import * as T from 'three';
 import { terrain, hereAt } from './terrain.js';
 import { inside } from './geometry.js';
+import { high } from './roads.js';
 import { removeProp, propInfo, propGeometry, propMaterial } from './props.js';
 import { bodySize } from './traffic.js';
 
@@ -121,6 +122,8 @@ export class Crash {
     // buildings
     const cx = Math.floor(b.x / 12), cy = Math.floor(b.y / 12), W = this.walker.hash; let seen;
     for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const e of W.get((cx + i) + '_' + (cy + j)) || []) { if (e[4] < b.z + .4 || Math.min(e[0], e[2]) > b.x + b.rad || Math.max(e[0], e[2]) < b.x - b.rad || Math.min(e[1], e[3]) > b.y + b.rad || Math.max(e[1], e[3]) < b.y - b.rad || seen?.has(e)) continue; const c = boxWall(b, e[0], e[1], e[2], e[3]); if (!c || c.d > 2.4) continue; (seen ||= new Set()).add(e); b.x += c.nx * c.d; b.y += c.ny * c.d; this.hurt(b, bounce(b, null, c.nx, c.ny, c.p, .18, .32), c.p); }
+    // side walls of ramps and bridges, from the road as well as from outside
+    for (const e of b.rails || []) { if (b.z + 1.2 < e[4] || b.z + .45 > e[5]) continue; const c = boxWall(b, e[0], e[1], e[2], e[3]); if (!c || c.d > 2.4) continue; b.x += c.nx * c.d; b.y += c.ny * c.d; this.hurt(b, bounce(b, null, c.nx, c.ny, c.p, .15, .22), c.p); }
     // street things break; pillars and grown trees do not
     for (const s of b.props || []) { if (s.gone || b.z > s.z + s.h || hyp(s.x - b.x, s.y - b.y) > b.rad + s.r) continue; const c = boxDisc(b, s.x, s.y, s.r); if (!c) continue; const v = hyp(b.vx, b.vy);
       if (s.hard) { b.x += c.nx * c.d; b.y += c.ny * c.d; this.hurt(b, bounce(b, null, c.nx, c.ny, c.p, .15, .3), c.p); } else { const k = (s.k === 'tree' ? .1 : propInfo(s.k).m) * 1450 / b.m; if (v < 1.5) { b.x += c.nx * c.d; b.y += c.ny * c.d; b.vx *= .5; b.vy *= .5; continue; } this.snap(s, b.vx, b.vy, v); b.vx *= 1 - k; b.vy *= 1 - k; b.w += (c.p[0] - b.x) * c.ny * k * 1.2; if (!b.dead) b.hp -= k * v * .9; if (b === this.player) this.shake = Math.max(this.shake, k * 2.2); } }
@@ -134,7 +137,7 @@ export class Crash {
   coast(b, h) { const f = b.vx * b.ux + b.vy * b.uy, s = -b.vx * b.uy + b.vy * b.ux; if (b.air) return; const over = b.over || b.dead, F = Math.sign(f) * Math.max(0, Math.abs(f) - (over ? 5 : b.brake ?? 2.6) * h), S = Math.sign(s) * Math.max(0, Math.abs(s) - (over ? 5 : 7.5) * h); b.vx = F * b.ux - S * b.uy; b.vy = F * b.uy + S * b.ux; b.w *= Math.exp(-h * 2.3); b.w -= Math.sign(b.w) * Math.min(Math.abs(b.w), 1.2 * h); }
   update(dt, cam, height, drive) {
     const P = this.player; this.eye = { x: cam.position.x, y: -cam.position.z, z: cam.position.y }; const act = this.loose.filter(b => b.still < 1.2), T0 = this.traffic; if (P) act.push(P);
-    for (const b of act) { axes(b); const r = b.rad + hyp(b.vx, b.vy) * dt + 1.5; b.props = [...this.near('props', b.x, b.y, r)]; if (b.air && b.dead) b.props = []; if (hyp(b.vx, b.vy) > .4) for (const e of [...this.near('parked', b.x, b.y, r + 3)]) { const q = e[2]; if (q.gone) continue; const o = this.body({ x: q[0], y: q[1], a: q[2], kind: q[4], col: q[3], z: hereAt(q[0], q[1]) + .08 }); if (Math.abs(o.z - b.z) < 1.7 && this.meets(b, o, dt)) { this.unpark(...e); this.free(o); act.push(o); o.props = []; } }
+    for (const b of act) { axes(b); const r = b.rad + hyp(b.vx, b.vy) * dt + 1.5; b.props = [...this.near('props', b.x, b.y, r)]; b.rails = [...this.near('rails', b.x, b.y, r + 3)]; if (b.air && b.dead) b.props = []; if (hyp(b.vx, b.vy) > .4) for (const e of [...this.near('parked', b.x, b.y, r + 3)]) { const q = e[2]; if (q.gone) continue; const o = this.body({ x: q[0], y: q[1], a: q[2], kind: q[4], col: q[3], z: hereAt(q[0], q[1]) + .08 }); if (Math.abs(o.z - b.z) < 1.7 && this.meets(b, o, dt)) { this.unpark(...e); this.free(o); act.push(o); o.props = []; } }
       for (const c of [...T0.cars]) if (Math.abs(c.pos.x - b.x) < r + 9 && Math.abs(c.pos.y - b.y) < r + 9 && Math.abs(c.pos.z - b.z) < 1.7) { const o = this.body({ ...c.pos, kind: c.kind, vx: Math.cos(c.pos.a) * c.v, vy: Math.sin(c.pos.a) * c.v }); if (this.meets(b, o, dt)) { const k = this.knock(c); act.push(k); k.props = []; } } }
     // Whole steps that add up to exactly this frame, or the car would jerk back and forth.
     const steps = Math.max(1, Math.ceil(dt * 120 - .01)), H = dt / steps; for (let n = 0; n < steps; n++) { for (const b of act) { if (b === P) drive?.(H); else this.coast(b, H); this.move(b, H); } for (let i = 0; i < act.length; i++) for (const o of act.length < 40 ? [...act.slice(i + 1), ...this.loose.filter(q => q.still >= 1.2)] : act.slice(i + 1)) if (o !== act[i]) this.pair(act[i], o); }
@@ -147,17 +150,20 @@ export class Crash {
     for (let i = this.springs.length - 1; i >= 0; i--) { const s = this.springs[i]; s.t -= dt; for (let n = dt * 70; n > rnd(); n--) this.puffs.add(3, s.x, s.y, s.z + .3, (rnd() - .5) * 1.5, (rnd() - .5) * 1.5, 9.5 + rnd() * 2, .34, 2); if (s.t < 0 || hyp(s.x - this.eye.x, s.y - this.eye.y) > 300) this.springs.splice(i, 1); }
     this.puffs.update(dt, cam, height); this.shake *= Math.exp(-dt * 4.2);
   }
+  // What someone on foot stands on: ground, road deck or footbridge.
+  step(x, y, z) { let g = this.floor(x, y, z) - .08; for (const [a, b, h] of this.near('walks', x, y, 5)) { const dx = b[0] - a[0], dy = b[1] - a[1], t = ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1); if (t < -.05 || t > 1.05 || hyp(x - a[0] - dx * t, y - a[1] - dy * t) > h + .3) continue; const q = i => a[3] === undefined ? hereAt(x, y) + (i ? b : a)[2] : high(i ? b : a), w = q(0) + (q(1) - q(0)) * clamp(t, 0, 1); if (w < z + .9 && w > g) g = w; } return g; }
   // Will these two touch during this frame?
   meets(b, o, dt) { const n = Math.max(1, Math.ceil(hyp(b.vx - o.vx, b.vy - o.vy) * dt / .5)); for (let i = 0; i <= n; i++) { const t = dt * i / n, q = { ...b, x: b.x + b.vx * t, y: b.y + b.vy * t }, r = { ...o, x: o.x + o.vx * t, y: o.y + o.vy * t }; if (boxBox(q, r)) return true; } return false; }
   // For someone on foot: cars, trees and poles are solid too.
   aside(x, y, z, r = .36) { const push = b => { const c = boxDisc(b, x, y, r); if (c) { x -= c.nx * c.d; y -= c.ny * c.d; } }, box = o => { const [hx, hy] = bodySize(o.kind); push(axes({ ...o, hx, hy })); };
     for (const c of this.traffic.cars) if (Math.abs(c.pos.x - x) < 8 && Math.abs(c.pos.y - y) < 8 && Math.abs(c.pos.z - z) < 1.6) box({ ...c.pos, kind: c.kind }); for (const b of this.loose) if (Math.abs(b.x - x) < 8 && Math.abs(b.y - y) < 8 && Math.abs(b.z - z) < 1.6) push(b); for (const e of this.near('parked', x, y, 4)) { const q = e[2]; if (!q.gone && hyp(q[0] - x, q[1] - y) < 4) box({ x: q[0], y: q[1], a: q[2], kind: q[4] }); }
+    for (let n = 0; n < 2; n++) for (const e of this.near('rails', x, y, 4)) { if (z + 1.7 < e[4] || z + .4 > e[5]) continue; const ex = e[2] - e[0], ey = e[3] - e[1], t = clamp(((x - e[0]) * ex + (y - e[1]) * ey) / (ex * ex + ey * ey || 1), 0, 1), dx = x - e[0] - ex * t, dy = y - e[1] - ey * t, d = hyp(dx, dy), R = r + .18; if (d < R && d > 1e-4) { x += dx / d * (R - d); y += dy / d * (R - d); } }
     for (const s of this.near('props', x, y, 1.5)) { if (s.gone || z > s.z + s.h) continue; const dx = x - s.x, dy = y - s.y, d = hyp(dx, dy), R = r + Math.min(.4, s.r); if (d < R && d > 1e-4) { x = s.x + dx / d * R; y = s.y + dy / d * R; } } return [x, y]; }
 }
 // File a cell's trees, poles, pillars and parked cars in 12 m squares.
-export function solidsOf({ props = [], trees = [], pillars = [], parked = [] }) {
+export function solidsOf({ props = [], trees = [], pillars = [], parked = [], rails = [], walks = [] }) {
   const P = new Map(), C = new Map(), put = (M, x, y, v) => { const k = Math.floor(x / 12) + '_' + Math.floor(y / 12); (M.get(k) || M.set(k, []).get(k)).push(v); };
-  for (const s of props) { s.z = hereAt(s.x, s.y); put(P, s.x, s.y, s); } for (const s of trees) { s.z = hereAt(s.x, s.y); put(P, s.x, s.y, s); } for (const [x, y, r, top] of pillars) put(P, x, y, { x, y, r, h: top, z: hereAt(x, y), hard: true }); for (const m of parked) m.userData.parked.forEach((q, i) => put(C, q[0], q[1], [m, i, q])); return { props: P, parked: C };
+  for (const s of props) { s.z = hereAt(s.x, s.y); put(P, s.x, s.y, s); } for (const s of trees) { s.z = hereAt(s.x, s.y); put(P, s.x, s.y, s); } for (const [x, y, r, top] of pillars) put(P, x, y, { x, y, r, h: top, z: hereAt(x, y), hard: true }); for (const m of parked) m.userData.parked.forEach((q, i) => put(C, q[0], q[1], [m, i, q])); const R = new Map(), W = new Map(); for (const e of rails) { const n = Math.ceil(hyp(e[2] - e[0], e[3] - e[1]) / 6) || 1; for (let i = 0; i < n; i++) { const f = t => [e[0] + (e[2] - e[0]) * t, e[1] + (e[3] - e[1]) * t], a = f(i / n), b = f((i + 1) / n); put(R, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, [...a, ...b, e[4], e[5]]); } } for (const e of walks) { const n = Math.ceil(hyp(e[1][0] - e[0][0], e[1][1] - e[0][1]) / 6) || 1; for (let i = 0; i < n; i++) { const f = t => e[0].map((v, k) => v + (e[1][k] - v) * t), a = f(i / n), b = f((i + 1) / n); put(W, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, [a, b, e[2]]); } } return { props: P, parked: C, rails: R, walks: W };
 }
 
 // ---------- your car ----------

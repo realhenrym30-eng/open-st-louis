@@ -67,7 +67,7 @@ def outlines():
         if not re.search(r"\bid: '", line): continue
         k, a, d = re.search(r"keys: \[([^\]]+)\]", line), re.search(r"at: \[([-\d.]+), ([-\d.]+)\]", line), re.search(r"deg: ([-\d.]+)", line)
         for key in re.findall(r"'([^']+)'", k[1]) if k else []: want[key] = (float(a[1]), float(a[2]), float(d[1]))
-    for p in (ROOT / "data/tiles").glob("*_*.json"):
+    for p in [*(ROOT / "data/tiles").glob("*_*.json"), *(ROOT / "data/derived/footprints").glob("*_*.json")]:   # the map first, then outlines found in the lidar
         for e in json.loads(p.read_text())["elements"]:
             key = f"w{e['id']}" if e["type"] == "way" else f"r{e['id']}.0"
             if key not in want or key in out: continue

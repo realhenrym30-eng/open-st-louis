@@ -268,7 +268,7 @@ function makeGroup(built) {
     }
   }
   const stalls = city.stalls?.[built.key] || []; if (stalls.length) g.add(stallLines(stalls));   // no parked cars: the owner wants the streets clear
-  const street = buildProps(built.props, mats.pool); g.add(...street.meshes); g.userData.signals = street.signals; g.userData.street = { props: street.solids, trees: woods, pillars: built.pillars };
+  const street = buildProps(built.props, mats.pool); g.add(...street.meshes); g.userData.signals = street.signals; g.userData.street = { props: street.solids, trees: woods, pillars: built.pillars, rails: built.rails, walks: built.walks };
   g.userData.pickables = pickables;
   return g;
 }
@@ -451,7 +451,7 @@ $('place').onchange = e => { goTo(+e.target.value); e.target.blur(); };
 // ---------- walking ----------
 let walk = false, aiming = false, eyeGround = 0, lastGroundCheck = 0;
 const solidMarks = new Set(['old-courthouse', 'union-station', 'cathedral-basilica']);
-const walkData = [], walker = new Walker({ camera: cam, floor: (x, y) => pilotOn() ? hereAt(x, y) : 0, dom: R.domElement, aside: (x, y) => crash.aside(x, y, hereAt(x, y)), onExit: () => exitWalk(), onPick: () => pickAt(0, 0),
+const walkData = [], walker = new Walker({ camera: cam, floor: (x, y, z) => !pilotOn() ? 0 : z === undefined || !terrain.on ? hereAt(x, y) : crash.step(x, y, z), dom: R.domElement, aside: (x, y) => crash.aside(x, y, walker.foot + walker.p.y), onExit: () => exitWalk(), onPick: () => pickAt(0, 0),
   data: () => { walkData.length = 0; for (const c of cells.values()) if (c.walls) walkData.push(c); walkData.push(markWalls()); return walkData; },
   onLabel: (street, face) => { $('walk-street').textContent = street || 'Off street'; $('walk-face').textContent = face; } });
 let markData; function markWalls() { return markData ||= { streets: [], walls: LANDMARKS.filter(l => !l.open).flatMap(l => (l.outlines || []).map(r => Object.assign(r, { top: l.height, stand: standing(r)[0] }))) }; }
@@ -468,7 +468,7 @@ function exitWalk() {
 // Driving: F gets in or out of the nearest car; the Drive button hands you one on the nearest street.
 const crash = new Crash({ scene, traffic, walker, cells, water: city.water }), driver = new Driver({ camera: cam, walker, traffic, crash, onLabel: (s, face, mph, hp, note) => { $('walk-street').textContent = s || 'Off street'; $('walk-face').textContent = face; $('speed').textContent = mph; $('health').style.width = hp + '%'; $('health').style.background = hp > 50 ? '#7fc58a' : hp > 25 ? '#e9b44c' : '#e0563f'; $('drive-note').textContent = note; $('drive-note').hidden = !note; } });
 function ride(p) { walker.riding = true; walker.auto = false; walker.sync(); driver.start(p); $('walk-hud').classList.add('driving'); }
-function getOut() { const c = driver.stop(); walker.riding = false; $('walk-hud').classList.remove('driving'); $('drive-note').hidden = true; let x = c.x, y = c.y; const [px, py] = walker.push(c.x - Math.sin(c.a) * 1.9, c.y + Math.cos(c.a) * 1.9); x = px; y = py; walker.p.set(x, 0, -y); walker.foot = hereAt(x, y); walker.yaw = c.a - Math.PI / 2; walker.pitch = 0; walker.v.set(0, 0, 0); cam.fov = 66; cam.updateProjectionMatrix(); return c; }
+function getOut() { const c = driver.stop(); walker.riding = false; $('walk-hud').classList.remove('driving'); $('drive-note').hidden = true; let x = c.x, y = c.y; const [px, py] = walker.push(c.x - Math.sin(c.a) * 1.9, c.y + Math.cos(c.a) * 1.9); x = px; y = py; walker.p.set(x, 0, -y); walker.foot = crash.step(x, y, c.z + .3); walker.yaw = c.a - Math.PI / 2; walker.pitch = 0; walker.v.set(0, 0, 0); cam.fov = 66; cam.updateProjectionMatrix(); return c; }
 walker.onRide = () => {
   if (over) return; if (driver.on) return void getOut();
   const x = walker.p.x, y = -walker.p.z; let best = null, D = 6; for (const b of crash.loose) { const d = Math.hypot(b.x - x, b.y - y) - (b.mine ? 1 : 0); if (!b.dead && !b.over && d < D) { D = d; best = () => b; } }
