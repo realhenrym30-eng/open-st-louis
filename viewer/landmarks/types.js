@@ -51,6 +51,13 @@ export function duplex(r, h, b, seed, eave) {
   return k;
 }
 
+// A very large house with wings: the real outline, stone or brick, a steep roof all round, chimneys.
+export function estate(r, h, b, seed) {
+  const pick = rng(seed), k = new Kit(), H = Math.max(7.5, Math.min(h, 11.5)), E = H - 3.4, n = E > 5 ? 2 : 1, wall = pick([RB, RB, 'fieldstone', LS, 'whitebrick', 'creamstucco']), roof = wall === 'creamstucco' ? pick(['redclay', 'redclay', 'slate']) : pick(['slate', 'slate', 'brownshake']), [a, d, c, e] = ext(r), t = Math.min(4.2, Math.min(d - a, e - c) * .22);
+  skin(k, r, 0, E, { wall, f: E / n, s: 1, bay: 3.4, w: 1.9, c: 1.6, out: 0, deep: .14, fin: 2, finm: WH }); walls(k, r, W => W.band(WH, E - .25, E, .4, -.1, .4)); k.prism(roof, offset(r, .4), E, H, { top: offset(r, -t), cap: roof });
+  main(k, r, (s, L) => { s.box(LS, 0, -1.1, 0, .25, 4, 2.2); s.box(WH, 0, -1.1, 2.9, 3.2, 3.6, 2.2); for (const x of [-1.5, 1.5]) s.column(WH, x, -1.9, .25, 2.9, .15); s.trim(WH, 0, 0, .2, 2.7, 1.7, .1, -90); s.trim(pick(DOORS), 0, 0, .25, 2.5, 1.2, .14, -90); for (const x of L > 14 ? [-.36, .36] : []) s.box(wall, x * L, .9, 0, H + 1.3, 1.6, .9); }); return k;
+}
+
 // ---- small things behind the houses
 export function garage(r, h, b, seed, eave) {
   const o = start(r, seed), { k, a, d, c, e, W, D, pick } = o, H = Math.max(2.9, Math.min(h || 3.4, 5)), E = Math.max(2.4, Math.min(H - .7, 2.9)), wall = pick([RB, RB, BB, WH, ...SIDING.slice(0, 4)]), roof = pick(['slate', 'slate', 'brownshake']), t = pick(['v', 'u', 'hip', 'flat']);

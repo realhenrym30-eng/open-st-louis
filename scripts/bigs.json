@@ -5062,5 +5062,1483 @@
   "on": "2026-12-27",
   "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
   "check": "The whole wall look needs checking."
+ },
+ "parking-garage-with-solar-roof-francis": {
+  "name": "Parking garage with solar roof by Francis Place",
+  "main": "w272663615",
+  "keys": [
+   "w272663615"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "tropicana-lanes": {
+  "name": "Tropicana Lanes",
+  "main": "w272672833",
+  "keys": [
+   "w272672833"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "600-corporate-park": {
+  "name": "600 Corporate Park",
+  "main": "w272610253",
+  "keys": [
+   "w272610253"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "500-corporate-park": {
+  "name": "500 Corporate Park",
+  "main": "w272609354",
+  "keys": [
+   "w272609354"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-garage-at-the-boulevard-the-bo": {
+  "name": "Shops and garage at the Boulevard by The Boulevard Saint Louis",
+  "main": "w272647150",
+  "keys": [
+   "w272647150"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-flats-at-the-boulevard-the-bou": {
+  "name": "Shops and flats at the Boulevard by The Boulevard Saint Louis",
+  "main": "w272651392",
+  "keys": [
+   "w272651392"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-deck-bemis-way": {
+  "name": "Parking deck by Bemis Way",
+  "main": "w703230915",
+  "keys": [
+   "w703230915"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clayton-executive-center-i": {
+  "name": "Clayton Executive Center I",
+  "main": "w272672873",
+  "keys": [
+   "w272672873"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flynn-park-elementary-school": {
+  "name": "Flynn Park Elementary School",
+  "main": "w1225268653",
+  "keys": [
+   "w1225268653"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "new-flats-clayton": {
+  "name": "New flats by Clayton Road",
+  "main": "w1535238486",
+  "keys": [
+   "w1535238486"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "courtyard-flats-clayton": {
+  "name": "Courtyard flats by Clayton Road",
+  "main": "w1535238487",
+  "keys": [
+   "w1535238487"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w1535238487": 13.0
+  }
+ },
+ "refresh-community-church": {
+  "name": "Refresh Community Church",
+  "main": "w649381826",
+  "keys": [
+   "w649381826"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-carondelet-plaza": {
+  "name": "Parking garage by Carondelet Plaza",
+  "main": "w621042870",
+  "keys": [
+   "w621042870"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-francis": {
+  "name": "Parking garage by Francis Place",
+  "main": "w272616473",
+  "keys": [
+   "w272616473"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "700-corporate-park": {
+  "name": "700 Corporate Park",
+  "main": "w272611904",
+  "keys": [
+   "w272611904"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "barnes-jewish-hospital-extended-care": {
+  "name": "Barnes-Jewish Hospital Extended Care",
+  "main": "w272590873",
+  "keys": [
+   "w272590873"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-over-shops-clayton": {
+  "name": "Flats over shops by Clayton Road",
+  "main": "w1455909267",
+  "keys": [
+   "w1455909267"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "central-presbyterian-church": {
+  "name": "Central Presbyterian Church",
+  "main": "w625152417",
+  "keys": [
+   "w625152417"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "glenridge-school": {
+  "name": "Glenridge School",
+  "main": "w622162887",
+  "keys": [
+   "w622162887"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-hunter": {
+  "name": "Office building by Hunter Avenue",
+  "main": "w1509097826",
+  "keys": [
+   "w1509097826"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "maryland-park-west": {
+  "name": "Maryland Park West",
+  "main": "w620750718",
+  "keys": [
+   "w620750718"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "city-of-clayton-municipal-garage": {
+  "name": "City of Clayton Municipal Garage",
+  "main": "w272591263",
+  "keys": [
+   "w272591263"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "sunrise-assisted-living": {
+  "name": "Sunrise Assisted Living",
+  "main": "w272680336",
+  "keys": [
+   "w272680336"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-tanglewood": {
+  "name": "Office building by Tanglewood Drive",
+  "main": "w448200004",
+  "keys": [
+   "w448200004"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-gay": {
+  "name": "Office building by Gay Avenue",
+  "main": "w620750707",
+  "keys": [
+   "w620750707"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-offices-brentwood": {
+  "name": "Shops and offices by South Brentwood Boulevard",
+  "main": "w272617577",
+  "keys": [
+   "w272617577"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "hampton-inn-and-suites-clayton-st-louis": {
+  "name": "Hampton Inn and Suites Clayton/St Louis-Galleria Area",
+  "main": "w318948776",
+  "keys": [
+   "w318948776"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-hanley": {
+  "name": "Flats by South Hanley Road",
+  "main": "w703230920",
+  "keys": [
+   "w703230920"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "immacolata-catholic-school": {
+  "name": "Immacolata Catholic School",
+  "main": "w521061581",
+  "keys": [
+   "w521061581"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clayton-executive-center-ii": {
+  "name": "Clayton Executive Center II",
+  "main": "w272672886",
+  "keys": [
+   "w272672886"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-offices-ladue": {
+  "name": "Shops and offices by Ladue Road",
+  "main": "w1448110606",
+  "keys": [
+   "w1448110606"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-clayton": {
+  "name": "Office building by Clayton Road",
+  "main": "w869716954",
+  "keys": [
+   "w869716954"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-offices-at-the-boulevard-brent": {
+  "name": "Shops and offices at the Boulevard by South Brentwood Boulevard",
+  "main": "w272651559",
+  "keys": [
+   "w272651559"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "tall-flats-westwood": {
+  "name": "Tall flats by Westwood Drive",
+  "main": "w703230921",
+  "keys": [
+   "w703230921"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "row-of-shops-brentwood": {
+  "name": "Row of shops by South Brentwood Boulevard",
+  "main": "w272652179",
+  "keys": [
+   "w272652179"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "immacolata-catholic-church": {
+  "name": "Immacolata Catholic Church",
+  "main": "w521061582",
+  "keys": [
+   "w521061582"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "francis-place": {
+  "name": "Francis Place",
+  "main": "w272616477",
+  "keys": [
+   "w272616477"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "homewood-suites": {
+  "name": "Homewood Suites",
+  "main": "w272663884",
+  "keys": [
+   "w272663884"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-meramec": {
+  "name": "Flats by North Meramec Avenue",
+  "main": "w1350302252",
+  "keys": [
+   "w1350302252"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "clayton-family-center": {
+  "name": "Clayton Family Center",
+  "main": "w617727870",
+  "keys": [
+   "w617727870"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "central-christian-school": {
+  "name": "Central Christian School",
+  "main": "w703230914",
+  "keys": [
+   "w703230914"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-clayton-2": {
+  "name": "Office building by Clayton Road",
+  "main": "w869716955",
+  "keys": [
+   "w869716955"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-forsyth-4": {
+  "name": "Shops by Forsyth Boulevard",
+  "main": "w1433937880",
+  "keys": [
+   "w1433937880"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-pershing": {
+  "name": "Flats by Pershing Avenue",
+  "main": "w1350302262",
+  "keys": [
+   "w1350302262"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-francis-2": {
+  "name": "Parking garage by Francis Place",
+  "main": "w272662550",
+  "keys": [
+   "w272662550"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w272662550": 4.5
+  }
+ },
+ "flats-sudbury": {
+  "name": "Flats by Sudbury Drive",
+  "main": "w1587894931",
+  "keys": [
+   "w1587894931"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "mansion-flats-forsyth": {
+  "name": "Mansion flats by Forsyth Boulevard",
+  "main": "w1575197454",
+  "keys": [
+   "w1575197454"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "mansion-flats-forsyth-2": {
+  "name": "Mansion flats by Forsyth Boulevard",
+  "main": "w1575197457",
+  "keys": [
+   "w1575197457"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "episcopal-church-of-the-holy-communion": {
+  "name": "Episcopal Church of the Holy Communion",
+  "main": "w697623190",
+  "keys": [
+   "w697623190"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-tower-meramec": {
+  "name": "Office tower by North Meramec Avenue",
+  "main": "w1350302254",
+  "keys": [
+   "w1350302254"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "hall-with-a-tile-roof-brentwood": {
+  "name": "Hall with a tile roof by South Brentwood Boulevard",
+  "main": "w272614392",
+  "keys": [
+   "w272614392"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "courtyard-flats-forsyth": {
+  "name": "Courtyard flats by Forsyth Boulevard",
+  "main": "w1575197453",
+  "keys": [
+   "w1575197453"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-tower-pershing": {
+  "name": "Office tower by Pershing Avenue",
+  "main": "w1350302247",
+  "keys": [
+   "w1350302247"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shop-gay": {
+  "name": "Shop by Gay Avenue",
+  "main": "w700899507",
+  "keys": [
+   "w700899507"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-clayton-3": {
+  "name": "Office building by Clayton Road",
+  "main": "w1587894952",
+  "keys": [
+   "w1587894952"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-brentwood": {
+  "name": "Office building by South Brentwood Boulevard",
+  "main": "w272662515",
+  "keys": [
+   "w272662515"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-central-2": {
+  "name": "Shops by South Central Avenue",
+  "main": "w1455909271",
+  "keys": [
+   "w1455909271"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-delmar": {
+  "name": "Flats by Delmar Boulevard",
+  "main": "w1237945774",
+  "keys": [
+   "w1237945774"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "wydown-forest-court-condominium": {
+  "name": "Wydown Forest Court Condominium",
+  "main": "w621802244",
+  "keys": [
+   "w621802244"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-delcrest": {
+  "name": "Flats by Delcrest Drive",
+  "main": "w1471913122",
+  "keys": [
+   "w1471913122"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "u-city-shul": {
+  "name": "U. City Shul",
+  "main": "w649381842",
+  "keys": [
+   "w649381842"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-old-bonhomme": {
+  "name": "Shops by Old Bonhomme Road",
+  "main": "w1531520075",
+  "keys": [
+   "w1531520075"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-bemiston": {
+  "name": "Shops by South Bemiston Avenue",
+  "main": "w450415696",
+  "keys": [
+   "w450415696"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-brentwood": {
+  "name": "Flats by South Brentwood Boulevard",
+  "main": "w272615662",
+  "keys": [
+   "w272615662"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-cavalier": {
+  "name": "The Cavalier ",
+  "main": "w272614191",
+  "keys": [
+   "w272614191"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-francis": {
+  "name": "Office building by Francis Place",
+  "main": "w272618077",
+  "keys": [
+   "w272618077"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "school-district-of-clayton-headquarters": {
+  "name": "School District of Clayton Headquarters",
+  "main": "w617529196",
+  "keys": [
+   "w617529196"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "young-israel-of-st-louis": {
+  "name": "Young Israel of St. Louis",
+  "main": "w312987553",
+  "keys": [
+   "w312987553"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-with-a-tile-roof-york": {
+  "name": "Flats with a tile roof by York Drive",
+  "main": "w1596075488",
+  "keys": [
+   "w1596075488"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-maryland-2": {
+  "name": "Office building by Maryland Avenue",
+  "main": "w620750708",
+  "keys": [
+   "w620750708"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-flats-with-a-tile-roof-hanley": {
+  "name": "Shops and flats with a tile roof by South Hanley Road",
+  "main": "w625152406",
+  "keys": [
+   "w625152406"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-biltmore": {
+  "name": "Office building by West Biltmore Drive",
+  "main": "w1455909272",
+  "keys": [
+   "w1455909272"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "garden-flats-purdue": {
+  "name": "Garden flats by Purdue Avenue",
+  "main": "w1447254891",
+  "keys": [
+   "w1447254891"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "garden-flats-jackson": {
+  "name": "Garden flats by Jackson Avenue",
+  "main": "w1447254890",
+  "keys": [
+   "w1447254890"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "taco-buddha": {
+  "name": "Taco Buddha",
+  "main": "w1190490802",
+  "keys": [
+   "w1190490802"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "agudas-israel-synagogue": {
+  "name": "Agudas Israel Synagogue",
+  "main": "w312987927",
+  "keys": [
+   "w312987927"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w312987927": 5.0
+  }
+ },
+ "restaurant-or-shop-clayton": {
+  "name": "Restaurant or shop by Clayton Road",
+  "main": "w272676918",
+  "keys": [
+   "w272676918"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w272676918": 4.4
+  }
+ },
+ "the-imperial": {
+  "name": "The Imperial ",
+  "main": "w272613468",
+  "keys": [
+   "w272613468"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "workshops-and-offices-delmar": {
+  "name": "Workshops and offices by Delmar Boulevard",
+  "main": "w1564574659",
+  "keys": [
+   "w1564574659"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "courtyard-flats-cromwell": {
+  "name": "Courtyard flats by Cromwell Drive",
+  "main": "w1455902227",
+  "keys": [
+   "w1455902227",
+   "w9751301005"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-and-south": {
+  "name": "Flats by North and South Road",
+  "main": "w1270420610",
+  "keys": [
+   "w1270420610"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "garden-flats-whitburn": {
+  "name": "Garden flats by Whitburn Drive",
+  "main": "w869716956",
+  "keys": [
+   "w869716956"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "school-hall-brentwood": {
+  "name": "School hall by South Brentwood Boulevard",
+  "main": "w1350302255",
+  "keys": [
+   "w1350302255"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-biltmore": {
+  "name": "Flats by West Biltmore Drive",
+  "main": "w1535238485",
+  "keys": [
+   "w1535238485"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-york": {
+  "name": "Flats by York Drive",
+  "main": "w1596075490",
+  "keys": [
+   "w1596075490"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "corner-shop-old-bonhomme": {
+  "name": "Corner shop by Old Bonhomme Road",
+  "main": "w1531520076",
+  "keys": [
+   "w1531520076"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w1531520076": 4.4
+  }
+ },
+ "row-of-town-houses-roxburgh": {
+  "name": "Row of town houses by Roxburgh Drive",
+  "main": "w869716963",
+  "keys": [
+   "w869716963"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-brentwood": {
+  "name": "Shops by South Brentwood Boulevard",
+  "main": "w272665666",
+  "keys": [
+   "w272665666"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w272665666": 4.6
+  }
+ },
+ "shops-with-a-red-roof-clayton": {
+  "name": "Shops with a red roof by Clayton Road",
+  "main": "w1567423146",
+  "keys": [
+   "w1567423146"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-bayer": {
+  "name": "Parking garage by Bayer Drive",
+  "main": "w686405283",
+  "keys": [
+   "w686405283"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-around-a-pool-delcrest": {
+  "name": "Flats around a pool by Delcrest Drive",
+  "main": "w1471913109",
+  "keys": [
+   "w1471913109"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "retirement-home-barby-lane": {
+  "name": "Retirement home by Barby Lane",
+  "main": "r20146239.0",
+  "keys": [
+   "r20146239.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "r20146239.0": 11.0
+  }
+ },
+ "ladue-chapel-presbyterian-church": {
+  "name": "Ladue Chapel Presbyterian Church",
+  "main": "r9051054.0",
+  "keys": [
+   "r9051054.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "r9051054.0": 12.0
+  }
+ },
+ "shopping-centre-ladue": {
+  "name": "Shopping centre by Ladue Road",
+  "main": "w149426663",
+  "keys": [
+   "w149426663"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "laboratory-bayer": {
+  "name": "Laboratory by Bayer Drive",
+  "main": "w686405288",
+  "keys": [
+   "w686405288"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-clover": {
+  "name": "The Clover",
+  "main": "w1471931789",
+  "keys": [
+   "w1471931789"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "school-dwyer": {
+  "name": "School by Dwyer Avenue",
+  "main": "w994830840",
+  "keys": [
+   "w994830840"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-and-offices-ladue-2": {
+  "name": "Shops and offices by Ladue Road",
+  "main": "w149426664",
+  "keys": [
+   "w149426664"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "laboratory-bayer-2": {
+  "name": "Laboratory by Bayer Drive",
+  "main": "w686405296",
+  "keys": [
+   "w686405296"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w686405296": 12.0
+  }
+ },
+ "schnucks-10": {
+  "name": "Schnucks",
+  "main": "w312987161",
+  "keys": [
+   "w312987161",
+   "w9766300115"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-shoppes-at-price-crossing": {
+  "name": "The Shoppes at Price Crossing",
+  "main": "w448204403",
+  "keys": [
+   "w448204403"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "logos-school": {
+  "name": "Logos School",
+  "main": "w526334095",
+  "keys": [
+   "w526334095"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-delcrest": {
+  "name": "Parking garage by Delcrest Drive",
+  "main": "w1190490814",
+  "keys": [
+   "w1190490814"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "laboratory-bayer-3": {
+  "name": "Laboratory by Bayer Drive",
+  "main": "w686405279",
+  "keys": [
+   "w686405279"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-delcrest-2": {
+  "name": "Flats by Delcrest Drive",
+  "main": "w1471913108",
+  "keys": [
+   "w1471913108"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "laboratory-bayer-4": {
+  "name": "Laboratory by Bayer Drive",
+  "main": "w686405292",
+  "keys": [
+   "w686405292"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w686405292": 12.0
+  }
+ },
+ "laboratory-bayer-5": {
+  "name": "Laboratory by Bayer Drive",
+  "main": "w686405290",
+  "keys": [
+   "w686405290"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "carmelite-monastery": {
+  "name": "Carmelite Monastery",
+  "main": "r13298505.0",
+  "keys": [
+   "r13298505.0"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "r13298505.0": 10.0
+  }
+ },
+ "flats-beside-the-clover-olive-crossing": {
+  "name": "Flats beside the Clover by Olive Crossing",
+  "main": "w1471931790",
+  "keys": [
+   "w1471931790"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "laboratory-bayer-6": {
+  "name": "Laboratory by Bayer Drive",
+  "main": "w686405278",
+  "keys": [
+   "w686405278"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "half-price-books": {
+  "name": "Half Price Books",
+  "main": "w364588324",
+  "keys": [
+   "w364588324"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-olive": {
+  "name": "Shops by Olive Boulevard",
+  "main": "w1206170690",
+  "keys": [
+   "w1206170690"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "honda-of-frontenac": {
+  "name": "Honda of Frontenac",
+  "main": "w351709600",
+  "keys": [
+   "w351709600"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking.",
+  "guess": {
+   "w351709600": 6.0
+  }
+ },
+ "immanuel-lutheran-day-school": {
+  "name": "Immanuel Lutheran Day School",
+  "main": "w508737192",
+  "keys": [
+   "w508737192"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-towers-delcrest": {
+  "name": "Office towers by Delcrest Drive",
+  "main": "w1192747376",
+  "keys": [
+   "w1192747376"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "laboratory-bayer-7": {
+  "name": "Laboratory by Bayer Drive",
+  "main": "w686405289",
+  "keys": [
+   "w686405289"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "immanuel-lutheran-school": {
+  "name": "Immanuel Lutheran School",
+  "main": "w1167637705",
+  "keys": [
+   "w1167637705"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-with-offices-above-berick": {
+  "name": "Shops with offices above by Berick Drive",
+  "main": "w364588323",
+  "keys": [
+   "w364588323"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "parking-garage-old-bonhomme": {
+  "name": "Parking garage by Old Bonhomme Road",
+  "main": "w526507535",
+  "keys": [
+   "w526507535"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "saint-louis-bank": {
+  "name": "Saint Louis Bank",
+  "main": "w465323873",
+  "keys": [
+   "w465323873"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "palm-health": {
+  "name": "Palm Health",
+  "main": "w465560560",
+  "keys": [
+   "w465560560"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "workshops-upper-barnes": {
+  "name": "Workshops by Upper Barnes Road",
+  "main": "w465323876",
+  "keys": [
+   "w465323876"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shop-delmar": {
+  "name": "Shop by Delmar Boulevard",
+  "main": "w1192747378",
+  "keys": [
+   "w1192747378"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "hall-with-a-slate-roof-clayton": {
+  "name": "Hall with a slate roof by Clayton Road",
+  "main": "w972125005",
+  "keys": [
+   "w972125005"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-waverton": {
+  "name": "Flats by Waverton Drive",
+  "main": "w465560544",
+  "keys": [
+   "w465560544"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "laboratory-greenhouses-bayer": {
+  "name": "Laboratory greenhouses by Bayer Drive",
+  "main": "w686405291",
+  "keys": [
+   "w686405291"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-olive-2": {
+  "name": "Shops by Olive Boulevard",
+  "main": "w1472227043",
+  "keys": [
+   "w1472227043"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-towers-delcrest-2": {
+  "name": "Office towers by Delcrest Drive",
+  "main": "w1192747377",
+  "keys": [
+   "w1192747377"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "nursery-school-delcrest": {
+  "name": "Nursery school by Delcrest Drive",
+  "main": "w1471913098",
+  "keys": [
+   "w1471913098"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-olive": {
+  "name": "Flats by Olive Boulevard",
+  "main": "w1180073056",
+  "keys": [
+   "w1180073056"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "school-district-of-clayton-maintenance-d": {
+  "name": "School District of Clayton maintenance depot",
+  "main": "w617727877",
+  "keys": [
+   "w617727877"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-ladue": {
+  "name": "Office building by Ladue Road",
+  "main": "w622527886",
+  "keys": [
+   "w622527886"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-brynwood": {
+  "name": "Shops by Brynwood Drive",
+  "main": "w465323897",
+  "keys": [
+   "w465323897"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-brynwood-2": {
+  "name": "Shops by Brynwood Drive",
+  "main": "w465323893",
+  "keys": [
+   "w465323893"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-olive-3": {
+  "name": "Shops by Olive Boulevard",
+  "main": "w1182515159",
+  "keys": [
+   "w1182515159"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "shops-olive-4": {
+  "name": "Shops by Olive Boulevard",
+  "main": "w1472227041",
+  "keys": [
+   "w1472227041"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "kerry-s-kuehner-fine-arts-building": {
+  "name": "Kerry S. Kuehner Fine Arts Building",
+  "main": "w1177981611",
+  "keys": [
+   "w1177981611"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "flats-llewellyn-lane": {
+  "name": "Flats by Llewellyn Lane",
+  "main": "w1180073055",
+  "keys": [
+   "w1180073055"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "row-of-town-houses-delmar": {
+  "name": "Row of town houses by Delmar Boulevard",
+  "main": "w1471913093",
+  "keys": [
+   "w1471913093"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "row-of-town-houses-delmar-2": {
+  "name": "Row of town houses by Delmar Boulevard",
+  "main": "w1471913094",
+  "keys": [
+   "w1471913094"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "office-building-olive": {
+  "name": "Office building by Olive Boulevard",
+  "main": "w1167637704",
+  "keys": [
+   "w1167637704"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "the-shack": {
+  "name": "The Shack",
+  "main": "w532482178",
+  "keys": [
+   "w532482178"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "second-baptist-church-of-greater-saint-l": {
+  "name": "Second Baptist Church of Greater Saint Louis",
+  "main": "w1383827078",
+  "keys": [
+   "w1383827078"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
+ },
+ "workshop-bayer": {
+  "name": "Workshop by Bayer Drive",
+  "main": "w686405285",
+  "keys": [
+   "w686405285"
+  ],
+  "on": "2026-12-27",
+  "see": "Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "check": "The whole wall look needs checking."
  }
 }

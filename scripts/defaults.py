@@ -114,6 +114,7 @@ def nameless(t, a, h, m, big, dist, use):
     if b in ("roof", "carport"): return "shelter" if 14 < a < 700 and 2.2 < h < 8 else None
     if h < 2 or b in ("bridge", "silo", "storage_tank", "tower", "greenhouse", "stadium", "ruins", "construction", "grandstand", "bunker"): return None
     if b in ("garage", "garages") and a < 700: return "garage"
+    if b in ("house", "detached") and 460 <= a < 1800 and h > 3.8 and not CITY(x): return "estate"
     if a < 24: return "shed" if h < 4.5 else None
     if a < (82 if h < 5.2 else 58): return "garage" if use not in ("industrial", "railway") else "shed"
     if b == "shed": return "shed" if a < 90 else "metalshed"

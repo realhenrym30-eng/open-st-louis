@@ -1,0 +1,11 @@
+{
+  "claim": "Office building by Clayton Road. Outline and place: OpenStreetMap. Heights of the roofs: 2017 USGS lidar. Walls are a guess from the use, the height and the roof in the public aerial photo; not looked at from the street.",
+  "url": "https://www.openstreetmap.org/way/869716954",
+  "locator": "building w869716954; heights from data/derived/lidar",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Window and door counts, wall details and the sides not seen. The whole wall look needs checking.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/big-looks.js, viewer/landmarks/big-shapes.js",
+  "status": "illustrative",
+  "photos_looked_at": []
+}
