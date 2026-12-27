@@ -454,7 +454,7 @@ const solidMarks = new Set(['old-courthouse', 'union-station', 'cathedral-basili
 const walkData = [], walker = new Walker({ camera: cam, floor: (x, y, z) => !pilotOn() ? 0 : z === undefined || !terrain.on ? hereAt(x, y) : crash.step(x, y, z), dom: R.domElement, aside: (x, y) => crash.aside(x, y, walker.foot + walker.p.y), onExit: () => exitWalk(), onPick: () => pickAt(0, 0),
   data: () => { walkData.length = 0; for (const c of cells.values()) if (c.walls) walkData.push(c); walkData.push(markWalls()); return walkData; },
   onLabel: (street, face) => { $('walk-street').textContent = street || 'Off street'; $('walk-face').textContent = face; } });
-let markData; function markWalls() { return markData ||= { streets: [], walls: LANDMARKS.filter(l => !l.open).flatMap(l => (l.outlines || []).map(r => Object.assign(r, { top: l.height, stand: standing(r)[0] }))) }; }
+let markData; function markWalls() { return markData ||= { streets: [], walls: LANDMARKS.filter(l => l.solid).flatMap(l => { const c = Math.cos(l.deg * Math.PI / 180), n = Math.sin(l.deg * Math.PI / 180); return l.solid.map(r => Object.assign(r.map(([u, v]) => [l.at[0] + u * c - v * n, l.at[1] + u * n + v * c]), { top: l.height, stand: l.stand })); }).concat(LANDMARKS.filter(l => !l.open).flatMap(l => (l.outlines || []).map(r => Object.assign(r, { top: l.height, stand: standing(r)[0] })))) }; }
 function enterWalk(x, z, face) {
   aiming = false; document.body.classList.remove('aiming'); walk = true; held.clear(); controls.enabled = false;
   if (x === undefined) { x = controls.target.x; z = controls.target.z; }

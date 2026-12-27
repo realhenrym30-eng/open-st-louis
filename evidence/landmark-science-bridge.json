@@ -1,0 +1,13 @@
+{
+  "claim": "Science Center bridge over I-64. Outline: OpenStreetMap. Main heights and the dome: 2017 USGS lidar. White panels, glass, dome colour and trellis follow Street View, looked at for appearance only.",
+  "url": "https://www.openstreetmap.org/way/1232417529",
+  "locator": "building way w1232417529; heights from data/derived/lidar/7725_-14105.json",
+  "credit": "OpenStreetMap contributors (ODbL); USGS 3DEP lidar, 2017",
+  "drawn_by_hand": "How high the underside hangs, where the supports stand, window bars and lettering.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/science.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-26 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}
