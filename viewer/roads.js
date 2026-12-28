@@ -61,7 +61,8 @@ export const widthOf = t => { const k = t.highway, n = parseInt(t.lanes), usual 
 // Seen in Street View (October 2026), not in the map copy: streets with a curb but no sidewalk, and a turning circle [x, y, radius] at a street's end (size from the 2022 aerial).
 const BARE = new Set([18701815, 18697188, 18719605, 18699769, 18712189, 884442017, 1188728455]), CIRCLE = { 18701815: [-15243, 5913, 13] };
 const seedOf = (x, y) => Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
-export function buildRoads(M, roads, up, downtown, lines = [], blocked = () => false) {
+// rest(): lets a picture be drawn when a few milliseconds of work are done.
+export async function buildRoads(M, roads, up, downtown, lines = [], blocked = () => false, rest = async () => {}) {
   const V = new Paver(M), streets = [], lanes = [], parked = [], raised = new Set(up?.ids || []), Y = .06;
   const key = p => Math.round(p[0] * 5) + '_' + Math.round(p[1] * 5), node = new Map(), info = [], near = V.near = new Near(), paths = new Near(), props = [], pillars = [], walks = [];
   for (const r of lines) { const k = r.tags.highway; if (!(k in WIDTH) || FOOT.has(k) || raised.has(r.id) || r.tags.name === 'Eads Bridge') continue; near.add(r.pts, widthOf(r.tags) / 2, r.id, k === 'service'); }
@@ -82,6 +83,7 @@ export function buildRoads(M, roads, up, downtown, lines = [], blocked = () => f
   // A mapped footpath already runs along this side of the street, so it needs no sidewalk by rule.
   const beside1 = (q, s, h) => { const L = len(q), n = Math.max(2, Math.min(8, Math.round(L / 12))); let hit = 0; for (let i = 0; i < n; i++) { const c = cut(q, L * (i + .5) / n - .2, L * (i + .5) / n + .2); if (c.length < 2) continue; const N = normals(c)[0]; for (let o = h + .8; o < h + 9; o += 1.1) if (paths.on(c[0][0] + N[0] * o * s, c[0][1] + N[1] * o * s, null, 0, .2, 99)) { hit++; break; } } return hit >= n * .6; };
   for (const f of info) {
+    await rest();
     const { t, k, w, one } = f, h = w / 2, YR = f.y; V.mask = null; if (k !== 'service') { f.park = (WALKS.has(k) && !one && w >= 7.5 && w < 14) || /primary|secondary|tertiary/.test(k) && downtown; const back = t.oneway === '-1'; lanes.push({ k, w, one: one || back, lanes: lanesOf(t, w), pts: back ? [...f.pts].reverse() : f.pts, park: f.park }); } { const m = Math.max(1, Math.round(w / 4)); for (let i = 0; i < m; i++) V.strip(k === 'service' ? 'lot' : 'road', f.pts, -h + w * i / m, -h + w * (i + 1) / m, YR); } if (k === 'service') continue;
     let run = [f.pts[0]]; const pieces = []; f.pts.slice(1).forEach((p, i) => { run.push(p); if (node.get(key(p)).deg > 2 || i === f.pts.length - 2) { pieces.push(run); run = [p]; } });
     const side = s => String(t[s > 0 ? 'sidewalk:left' : 'sidewalk:right'] ?? t['sidewalk:both'] ?? (/^(left|right)$/.test(t.sidewalk) ? t.sidewalk === (s > 0 ? 'left' : 'right') ? 'yes' : 'no' : t.sidewalk || '')), walk = WALKS.has(k), paved = s => !BARE.has(f.id) && !/^(no|none|separate)$/.test(side(s)), n = lanesOf(t, w);   // 'separate': the sidewalk is mapped, and drawn, as a path of its own
@@ -105,7 +107,7 @@ export function buildRoads(M, roads, up, downtown, lines = [], blocked = () => f
   for (const o of node.values()) if (o.deg > 2 && o.w > 5) { const r = o.w / 2, z = [0, 0]; for (let i = 0; i < 14; i++) { const a = i / 14 * 6.2832, b = (i + 1) / 14 * 6.2832, q = t => [o.p[0] + r * Math.cos(t), o.p[1] + r * Math.sin(t)], u = p => [p[0] / 4, p[1] / 4]; M.tri('road', P(o.p, o.y + .003), P(q(a), o.y + .003), P(q(b), o.y + .003), u(o.p), u(q(a)), u(q(b)), white, -1, 0, UP); } }
 
   // Traffic lights where three or more arms of main streets meet (the same rule the cars go by), stop signs where a side street meets a bigger one.
-  for (const [q, o] of node) { const A = o.arms; if (o.deg < 3 || !A) continue; const lit = A.filter(a => a.main).length >= 3, sure = A.some(a => a.main), id = Math.round(o.p[0] * 2) + '_' + Math.round(o.p[1] * 2);
+  for (const [q, o] of node) { await rest(); const A = o.arms; if (o.deg < 3 || !A) continue; const lit = A.filter(a => a.main).length >= 3, sure = A.some(a => a.main), id = Math.round(o.p[0] * 2) + '_' + Math.round(o.p[1] * 2);
     for (const a of A) { if (!a.into || FAST.has(a.k)) continue; const t = [-a.d[0], -a.d[1]], R = [t[1], -t[0]], dir = Math.atan2(t[1], t[0]) + Math.PI / 2, at = (f, r) => [o.p[0] + t[0] * f + R[0] * r, o.p[1] + t[1] * f + R[1] * r], r = o.w / 2;
       if (lit) { if (props.some(s => s[4]?.[2] !== undefined && Math.hypot(s[1] - o.p[0], s[2] - o.p[1]) < 34 && Math.cos(s[3] - dir) > .8)) continue; const extra = [id, Math.abs(t[0]) > Math.abs(t[1]) ? 0 : 1, 1], kind = a.w > 8.5 ? 'signal' : 'signal4'; for (const [f, g] of [[r + 1.6, 1.3], [r + 3.2, 1.3], [r + 1.6, 3], [r + 5, 2], [-r - 1.6, 1.3], [-r - 3, 2.4]]) if (put(kind, ...at(f, a.w / 2 + g), dir, extra, 3)) break; }
       else if (WALKS.has(a.k) && (sure ? !a.main : !A.some(b => b !== a && b.d[0] * a.d[0] + b.d[1] * a.d[1] < -.85) || A.length > 3 && Math.abs(a.d[0]) < Math.abs(a.d[1]))) for (const f of [r + 2.2, r + 4]) if (put('stop', ...at(-f, a.w / 2 + .9), dir)) break; }
@@ -113,6 +115,7 @@ export function buildRoads(M, roads, up, downtown, lines = [], blocked = () => f
   V.mask = null;
   // ---------- raised roads ----------
   for (const r of up?.roads || []) {
+    await rest();
     M.liftOf = onDeckOf(r.pts);
     const p = r.pts, k = r.kind, foot = FOOT.has(k), rail = k === 'rail', w = r.width, h = w / 2, t = r.tags || {}, mx = Math.max(...p.map(q => q[2])); if (t.name) streets.push({ name: t.name, pts: p }); if (!foot && !rail) lanes.push({ k, w, one: t.oneway === 'yes' || k === 'motorway' || /_link/.test(k) && t.oneway !== 'no', lanes: lanesOf(t, w), pts: p.map(q => q.slice()), rail: !!r.bridge }); V.mask = null;
     V.strip(foot ? 'sidewalk' : rail ? 'deck' : 'road', p, -h, h, Y); const one = t.oneway === 'yes' || k === 'motorway', n = lanesOf(t, w), yl = Y + .012; if (!rail) V.mask = r.id;

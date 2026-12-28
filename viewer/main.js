@@ -137,6 +137,9 @@ const ground = {
   },
 };
 scene.add(ground.group);
+// Things that never move don't need their place worked out again for every picture. stir(g) says that something in g was added or moved.
+const stir = g => { g.stirred = 2; };
+function still(g) { stir(g); g.updateMatrixWorld = function () { if (this.stirred > 0) { this.stirred--; T.Object3D.prototype.updateMatrixWorld.call(this, true); } }; return g; }
 const shadowCatcher = new T.Mesh(new T.PlaneGeometry(9000, 9000), new T.ShadowMaterial({ opacity: 0.3, depthWrite: false }));
 shadowCatcher.rotation.x = -Math.PI / 2; shadowCatcher.position.y = 0.03; shadowCatcher.receiveShadow = true;
 scene.add(shadowCatcher);
@@ -152,7 +155,7 @@ for (const l of LANDMARKS) for (const p of l.pads || []) level(p.ring, p.y, p.re
 const [overrides, round, passages, prints] = cityOk ? await Promise.all([get('overrides.json', {}), get('derived/landmarks.json', {}).then(j => j.round || {}), get('derived/passages.json', {}), get('derived/landmark-footprints.json', {})]) : [{}, {}, {}, {}];
 const defaults = cityOk ? await get('derived/defaults.json', {}) : {};   // which buildings are churches, petrol stations and so on (scripts/defaults.py)
 const twice = new Set(cityOk ? await get('derived/overlaps.json', []) : []);   // shapes that stand inside another building (scripts/overlaps.py)
-const slab = new T.Group(); scene.add(slab);
+const slab = still(new T.Group()); scene.add(slab);
 const slabTop = groundMaterial(), waterMat = waterMaterial();
 // Put everything on the real ground, or flat.
 function liftAll() {
@@ -161,10 +164,12 @@ function liftAll() {
   for (const m of [...slab.children, ...city.far?.children || []]) liftOne(m);
   for (const c of cells.values()) if (c.group) liftCell(c.group);
   for (const l of LANDMARKS) if (l.group) liftMark(l);
+  for (const g of [slab, marks, world, city.far]) if (g) stir(g);
 }
 function liftCell(g) { for (const m of g.children) liftOne(m); }
 function liftOne(m) { if (m.userData.rise !== undefined) { m.userData.y0 ??= m.position.y; m.position.y = m.userData.y0 + (terrain.on ? m.userData.rise : 0); return; } if (m.isInstancedMesh) { const l = m.userData.lift || [], up = m.userData.up || 0, want = terrain.on ? 1 : 0; if (up !== want) { const a = m.instanceMatrix.array; for (let i = 0; i < l.length; i++) a[i * 16 + 13] += l[i] * (want - up); m.instanceMatrix.needsUpdate = true; m.userData.up = want; m.computeBoundingSphere(); } } else setLift(m.geometry, terrain.on); }
-function liftMark(l) {
+function liftMark(l) { settle(l); l.group.updateMatrixWorld(true); l.foot?.updateMatrixWorld(true); }
+function settle(l) {
   if (l.ground) {   // parks and seating bowls: every piece rises on its own
     const c = Math.cos(l.deg * Math.PI / 180), s = Math.sin(l.deg * Math.PI / 180), up = (u, v) => liftAt(l.at[0] + u * c - v * s, l.at[1] + u * s + v * c);
     l.group.traverse(o => { if (!o.isMesh) return; for (let p = o; p && p !== l.group; p = p.parent) if (p.userData.run) return; if (o.parent.userData.turn) { o.parent.userData.y0 ??= o.parent.position.y; o.parent.position.y = o.parent.userData.y0 + (terrain.on ? up(o.parent.position.x, -o.parent.position.z) : 0); return; } const g = o.geometry; if (g.userData.anchor) { const a = g.userData.anchor; g.userData.lift ||= Float32Array.from({ length: a.length / 2 }, (_, i) => up(a[i * 2], a[i * 2 + 1])); g.userData.anchor = []; setLift(g, terrain.on); } else { o.userData.y0 ??= o.position.y; let q = o, u = 0, v = 0; const w = new T.Vector3(); l.group.updateMatrixWorld(); o.getWorldPosition(w); let far = o; while (far.parent && far.parent !== l.group) far = far.parent; o.userData.up ??= far.userData.at ? up(...far.userData.at) : liftAt(w.x, -w.z); far.userData.y0 ??= far.position.y; far.position.y = far.userData.y0 + (terrain.on ? o.userData.up : 0); } });
@@ -180,7 +185,7 @@ function setTerrain(on) { const y0 = hereAt(controls.target.x, -controls.target.
 if (cityOk) {
   for (const l of LANDMARKS) city.water.push(...l.water || []);   // under hand-built footbridges
   slab.add(farGround(slabTop), ...groundShapes({ water: city.water }, { water: waterMat, lot: mats.lot })); for (const m of slab.children) setLift(m.geometry, terrain.on);
-  farBuildings(ownerAt).then(g => { for (const m of g.children) liftOne(m); scene.add(g); city.far = g; });
+  farBuildings(ownerAt).then(g => { for (const m of g.children) liftOne(m); scene.add(still(g)); city.far = g; });
 }
 // The hand-built landmark whose outline holds this point.
 let ownGrid; function ownerAt(x, y) {
@@ -202,11 +207,12 @@ function tickStreet(now) {
   if (walk && !photo && terrain.on) { const rings = []; for (const c of cells.values()) if (c.walls) for (const r of c.walls) rings.push(r); horizon.look([[p.x, -p.z, p.y], [eyeNext.x, -eyeNext.z, Math.max(p.y, eyeNext.y)]], rings); } else horizon.eyes = [];
   if (cityOk && !photo) farView(walk, p.x, p.z, boxHidden);
   for (const c of cells.values()) if (c.group) c.group.visible = !(walk && c.group.children.length && boxHidden(cellBoxOf(c.group)));
+  for (const c of cells.values()) if (c.group?.visible) for (const o of c.group.children) if (o.userData.trees) { const q = o.boundingSphere; o.visible = !(walk && horizon.hides(q.center.x, -q.center.z, q.radius, q.center.y + q.radius)); }   // clumps of trees behind the buildings
   if (walk) for (const l of LANDMARKS) if (l.group?.visible && !l.todo?.length) { if (!l.box) { l.group.updateMatrixWorld(true); l.box = new T.Box3().setFromObject(l.group); } if (boxHidden(l.box)) l.group.visible = false; }
 }
 const lawnAt = (x, y) => { const c = cells.get(cellOf(LAT0 + y / KY, LON0 + x / KX).join('_')); return c?.state === 'ready' ? !!c.lawn?.(x, y) : null; };
 // Hand-built models (viewer/landmarks/), made the first time their area is shown.
-const marks = new T.Group(), spinners = [], movers = []; scene.add(marks);
+const marks = new T.Group(), spinners = [], movers = []; still(marks); scene.add(marks);
 function tickMarks(cx, cz) {
   const t0 = performance.now(), room = () => performance.now() - t0 < (walk ? 5 : 10), reach = walk ? 1500 : 5200;
   for (const l of LANDMARKS) l.away = Math.hypot(l.at[0] - cx, -l.at[1] - cz);
@@ -263,7 +269,7 @@ function keepPace(t, raw) {
 // ---------- buildings, roads and trees by cell ----------
 const treeGeo = Object.fromEntries(TREES.map(k => [k, [kindGeometry(k), kindGeometry(k, true)]])), treeOwn = new Set(Object.values(treeGeo).flat());
 const treeMat = treeMaterial();
-const world = new T.Group(); scene.add(world);
+const world = still(new T.Group()); scene.add(world);
 const source = new CellSource(), allCells = city.cells;
 
 function makeGroup(built) {
@@ -318,8 +324,11 @@ async function loadCell(i, j) {
       const which = p => { let b = null; for (const a of built.autos) { const d = Math.hypot(p.x - a.q[2], -p.z - a.q[3]) - Math.sqrt(a.ring.length) * .01; if (!b || d < b[0]) b = [d, a.id]; } return built.meta[b[1]]; };
       for (const m of [...meshes, ...signs]) { m.position.x += x; m.position.z -= y; m.userData.auto = which; group.add(m); } group.userData.pickables.push(...meshes);
     }
-    if (pilotOn()) { group.add(cellGround(key, slabTop)); if (city.lots.has(key)) { const lots = await get(`city/lots/${key}.json`, null); if (lots) group.add(...groundShapes({ parking: lots }, { lot: mats.lot })); if (c.cancel) { cells.delete(key); return; } } mark(key, 1, 255); }
-    liftCell(group); world.add(group);
+    if (pilotOn()) { group.add(cellGround(key, slabTop)); if (city.lots.has(key)) { const lots = await get(`city/lots/${key}.json`, null); if (lots) group.add(...groundShapes({ parking: lots }, { lot: mats.lot })); if (c.cancel) { cells.delete(key); return; } } }
+    liftCell(group);
+    // A few pieces for each picture: sending a whole square to the graphics card at once would stop the game for a moment.
+    const parts = [...group.children], calm = () => new Promise(r => document.hidden ? setTimeout(r, 0) : requestAnimationFrame(r)); if (walk) { group.remove(...parts); world.add(group); for (let i = 0; i < parts.length; i += 4) { const few = parts.slice(i, i + 4), was = few.map(m => m.frustumCulled); for (const m of few) { m.frustumCulled = false; group.add(m); } group.updateMatrixWorld(true); await calm(); await calm(); few.forEach((m, n) => { m.frustumCulled = was[n]; }); if (c.cancel) { world.remove(group); cells.delete(key); return; } } } else { world.add(group); group.updateMatrixWorld(true); }
+    if (pilotOn()) mark(key, 1, 255);
     traffic.add(key, built.lanes); cells.set(key, { state: 'ready', solid: solidsOf(group.userData.street), signals: group.userData.signals, walls: built.walls, streets: built.streets, lawn: built.lawn, group, snapshot: data.snapshot, from: data.from });
     lastError = '';
   } catch (err) {
@@ -331,6 +340,11 @@ async function loadCell(i, j) {
 
 let transit = null; if (cityOk) get('city/rail.json', null).then(d => { if (d) { transit = new Transit(scene, d); transit.lift(terrain.on); } });
 const traffic = new Traffic(scene, innerWidth < 700 ? 110 : 420);
+// Traffic on or off, remembered for next time. T switches it in every view.
+function setTraffic(on, keep = true) { traffic.setFlow(on); $('traffic-on').setAttribute('aria-pressed', on); $('traffic-off').setAttribute('aria-pressed', !on); $('walk-traffic').textContent = on ? 'Turn traffic off' : 'Turn traffic on'; if (keep) try { localStorage.setItem('open-stl-traffic', on ? 'on' : 'off'); } catch {} }
+$('traffic-on').onclick = () => setTraffic(true); $('traffic-off').onclick = () => setTraffic(false); $('walk-traffic').onclick = e => { setTraffic(!traffic.flow); e.currentTarget.blur(); };
+addEventListener('keydown', e => { if (e.code === 'KeyT' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) setTraffic(!traffic.flow); });
+try { if (localStorage.getItem('open-stl-traffic') === 'off') setTraffic(false, false); } catch {}
 function dropCell(key) {
   traffic.drop(key);
   const c = cells.get(key);
@@ -348,7 +362,7 @@ function tickCells(cx, cz, height) {
   const reach = height > 3500 ? -1 : height > 1600 ? 1 : 2;
   if (pilotOn()) {   // nearest cells to what you're looking at come first; the farthest make room
     const px = walk ? cx : cx + (cam.position.x - cx) * .3, pz = walk ? cz : cz + (cam.position.z - cz) * .3, lat = LAT0 - pz / KY, lon = LON0 + px / KX, far = k => { const [i, j] = k.split('_').map(Number); return Math.hypot((i + .5) * .005 - lat, ((j + .5) * .0064 - lon) * KX / KY); };
-    const near = [...city.cells].map(k => [far(k), k]).sort((a, b) => a[0] - b[0]).slice(0, KEEP), want = height > 5200 ? 0 : walk ? Math.min(MOST, 14) : MOST, hold = new Set(near.map(n => n[1]));
+    const near = [...city.cells].map(k => [far(k), k]).sort((a, b) => a[0] - b[0]).slice(0, walk ? Math.min(KEEP, 17) : KEEP), want = height > 5200 ? 0 : walk ? Math.min(MOST, 14) : MOST, hold = new Set(near.map(n => n[1]));
     for (const key of [...cells.keys()]) if (!hold.has(key)) dropCell(key);
     idle = true; for (const [, k] of near.slice(0, want)) { const c = cells.get(k); aerialOn(k); if (!c || (c.state === 'failed' && Date.now() > c.retryAt)) { idle = false; if (loading < 2) loadCell(...k.split('_').map(Number)); } else if (c.state === 'loading') idle = false; }
     return showStatus();
@@ -599,8 +613,14 @@ function flyKeys(dt) {
   const v = T.MathUtils.clamp(cam.position.distanceTo(controls.target) * .7, 14, 2500) * (on('ShiftLeft') || on('ShiftRight') ? 3 : 1); flyV.lerp(new T.Vector3((x * f - z * s) / n * v, up * v * .6, (z * f + x * s) / n * v), 1 - Math.exp(-dt * 8)); if (flyV.length() < .05) { flyV.set(0, 0, 0); return; }
   const g0 = hereAt(controls.target.x, -controls.target.z), m = flyV.clone().multiplyScalar(dt); controls.target.add(m); m.y += hereAt(controls.target.x, -controls.target.z) - g0; controls.target.y += m.y - flyV.y * dt; cam.position.add(m); const low = hereAt(cam.position.x, -cam.position.z) + 2 - cam.position.y; if (low > 0) { cam.position.y += low; controls.target.y += low; }
 }
+// Pictures never come at perfectly even times. Moving by each raw gap makes everything lurch, so movement uses the usual gap and works off the difference bit by bit.
+const gaps = []; let owed = 0;
+function evenStep(raw) {
+  if (!(raw > 0)) return 0; if (raw > .25) { owed = 0; return .05; }   // after a long stop, carry on instead of leaping
+  gaps.push(raw); if (gaps.length > 9) gaps.shift(); const usual = [...gaps].sort((a, b) => a - b)[gaps.length >> 1]; owed += raw; const dt = Math.max(raw * .4, Math.min(.1, usual + (owed - usual) * .12)); owed = Math.max(-.05, Math.min(.12, owed - dt)); return dt;
+}
 function frame(t) {
-  keepPace(t, t - lastT); const dt = Math.min((t - lastT) / 1000, 0.1); lastT = t;
+  keepPace(t, t - lastT); const dt = evenStep((t - lastT) / 1000); lastT = t;
   let focus;
   if (walk) {
     if (photo && t - lastGroundCheck > 250) { lastGroundCheck = t; const g = photo.groundAt(cam.position.x, cam.position.z, cam.position.y + 400); if (g !== null) eyeGround = g; }
@@ -638,9 +658,9 @@ function frame(t) {
     tickCells(focus.x, focus.z, height); tickMarks(focus.x, focus.z); tickDetail(); tickStreet(t); tickInside();
     if (photo) updateCredits();
   }
-  for (const r of trains) { const u = (t / 1000 * 12 / r.len) % 1; r.m.position.copy(r.path.getPointAt(u)); r.m.lookAt(r.m.position.clone().add(r.path.getTangentAt(u))); }
-  for (const o of movers) if (o.parent?.visible) { if (o.userData.turn) o.rotation.y += o.userData.turn * dt; else { const r = o.userData.run, l = o.parent.userData.landmark; if (!r.len) { r.cum = [0]; for (let i = 1; i < r.path.length; i++) r.cum.push(r.cum[i - 1] + Math.hypot(r.path[i][0] - r.path[i - 1][0], r.path[i][1] - r.path[i - 1][1])); r.len = r.cum[r.cum.length - 1]; } const s = ((t / 1000 * r.v + r.off * r.len - r.gap) % r.len + r.len) % r.len; let i = 1; while (r.cum[i] < s) i++; const a = r.path[i - 1], b = r.path[i], k = (s - r.cum[i - 1]) / (r.cum[i] - r.cum[i - 1] || 1), x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k; o.position.set(x, hereAt(l.at[0] + x, l.at[1] + y) + .1, -y); o.rotation.y = Math.atan2(b[1] - a[1], b[0] - a[0]); } }
-  for (const o of spinners) o.rotation.z += o.userData.spin * dt;
+  for (const r of trains) { const u = (t / 1000 * 12 / r.len) % 1; r.m.position.copy(r.path.getPointAt(u)); r.m.lookAt(r.m.position.clone().add(r.path.getTangentAt(u))); r.m.updateMatrixWorld(true); }
+  for (const o of movers) if (o.parent?.visible) { if (o.userData.turn) { o.rotation.y += o.userData.turn * dt; o.updateMatrixWorld(true); } else { const r = o.userData.run, l = o.parent.userData.landmark; if (!r.len) { r.cum = [0]; for (let i = 1; i < r.path.length; i++) r.cum.push(r.cum[i - 1] + Math.hypot(r.path[i][0] - r.path[i - 1][0], r.path[i][1] - r.path[i - 1][1])); r.len = r.cum[r.cum.length - 1]; } const s = ((t / 1000 * r.v + r.off * r.len - r.gap) % r.len + r.len) % r.len; let i = 1; while (r.cum[i] < s) i++; const a = r.path[i - 1], b = r.path[i], k = (s - r.cum[i - 1]) / (r.cum[i] - r.cum[i - 1] || 1), x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k; o.position.set(x, hereAt(l.at[0] + x, l.at[1] + y) + .1, -y); o.rotation.y = Math.atan2(b[1] - a[1], b[0] - a[0]); o.updateMatrixWorld(true); } }
+  for (const o of spinners) { o.rotation.z += o.userData.spin * dt; o.updateMatrixWorld(true); }
   if (photo) photo.update();
   post.size(innerWidth, innerHeight, R.getPixelRatio()); post.look.time.value = t % 1000; post.render(scene, cam, sun);
 }

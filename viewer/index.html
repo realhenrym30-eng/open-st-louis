@@ -79,6 +79,7 @@
   .pad { display: none; position: absolute; right: 14px; padding: 14px 16px; pointer-events: auto; touch-action: none; } #pad-hand { bottom: 136px; } #pad-horn { bottom: 192px; } @media (pointer: coarse) { .driving .pad { display: block; } .driving #drive-help { display: none; } }
   #wrecked { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(12, 14, 16, .55); font-size: clamp(48px, 10vw, 120px); letter-spacing: .04em; color: #e9e4d8; } #wrecked[hidden] { display: none; }
   #walk-ride { position: absolute; right: 14px; bottom: 80px; padding: 9px 15px; pointer-events: auto; cursor: pointer; }
+  #walk-traffic { position: absolute; right: 14px; top: 60px; padding: 7px 12px; pointer-events: auto; cursor: pointer; }
   #walk-exit { position: absolute; right: 14px; bottom: 34px; padding: 9px 15px; pointer-events: auto; cursor: pointer; } body.walking #panel { display: none; } body.aiming #stage canvas { cursor: crosshair; }
   #stick { position: fixed; width: 124px; height: 124px; margin: -62px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); background: rgba(20,40,52,.25); pointer-events: none; z-index: 3; } #stick i { position: absolute; left: 34px; top: 34px; width: 56px; height: 56px; border-radius: 50%; background: rgba(255,255,255,.7); }
   dialog { max-width: 440px; color: var(--stone); background: var(--river); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
@@ -142,6 +143,9 @@
     <div class="seg" role="group" aria-label="Land">
       <button id="land-real" aria-pressed="true">Real hills</button><button id="land-flat" aria-pressed="false">Flat</button>
     </div>
+    <div class="seg" role="group" aria-label="Traffic">
+      <button id="traffic-on" aria-pressed="true" title="Press T">Traffic</button><button id="traffic-off" aria-pressed="false" title="Press T">No traffic</button>
+    </div>
   </div>
   <div class="row">
     <div class="seg" role="group" aria-label="Time of day">
@@ -165,7 +169,7 @@
   <div id="info-body"></div>
 </section>
 
-<div id="walk-hud" hidden><div id="walk-name"><b id="walk-face">N</b><span id="walk-street"></span></div><i id="walk-dot"></i><p id="walk-help"><span class="mouse">Click to look around. WASD to walk, Shift to run, Space to jump, R to keep walking, F to get in a car, E or click for building facts, Esc for the mouse.</span><span class="touch">Left thumb walks, right thumb looks. Push the left thumb further to run.</span></p><div id="dash"><b id="speed">0</b> mph<div id="health-box" title="Car condition"><i id="health"></i></div></div><p id="drive-help">WASD to drive, Space for the handbrake, Shift for more power, E for the horn, C for the camera, R to reset, M for sound, F to get out.</p><p id="drive-note" role="status" hidden></p><button id="pad-hand" class="pad">Handbrake</button><button id="pad-horn" class="pad">Horn</button><div id="wrecked" hidden><b>Wrecked</b></div><button id="walk-ride">Get in or out</button><button id="walk-exit">Leave street</button></div>
+<div id="walk-hud" hidden><div id="walk-name"><b id="walk-face">N</b><span id="walk-street"></span></div><i id="walk-dot"></i><p id="walk-help"><span class="mouse">Click to look around. WASD to walk, Shift to run, Space to jump, R to keep walking, F to get in a car, T for traffic on or off, E or click for building facts, Esc for the mouse.</span><span class="touch">Left thumb walks, right thumb looks. Push the left thumb further to run.</span></p><div id="dash"><b id="speed">0</b> mph<div id="health-box" title="Car condition"><i id="health"></i></div></div><p id="drive-help">WASD to drive, Space for the handbrake, Shift for more power, E for the horn, C for the camera, R to reset, M for sound, T for traffic on or off, F to get out.</p><p id="drive-note" role="status" hidden></p><button id="pad-hand" class="pad">Handbrake</button><button id="pad-horn" class="pad">Horn</button><div id="wrecked" hidden><b>Wrecked</b></div><button id="walk-ride">Get in or out</button><button id="walk-traffic" aria-pressed="false" title="Press T">Turn traffic off</button><button id="walk-exit">Leave street</button></div>
 <button id="hud" aria-pressed="false" title="Press H">Hide controls</button>
 <div id="credits"></div>
 

@@ -629,14 +629,21 @@ function scatterWoods(woods, box, out) {
 // landmarks: hand-built models (landmarks/index.js) whose mapped buildings are left out here
 // Works a few milliseconds at a time and lets a picture be drawn in between, so driving into a new part of town doesn't stop the game.
 export const breath = () => { let t = performance.now(); return async (most = 5) => { if (performance.now() - t < most) return; await new Promise(r => setTimeout(r, 0)); await new Promise(r => document.hidden ? r() : requestAnimationFrame(r)); t = performance.now(); }; };
+// Outlines and cleared circles of all hand-built places, filed in 50 m squares: every tree and blade of grass asks about them.
+const SQ = 50, fileIn = (G, q, x0, x1, y0, y1) => { for (let i = Math.floor(x0 / SQ); i <= Math.floor(x1 / SQ); i++) for (let j = Math.floor(y0 / SQ); j <= Math.floor(y1 / SQ); j++) { const k = i * 100003 + j, L = G.get(k); L ? L.push(q) : G.set(k, [q]); } };
+const fileRing = (G, r) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const [x, y] of r) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } fileIn(G, { r }, x0, x1, y0, y1); };
+const heldBy = (G, p) => { const L = G.get(Math.floor(p[0] / SQ) * 100003 + Math.floor(p[1] / SQ)); if (L) for (const q of L) if (q.r ? inside(p, q.r) : Math.hypot(p[0] - q.x, p[1] - q.y) < q.R) return true; return false; };
+let markOf = null, markGrid = null; const marksIn = landmarks => { if (markOf === landmarks) return markGrid; markOf = landmarks; markGrid = new Map(); for (const l of landmarks) { for (const [x, y, R] of l.gone || []) fileIn(markGrid, { x, y, R }, x - R, x + R, y - R, y + R); for (const r of l.outlines || []) fileRing(markGrid, r); } return markGrid; };
 export async function buildCell(parsed, box, lidar = null, landmarks = []) {
   const rest = breath();
   const { roads, woods, lines } = parsed, keys = new Set(landmarks.flatMap(l => l.keys || [])), gone = parsed.feats.filter(f => keys.has(f.key));
-  const outlines = landmarks.flatMap(l => l.outlines || []), near = (p, l) => l.clear && Math.hypot(p[0] - l.at[0], p[1] - l.at[1]) < l.clear, covered = p => landmarks.some(l => (l.gone || []).some(([x, y, r]) => Math.hypot(p[0] - x, p[1] - y) < r)) || gone.some(g => inside(p, g.outer)) || outlines.some(r => inside(p, r));
+  const G = marksIn(landmarks), goneG = new Map(), clears = landmarks.filter(l => l.clear); for (const g of gone) fileRing(goneG, g.outer);
+  const near = (p, l) => l.clear && Math.hypot(p[0] - l.at[0], p[1] - l.at[1]) < l.clear, covered = p => heldBy(G, p) || heldBy(goneG, p);
+  const ringsIn = (x0, x1, y0, y1) => { const S = new Set(); for (let i = Math.floor(x0 / SQ); i <= Math.floor(x1 / SQ); i++) for (let j = Math.floor(y0 / SQ); j <= Math.floor(y1 / SQ); j++) for (const q of G.get(i * 100003 + j) || []) if (q.r) S.add(q.r); return [...S]; };
   // Shapes the lidar step found by itself can run across a landmark and past it: leave them out when a third of them does.
-  const onMark = f => { const xs = f.outer.map(p => p[0]), ys = f.outer.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), R = outlines.filter(r => r.some(p => p[0] > x0 && p[0] < x1 && p[1] > y0 && p[1] < y1) || inside([(x0 + x1) / 2, (y0 + y1) / 2], r)); if (!R.length) return false; let n = 0, k = 0; for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) { const q = [x0 + (x1 - x0) * (i + .5) / 12, y0 + (y1 - y0) * (j + .5) / 12]; if (inside(q, f.outer)) { n++; if (R.some(r => inside(q, r))) k++; } } return k > n * .33; };
-  const twice = lidar?.twice, once = new Set(), feats = parsed.feats.filter(f => { const c = centroid(f.outer); if (twice?.has(f.key) || once.has(f.key)) return false; once.add(f.key); return !gone.includes(f) && !(f.tags?.found && onMark(f)) && !covered(c) && !landmarks.some(l => near(c, l) && (f.part || l.clear < 50)); });
-  const trees = parsed.trees.filter(t => !covered(t) && !landmarks.some(l => l.clear < 50 && near(t, l)));
+  const onMark = f => { const xs = f.outer.map(p => p[0]), ys = f.outer.map(p => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), R = ringsIn(x0, x1, y0, y1).filter(r => r.some(p => p[0] > x0 && p[0] < x1 && p[1] > y0 && p[1] < y1) || inside([(x0 + x1) / 2, (y0 + y1) / 2], r)); if (!R.length) return false; let n = 0, k = 0; for (let i = 0; i < 12; i++) for (let j = 0; j < 12; j++) { const q = [x0 + (x1 - x0) * (i + .5) / 12, y0 + (y1 - y0) * (j + .5) / 12]; if (inside(q, f.outer)) { n++; if (R.some(r => inside(q, r))) k++; } } return k > n * .33; };
+  const twice = lidar?.twice, once = new Set(), feats = parsed.feats.filter(f => { const c = centroid(f.outer); if (twice?.has(f.key) || once.has(f.key)) return false; once.add(f.key); return !gone.includes(f) && !(f.tags?.found && onMark(f)) && !covered(c) && !clears.some(l => near(c, l) && (f.part || l.clear < 50)); });
+  const trees = parsed.trees.filter(t => !covered(t) && !clears.some(l => l.clear < 50 && near(t, l)));
   const M = new Mesher(), meta = [], nearRoofs = [], sky = lidar?.sky;
   const dDown = p => Math.hypot(p[0], p[1]);
   const parts = feats.filter(f => f.part);
@@ -684,12 +691,13 @@ export async function buildCell(parsed, box, lidar = null, landmarks = []) {
   // Which buildings stand near a point: nothing grows or is set up inside one.
   const plots = new Map(); for (const r of solid) { const xs = r.map(p => p[0]), ys = r.map(p => p[1]); for (let i = Math.floor((Math.min(...xs) - 1) / 24); i <= (Math.max(...xs) + 1) / 24; i++) for (let j = Math.floor((Math.min(...ys) - 1) / 24); j <= (Math.max(...ys) + 1) / 24; j++) { const k = i + '_' + j; (plots.get(k) || plots.set(k, []).get(k)).push(r); } }
   const blocked = (x, y, m) => (plots.get(Math.floor(x / 24) + '_' + Math.floor(y / 24)) || []).some(r => { const p = [x, y]; if (inside(p, r)) return !r.yards.some(h => inside(p, h)); return r.some((a, i) => { const b = r[(i + 1) % r.length], dx = b[0] - a[0], dy = b[1] - a[1], t = Math.min(1, Math.max(0, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return (x - a[0] - dx * t) ** 2 + (y - a[1] - dy * t) ** 2 < m * m; }); });
-  await rest(0); const { streets, lanes, parked, props, pillars, rails, walks, onRoad, onPath } = buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600, lines, blocked);
+  await rest(0); const { streets, lanes, parked, props, pillars, rails, walks, onRoad, onPath } = await buildRoads(M, roads, lidar?.roads, dDown([(toX(box[1]) + toX(box[3])) / 2, (toY(box[0]) + toY(box[2])) / 2]) < 2600, lines, blocked, rest);
   await rest(0); const treePts = trees.slice();
   // Trees seen by lidar, unless one is mapped at the same spot.
   const taken = new Set(treePts.flatMap(([x, y]) => [0, 1].flatMap(i => [0, 1].map(j => Math.floor(x / 6 + i / 2) + '_' + Math.floor(y / 6 + j / 2)))));
-  for (const [x, y, h] of lidar?.trees || []) if (!taken.has(Math.floor(x / 6) + '_' + Math.floor(y / 6)) && !covered([x, y]) && !landmarks.some(l => l.clear < 50 && near([x, y], l))) treePts.push([x, y, Math.min(2.6, h / 7.6)]);
+  for (const [x, y, h] of lidar?.trees || []) if (!taken.has(Math.floor(x / 6) + '_' + Math.floor(y / 6)) && !covered([x, y]) && !clears.some(l => l.clear < 50 && near([x, y], l))) treePts.push([x, y, Math.min(2.6, h / 7.6)]);
   scatterWoods(woods, box, treePts);
   // Nothing grows or stands in a lane.
-  await rest(0); return { geometries: await M.geometries(rest), meta, autos, trees: treePts.filter(([x, y]) => !onRoad(x, y, .5) && !blocked(x, y, 1)), streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, rails, walks, onRoad, walls: solid, lawn: sky && (lawnAt => (x, y) => lawnAt(x, y) && !onRoad(x, y, .3) && !onPath(x, y) && !blocked(x, y, .5) && !covered([x, y]))(sky.lawn()) };
+  const grown = []; for (const t of treePts) { await rest(); if (!onRoad(t[0], t[1], .5) && !blocked(t[0], t[1], 1)) grown.push(t); }
+  await rest(0); return { geometries: await M.geometries(rest), meta, autos, trees: grown, streets, lanes, parked, props: props.filter(q => !covered([q[1], q[2]])), pillars, rails, walks, onRoad, walls: solid, lawn: sky && (lawnAt => (x, y) => lawnAt(x, y) && !onRoad(x, y, .3) && !onPath(x, y) && !blocked(x, y, .5) && !covered([x, y]))(sky.lawn()) };
 }
