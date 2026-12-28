@@ -38,7 +38,7 @@ MANIFEST = "manifest.json" if AREA == "downtown" else f"manifest-{AREA}.json"
 def get(url, tries=4):
     for k in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "open-st-louis/0.5"}), timeout=120).read()
+            return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "python-map-script/1.0"}), timeout=120).read()
         except Exception as e:
             if k == tries - 1 or getattr(e, "code", 0) in (403, 404): raise
             time.sleep(4 * 2 ** k)

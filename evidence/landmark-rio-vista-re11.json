@@ -1,0 +1,13 @@
+{
+  "claim": "East side of Rio Vista Drive, 214 m from its south end. Outline, wings, eaves and ridges: 2017 USGS lidar. Front drawn by eye from Street View of September 2014, the only year there is.",
+  "url": "https://www.openstreetmap.org/way/18719605",
+  "locator": "w9097400082; roof heights from the 2017 USGS point cloud, cells 7730 to 7732_-14121",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Sizes of windows, doors and trim, the colours, and everything behind the front. The house may have changed since 2014 (needs checking).",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/hacienda.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

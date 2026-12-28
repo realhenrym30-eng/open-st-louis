@@ -1,0 +1,14 @@
+{
+  "claim": "30 Rio Vista Drive. Outline: OpenStreetMap. Eaves, ridges, wings and fall of the ground: 2017 USGS lidar. The front drawn by eye from Street View of September 2014, the only one there is. That there is a deck at the back: told by the owner of this project.",
+  "url": "https://www.openstreetmap.org/way/1270450480",
+  "locator": "way 1270450480; roof and ground from the 2017 USGS point cloud, cell 7731_-14121",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "It shows the 2014 look; the house has been renovated since (told by the owner of this project, needs checking). Sizes of windows, doors and trim. The back, the garage doors, the garden room, and the size and shape of the deck cannot be seen from the street and are guesses (needs checking).",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/rio30.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View (September 2014), looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it",
+    "Google Maps aerial view, looked at on 2026-12-27 to see which parts the house has; nothing copied, traced or measured from it"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "claim": "30 Rio Vista Drive, garden. Height of the ground and which large trees there are: 2017 USGS lidar. Brick walk, flagstones, beds, lamp, mailbox and drive drawn by eye from Street View (September 2014).",
+  "url": "https://www.openstreetmap.org/way/1270450480",
+  "locator": "way 1270450480; roof and ground from the 2017 USGS point cloud, cell 7731_-14121",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Shape and kind of every tree and bush, exact lines of walk and beds, and everything behind the house.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/rio30.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View (September 2014), looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it",
+    "Google Maps aerial view, looked at on 2026-12-27 to see which parts the house has; nothing copied, traced or measured from it"
+  ]
+}

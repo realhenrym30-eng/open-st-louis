@@ -22,7 +22,7 @@ def reach():
     for what, urls in NEED.items():
         ok = []
         for u in urls:
-            try: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "open-st-louis/0.5"}), timeout=25).read(200); ok.append(True); r = "ok"
+            try: urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "python-map-script/1.0"}), timeout=25).read(200); ok.append(True); r = "ok"
             except Exception as e: ok.append(False); r = str(getattr(e, "reason", e))
             print(f"  {what:42s} {u.split('/')[2]:38s} {r}")
         good &= any(ok)

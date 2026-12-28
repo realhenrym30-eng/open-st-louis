@@ -1,0 +1,13 @@
+{
+  "claim": "Hacienda Drive, front walks. Where the doors and the street are: 2017 USGS lidar and OpenStreetMap.",
+  "url": "https://www.openstreetmap.org/way/18699769",
+  "locator": "way 18699769",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "The lines of the walks and the places of the lamp posts are drawn by eye after Street View (September 2014), not measured.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/hacienda.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View (September 2014), looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

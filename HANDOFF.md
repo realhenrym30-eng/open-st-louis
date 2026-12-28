@@ -118,6 +118,13 @@ Murals, posters, logos, mascots and statues are our own simple versions, not cop
 
 **High schools** (27 December 2026): every high school found on the downloaded map now has a hand look; the last were Rosati-Kain, Metro Academic, BELIEVE Academy and Nottingham (backs guessed). Also Jefferson, KIPP Inspire and Blewett. High schools outside the downloaded map (Maplewood Richmond Heights, Brentwood, MICDS, John Burroughs, Chaminade, Visitation, Whitfield and others) need new map squares, which needs the owner's yes.
 
+**La Hacienda in Ladue** (27 December 2026): Hacienda Drive, Rio Vista Drive and Brazilian Court, 67 houses. Map squares 7730 to 7732_-14121 were added for it (the owner said yes to the download).
+
+- 30 Rio Vista Drive (`viewer/landmarks/rio30.js`) is the owner's special request: every shingle, the front garden and the deck behind are modeled by hand. It follows the September 2014 Street View (the only year on that street; the owner said that is fine). **Guesses, needs checking:** size, steps and material of the deck, the garage and the whole back.
+- The other 66 are in `viewer/landmarks/hacienda.js` (`HOMES`, plus `walks`), with `hipped`, `portico`, `tall`, `bay`, `timber`, `steel`, `stoneDoor`, `dormer`, `garage` as reusable parts; `mass`, `W`, `Dr`, `chimney`, `rear` come from `white-rose.js`. Backs are guesses. Mostly hidden by trees, so the front is largely a guess: rio-vista re7, re10, re36, hacienda hn9, hs4, hs8, hs10, brazilian bw17. House numbers were read from Street View and need checking.
+- Left ordinary on purpose: `w1270453236` (its owner had it blurred in Street View; keep it that way) and `w1270453238` (can't be seen).
+- Lawns: `blockAt` in `textures.js` averages the aerial over a fixed 55 m, and `ground.js` uses it to tell shade under trees from paving. Before this, shaded lawns looked like gravel from close by, all over the map. Pale patches that are left are real drives, roofs or a neighbour's photo edge.
+
 ## Next task in detail: Washington University
 
 Campus box in local metres: x -10880 to -9500, y 1880 to 2590. List it with `python tools/buildings.py -10880 1880 -9500 2590` (gives id, name, size, wing width, lidar height).

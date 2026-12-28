@@ -28,12 +28,14 @@ export const GROUND_GLSL = `
         float d = distance(cameraPosition, vWorld), close = 1.0 - smoothstep(60.0, 520.0, d);
         // Close up the photo only sets the tone: it is read blurred, so its big pixels never show.
         vec3 a = mix(aerialAt(xz, 0.0), aerialAt(xz, 3.2), close);
-        float lum = dot(a, vec3(0.2126, 0.7152, 0.0722));
+        float lum = dot(a, vec3(0.2126, 0.7152, 0.0722)), raw = lum;
         float green = smoothstep(0.004, 0.030, a.g - max(a.r * 0.93, a.b * 1.02)) ;
         // Shadows baked into the photo are blue and nearly black: make them neutral and lift them, since the model casts its own.
         a = mix(a, lum * vec3(1.05, 1.0, 0.93), smoothstep(-0.004, 0.016, a.b - a.g * 0.97)); a = mix(a, vec3(0.115, 0.115, 0.100), 0.8 * (1.0 - smoothstep(0.015, 0.10, lum))); lum = dot(a, vec3(0.2126, 0.7152, 0.0722));
         // Deep shade inside a green neighbourhood is lawn under trees, not paving.
-        vec3 wide = aerialAt(xz, 6.0); green = max(green, smoothstep(0.004, 0.022, wide.g - max(wide.r * 0.95, wide.b * 1.03)) * (1.0 - smoothstep(0.10, 0.17, lum)));
+        vec3 wide = blockAt(xz); green = max(green, smoothstep(0.004, 0.022, wide.g - max(wide.r * 0.95, wide.b * 1.03)) * (1.0 - smoothstep(0.10, 0.17, lum)));
+        // The same, judged by how green the block is for its brightness: leafy streets are above 0.06, downtown stays under 0.03.
+        green = max(green, smoothstep(0.03, 0.07, (wide.g - max(wide.r * 0.95, wide.b * 1.03)) / max(dot(wide, vec3(0.2126, 0.7152, 0.0722)), 0.01)) * (1.0 - smoothstep(0.12, 0.21, raw)));
         gGreen = green; a = mix(vec3(lum), a, 1.12); a = pow(max(a, vec3(0.0)), vec3(0.80)) * 1.02;
         mat2 r = mat2(0.80, 0.60, -0.60, 0.80);
         vec3 g1 = texture2D(tGrass, xz / 2.6).rgb, g2 = texture2D(tGrass, r * xz / 11.0).rgb, p1 = texture2D(tPave, xz / 2.6).rgb, p2 = texture2D(tPave, r * xz / 13.0).rgb;

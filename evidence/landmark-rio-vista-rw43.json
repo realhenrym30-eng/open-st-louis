@@ -1,0 +1,13 @@
+{
+  "claim": "43 Rio Vista Drive. Outline, wings, eaves and ridges: 2017 USGS lidar and OpenStreetMap. Front drawn by eye from Street View of September 2014, the only year there is.",
+  "url": "https://www.openstreetmap.org/way/1270452935",
+  "locator": "w1270452935; roof heights from the 2017 USGS point cloud, cells 7730 to 7732_-14121",
+  "credit": "OpenStreetMap contributors; USGS 3DEP",
+  "drawn_by_hand": "Sizes of windows, doors and trim, the colours, and everything behind the front. The house may have changed since 2014 (needs checking). House number read from Street View, needs checking.",
+  "date_checked": null,
+  "used_in": "viewer/landmarks/list-city.js, viewer/landmarks/hacienda.js",
+  "status": "illustrative",
+  "photos_looked_at": [
+    "Google Street View, looked at on 2026-12-27 for shape and colour only; nothing copied, traced or measured from it"
+  ]
+}

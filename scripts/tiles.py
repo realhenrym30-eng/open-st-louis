@@ -67,7 +67,7 @@ def fetch(box, paused):
         if paused.get(url, 0) > time.time():
             continue
         try:
-            req = urllib.request.Request(url, body, {"User-Agent": "open-st-louis/0.4 (tile snapshot script)"})
+            req = urllib.request.Request(url, body, {"User-Agent": "python-map-script/1.0"})
             data = json.loads(urllib.request.urlopen(req, timeout=180).read())
             if "runtime error" in (data.get("remark") or ""):
                 raise RuntimeError(data["remark"][:120])

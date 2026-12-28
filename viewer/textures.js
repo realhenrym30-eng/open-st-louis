@@ -27,6 +27,12 @@ export const DRAPE_GLSL = `
     if (layer < 0.5) return textureGrad(uFar, c / uDrapeN, dx / uDrapeN, dy / uDrapeN).rgb;
     float m = exp2(blur) * 0.0008; vec2 f = clamp(fract(c), m, 1.0 - m); return textureGrad(uTiles, vec3(f.x, 1.0 - f.y, layer - 1.0), vec2(dx.x, -dx.y), vec2(dy.x, -dy.y)).rgb;
   }
+  // Average colour of the block around a point: always about 55 m wide, however near the camera is.
+  vec3 blockAt(vec2 xz) {
+    vec2 c = (vec2(xz.x, -xz.y) - uDrapeBox.xy) / uDrapeBox.zw, w = 55.0 / uDrapeBox.zw; float layer = floor(cellInfo(xz).r * 255.0 + 0.5);
+    if (layer < 0.5) return textureGrad(uFar, c / uDrapeN, vec2(w.x, 0.0) / uDrapeN, vec2(0.0, w.y) / uDrapeN).rgb;
+    vec2 f = clamp(fract(c), 0.05, 0.95); return textureGrad(uTiles, vec3(f.x, 1.0 - f.y, layer - 1.0), vec2(w.x, 0.0), vec2(0.0, w.y)).rgb;
+  }
   vec3 drapeAt(vec2 xz, vec3 plain) {
     if (uDrapeOn < 0.5) return plain; vec3 c = aerialAt(xz, 0.0);
     float lum = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(c, lum * vec3(1.04, 1.0, 0.94), smoothstep(-0.02, 0.02, c.b - c.g * 0.98)); c = mix(vec3(lum), c, 0.88); return pow(c, vec3(0.86)) * 1.06;

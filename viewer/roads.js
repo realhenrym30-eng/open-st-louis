@@ -59,7 +59,7 @@ const layer = (k, id) => .06 + ({ service: 0, living_street: .005, residential: 
 // Widths are metres unless they carry a unit (36'0" is 11 m); a width far from what the road's lanes suggest is a slip. The same rule as scripts/roadwidth.py.
 export const widthOf = t => { const k = t.highway, n = parseInt(t.lanes), usual = n > 0 && WIDTH[k] > 5 ? Math.max(n * 3.35, 5.5) : WIDTH[k], m = /^\s*(\d+(?:\.\d+)?)\s*(m|ft|feet|'|)\s*(?:(\d+(?:\.\d+)?)\s*(?:"|in|''))?\s*$/.exec(t.width || ''); if (!m) return usual; const w = /^(ft|feet|')$/.test(m[2]) ? m[1] * .3048 + (m[3] || 0) * .0254 : +m[1]; return w ? Math.min(1.6 * usual, Math.max(.6 * usual, w)) : usual; };
 // Seen in Street View (October 2026), not in the map copy: streets with a curb but no sidewalk, and a turning circle [x, y, radius] at a street's end (size from the 2022 aerial).
-const BARE = new Set([18701815, 18697188]), CIRCLE = { 18701815: [-15243, 5913, 13] };
+const BARE = new Set([18701815, 18697188, 18719605, 18699769, 18712189, 884442017, 1188728455]), CIRCLE = { 18701815: [-15243, 5913, 13] };
 const seedOf = (x, y) => Math.abs(Math.sin(x * 12.9898 + y * 78.233) * 43758.5453) % 1;
 export function buildRoads(M, roads, up, downtown, lines = [], blocked = () => false) {
   const V = new Paver(M), streets = [], lanes = [], parked = [], raised = new Set(up?.ids || []), Y = .06;
